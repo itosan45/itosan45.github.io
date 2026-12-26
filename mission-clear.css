@@ -1,0 +1,29 @@
+#missionClear[hidden],#missionClear [hidden]{display:none!important}
+#missionClear{position:fixed;inset:0;z-index:130;color:#f7f1df;font-family:inherit;pointer-events:none}
+.mission-clear-active #hud,.mission-clear-active #touchUI,.mission-clear-active #cockpitFrame,.mission-clear-active #crosshair,.mission-clear-active #ivFieldComms{visibility:hidden!important;pointer-events:none!important}
+.mc-letterbox{position:absolute;left:0;right:0;height:9%;background:#080c0c;opacity:.92}.mc-top{top:0}.mc-bottom{bottom:0}
+.mc-heading{position:absolute;top:14%;left:5%;right:5%;text-align:center;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .35s}
+#missionClear[data-phase=hero] .mc-heading{opacity:1}.mc-heading>span{display:block;color:#dfc891;font-size:11px;letter-spacing:.3em}.mc-heading strong{display:block;font-size:clamp(22px,4.4vw,50px);letter-spacing:.13em;margin-top:8px}.mc-heading p{font-size:12px;letter-spacing:.1em;color:#e9e2d0}
+.mc-skip{position:absolute;bottom:max(12%,calc(env(safe-area-inset-bottom) + 18px));right:5%;border:1px solid #b4b4a477;background:#101b1bcc;color:#eee9da;padding:12px 18px;pointer-events:auto;font:inherit;font-size:12px;cursor:pointer;min-height:44px}
+.mc-result{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:clamp(20px,4vw,40px);border:1px solid #a99b6b;background:linear-gradient(135deg,#182425f5,#0a1416f7);box-shadow:0 12px 80px #000b;pointer-events:auto}
+#missionClear[data-phase=result]{background:#06101188}.mc-kicker{font-size:10px;letter-spacing:.2em;color:#c8b77f}.mc-result h2{font-size:clamp(24px,6vw,36px);line-height:1.1;letter-spacing:.05em;margin:14px 0;color:#f1dfac}.mc-summary{font-size:12px;color:#becbc7;line-height:1.6}.mc-result dl{margin:24px 0 12px}.mc-result dl>div{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #aabbaa26;padding:13px 0}.mc-result dt{font-size:12px;color:#b4c4bd}.mc-result dd{font-size:20px;font-weight:700;margin:0;font-variant-numeric:tabular-nums}.mc-result dl>div:last-child dd{color:#edcf85}.mc-save{font-size:11px;line-height:1.6;color:#bbcac2;min-height:18px}.mc-result button{width:100%;border:1px solid #e7d093;background:#d8c28b;color:#111c1c;padding:15px;font:inherit;font-weight:700;min-height:48px;cursor:pointer}.mc-result button span{float:right}#missionClear button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-height:480px){.mc-result{padding:16px 24px}.mc-result h2{font-size:26px;margin:8px 0}.mc-result dl{margin:10px 0}.mc-result dl>div{padding:7px 0}.mc-result dd{font-size:17px}.mc-summary{margin:6px 0}.mc-save{margin:8px 0}.mc-heading{top:11%}.mc-heading p{margin:6px}}
+@media(prefers-reduced-motion:reduce){.mc-heading{transition:none}}
+
+/* Keep the returning chassis visible beside the report, including landscape phones. */
+.mc-result{left:auto;right:4%;top:50%;transform:translateY(-50%);width:min(400px,43vw);background:linear-gradient(135deg,#152124eb,#091215ed)}
+#missionClear[data-phase=result]{background:linear-gradient(90deg,transparent 30%,#06101155 70%)}
+@media(max-height:480px){.mc-result{right:3%;width:42%;padding:14px 18px;max-height:calc(100dvh - 20px)}.mc-result h2{font-size:22px}.mc-result dl>div{padding:6px 0}.mc-result button{padding:10px}.mc-result dd{font-size:16px}}
+@media(max-width:600px) and (orientation:portrait){.mc-result{width:90%;right:5%;top:auto;bottom:3%;transform:none}.mc-result dl>div{padding:6px 0}}
+
+/* After-battle conversation: subtitles over the explosion scene, which keeps running (mission-clear.js). */
+.mc-talk{position:absolute;left:50%;bottom:calc(13% + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 32px));padding:12px 18px;background:#071415e6;border-left:3px solid #d9b46e;text-shadow:0 1px 4px #000;font-size:15px;line-height:1.6}.mc-talk b{display:block;color:#e2c487;font-size:11px;letter-spacing:.14em;margin-bottom:3px}@media(max-height:480px){.mc-talk{font-size:13px;padding:8px 14px;bottom:6%}}
+
+/* The result screen is monochrome (the machine's picture and the report). */
+body.mc-mono #game{filter:grayscale(1) contrast(1.08)}
+body.mc-mono #missionClear .mc-result{filter:grayscale(1)}
+body.mc-mono #missionClear[data-phase=result]{background:linear-gradient(90deg,transparent 30%,#00000066 70%)}
+#missionClear[data-phase=hero].mc-quiet .mc-heading{opacity:0;transition:opacity 1.1s}
+/* The demo's result also offers the next demo and the free hangar (2026-10-31 user). */
+.mc-demo{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 4px}.mc-demo label{display:grid;gap:4px;font-size:11px;letter-spacing:.12em;color:#c8b77f}.mc-demo select{min-height:40px;padding:6px 8px;background:#0b1c20;color:#e4ecdd;border:1px solid #6e9a89;font:inherit;font-size:13px}.mc-demo button{min-height:42px}
+@media(max-height:480px){.mc-demo{grid-template-columns:1fr 1fr;gap:5px;margin:4px 0 0}.mc-demo label{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;gap:8px}.mc-demo select{min-height:34px}.mc-demo button{min-height:34px;font-size:12px}}

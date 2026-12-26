@@ -1,0 +1,36 @@
+/* Opening film: artwork and short automatic captions, one skip control. */
+#intermission[data-view=prologue] .iv-content{padding:0;overflow:hidden;position:relative}
+#intermission[data-view=prologue]>.iv-header,#intermission[data-view=prologue]>.iv-footer{display:none}
+#intermission[data-view=prologue] .iv-prologue{height:100%;min-height:0;position:relative;display:block;overflow:hidden;isolation:isolate;background:#030706}
+#intermission .iv-prologue-background,#intermission .iv-prologue-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#intermission .iv-prologue-background{object-fit:cover;object-position:center;z-index:-3;opacity:0;transition:opacity .85s ease-in-out}
+#intermission .iv-prologue-background.is-visible{opacity:1}
+#intermission .iv-prologue-shade{z-index:-1;background:linear-gradient(115deg,#000c 0%,#0007 32%,transparent 72%),linear-gradient(180deg,#0005,transparent 55%)}
+#intermission .iv-prologue-copy{position:absolute;left:max(6vw,env(safe-area-inset-left));top:max(12vh,64px);width:calc(100% - 12vw);max-width:900px;padding:0;text-align:left;opacity:0;transition:opacity .3s ease}
+#intermission .iv-prologue-copy.is-visible{opacity:1}
+#intermission .iv-prologue #ivPrologueText{margin:0;min-height:3.6em;font-family:ui-monospace,"Noto Sans Mono CJK JP","BIZ UDGothic","MS Gothic",monospace;font-size:clamp(19px,1.9vw,29px);line-height:1.8;letter-spacing:.025em;white-space:pre-wrap;overflow-wrap:anywhere;color:#f0eee3;text-shadow:0 2px 4px #000,0 1px 14px #000b;font-weight:400}
+#intermission #ivPrologueSkip{position:absolute;right:max(24px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));min-width:76px;min-height:44px;padding:8px 12px;border:0;border-radius:0;background:#06100d45;color:#d6d7cc;font-size:12px;letter-spacing:.1em;opacity:.55;transition:opacity .2s}
+#intermission #ivPrologueSkip:hover,#intermission #ivPrologueSkip:focus-visible{opacity:1;background:#06100d99}
+#intermission #ivPrologueSkip:focus-visible{outline:1px solid #d5c79d;outline-offset:2px}
+#intermission .iv-prologue-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* On touch devices the orientation/fullscreen gate stays above every scene. */
+@media(max-height:620px) and (orientation:landscape){
+ #intermission .iv-prologue-copy{left:max(5vw,env(safe-area-inset-left));top:max(15vh,54px);width:calc(100% - 10vw);max-width:760px}
+ #intermission .iv-prologue #ivPrologueText{font-size:clamp(16px,2.1vw,20px);line-height:1.7;min-height:3.4em}
+ #intermission #ivPrologueSkip{right:max(12px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));font-size:10px;min-width:64px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #intermission .iv-prologue-copy{left:max(20px,env(safe-area-inset-left));top:max(12vh,72px);width:calc(100% - 40px)}
+ #intermission .iv-prologue #ivPrologueText{font-size:18px;line-height:1.8;min-height:5.4em}
+ #intermission .iv-prologue-background{object-position:65% center}
+}
+@media(prefers-reduced-motion:reduce){#intermission .iv-prologue-background,#intermission .iv-prologue-copy,#intermission #ivPrologueSkip{transition:none}}
+
+body[data-screen=loading] #titleScreen{display:none!important}
+
+/* One trusted opening gesture enables audio before the film begins. */
+#openingStart{position:fixed;inset:0;z-index:250;background:#030706;display:grid;place-items:center}
+#openingStart button{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:0;border-radius:0;background:transparent;color:#ece9db;font-family:inherit;font-size:18px;line-height:1.6;letter-spacing:.15em;cursor:pointer}
+#openingStart small{font:11px/1.6 Arial,sans-serif;letter-spacing:.28em;color:#a6b2a7}
+#openingStart button:focus-visible span{outline:1px solid #cabc92;outline-offset:12px}
+body.opening-wait #portraitGuide,body.opening-wait #hud{visibility:hidden!important}

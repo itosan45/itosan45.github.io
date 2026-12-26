@@ -1,0 +1,342 @@
+/* 格納庫・ショップ刷新（2026-12-16 モック承認済みレイアウト） */
+.iv-hs-nav{display:flex;gap:8px;justify-content:center;padding:6px 0 2px}
+.iv-hs-nav button{flex:1;max-width:220px;padding:10px 6px;font-size:14px;letter-spacing:.15em}
+.iv-hs-nav button.on{border-color:#e7bd83;color:#e7bd83}
+.iv-hs-faces{display:flex;gap:10px}
+.iv-hs-face{display:flex;gap:8px;align-items:center;background:#0d1c20cc;border:1px solid #52796a66;padding:5px 10px 5px 5px;min-width:0}
+.iv-hs-face img{width:52px;height:52px;object-fit:cover;border:1px solid #52796a}
+.iv-hs-face b{display:block;font-size:12px;color:#e7bd83;white-space:nowrap}
+.iv-hs-face span{font-size:12px;color:#cfe0d6}
+.iv-hs-bar{display:grid;grid-template-columns:52px 1fr 64px;gap:8px;align-items:center;font-size:12px;margin:7px 0}
+.iv-hs-bar i{height:9px;background:#1b2e33;border:1px solid #52796a66;position:relative}
+.iv-hs-bar i em{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#3f8f6f,#7fd6a8)}
+.iv-hs-bar i em.hot{background:linear-gradient(90deg,#b96a2e,#eda354)}
+.iv-hs-bar b{text-align:right;font-weight:600}
+.iv-hs-bar .up{color:#7fd6a8}.iv-hs-bar .down{color:#eda354}
+.iv-garage.iv-hs{display:grid;grid-template-columns:230px 1fr 250px;grid-template-rows:auto 1fr auto auto;gap:10px;padding:10px 14px;height:100%;box-sizing:border-box}
+.iv-hs-slots{display:flex;flex-direction:column;gap:6px;grid-row:2}
+.iv-hs-slot{text-align:left;padding:8px 10px;font-size:13px}
+.iv-hs-slot small{display:block;color:#9fb8ab;font-size:10px;letter-spacing:.2em}
+.iv-hs-center{position:relative;grid-row:2;min-height:0;background:#101d21}
+.iv-hs-center img.iv-hs-standing{width:100%;height:100%;object-fit:cover;display:block}
+.iv-hs-center iframe{width:100%;height:100%;border:0}
+.iv-hs-right{grid-row:2;background:#0d1c20cc;border:1px solid #52796a66;padding:10px 12px;align-self:start}
+.iv-hs-right h3{margin:0 0 6px;font-size:13px;letter-spacing:.2em;color:#e7bd83}
+.iv-hs-view{display:flex;gap:6px;margin-top:10px}
+.iv-hs-view button{flex:1;padding:7px 4px;font-size:12px}
+.iv-hs-view button.on{border-color:#e7bd83;color:#e7bd83}
+.iv-garage.iv-hs .iv-garage-head{grid-column:1/-1}
+.iv-garage.iv-hs .iv-hs-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.iv-garage.iv-hs .iv-hs-nav{grid-column:1/-1}
+.iv-shop-row .iv-hs-badge{font-size:10px;border:1px solid #7fd6a8;color:#7fd6a8;padding:1px 5px;margin-left:6px;letter-spacing:.1em}
+.iv-shop-row .iv-hs-badge.new{border-color:#eda354;color:#eda354}
+.iv-shop-row .iv-hs-badge.lock{border-color:#8a9a92;color:#8a9a92}
+.iv-hs-stamp{position:absolute;right:14px;top:44px;transform:rotate(-10deg);border:3px double #d9534f;color:#e88a84;font-size:24px;font-weight:700;letter-spacing:.2em;padding:4px 14px;background:#2a121099;pointer-events:none}
+.iv-shop-preview{position:relative}
+.iv-shop-preview img.iv-hs-standing{width:100%;height:calc(100% - 34px);object-fit:cover;display:block}
+.iv-hs-shop-bottom{grid-column:1/-1}
+@media (max-height:500px){
+ .iv-garage.iv-hs{grid-template-columns:180px 1fr 210px;gap:6px;padding:6px 8px}
+ .iv-hs-slot{padding:5px 8px;font-size:12px}
+ .iv-hs-face img{width:38px;height:38px}
+ .iv-hs-face span{font-size:11px}
+ .iv-hs-bar{margin:4px 0;font-size:11px}
+ .iv-hs-nav button{padding:6px 4px;font-size:12px}
+}
+.iv-hs-slots{grid-column:1}.iv-hs-center{grid-column:2}.iv-hs-right{grid-column:3}
+.iv-hs-bar b{white-space:nowrap}.iv-hs-view button{white-space:nowrap;font-size:11px}
+@media (max-height:500px){.iv-hs-slot small{display:inline;margin-right:6px}.iv-hs-faces .iv-hs-face:last-child{display:none}.iv-garage.iv-hs{grid-template-rows:auto minmax(0,1fr) auto auto}.iv-hs-slots{overflow:hidden}}
+@media (max-height:500px){
+ .iv-garage.iv-hs{grid-template-columns:170px 1fr 200px}
+ .iv-hs-slot{padding:3px 7px;font-size:11px;line-height:1.25}
+ .iv-hs-slots{gap:3px}
+ .iv-hs-right{padding:6px 8px}.iv-hs-right h3{font-size:11px;margin-bottom:2px}
+ .iv-hs-bar{grid-template-columns:40px 1fr 52px;gap:5px;margin:2px 0}
+ .iv-hs-view{margin-top:5px}.iv-hs-view button{padding:4px 2px}
+ .iv-garage.iv-hs .iv-garage-help{display:none}
+ .iv-hs-face{padding:3px 7px 3px 3px}.iv-hs-face img{width:32px;height:32px}
+ .iv-garage.iv-hs .iv-garage-menu button{padding:6px 10px;font-size:12px}
+}
+.iv-garage.iv-hs{overflow:hidden}
+@media (max-height:500px){.iv-hs-slots .iv-hs-slot:nth-child(n+7){display:none}}
+
+/* ショップ作り直し（2026-12-16 ユーザー指摘「ショップだけ前と同じ」→モック骨格） */
+#intermission .iv-hs-shop{grid-template-columns:340px minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr) auto auto;height:100%}
+.iv-hs-shop .iv-shop-left{grid-row:1;min-height:0}
+.iv-hs-shop-h{font-size:13px;letter-spacing:.25em;color:#9fb8ab;margin:2px 0 8px}
+.iv-hs-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+#intermission .iv-hs-cats button{min-height:36px;padding:6px 2px;font-size:13px;border-radius:0}
+#intermission .iv-hs-cats button.on{border-color:#7fd6a8;color:#a8ecc4;background:#17382e;box-shadow:inset 0 -3px #7fd6a8}
+#intermission .iv-hs-shop .iv-shop{grid-template-rows:none;grid-auto-rows:minmax(44px,auto);align-content:start;overflow-y:auto;overflow-x:hidden}
+#intermission .iv-hs-shop .iv-shop-row{min-height:48px;padding:7px 11px}
+.iv-hs-shop .iv-shop-row-main{display:flex;flex-direction:column;min-width:0}
+.iv-hs-shop .iv-shop-row-sub{font-size:10px;color:#c98a7a;min-height:0}
+.iv-hs-shop .iv-shop-row-sub:empty{display:none}
+.iv-hs-shop .iv-shop-row-price.lock{color:#d98a7a}
+.iv-hs-shop .iv-shop-preview{grid-row:1;text-align:center}
+.iv-hs-shop-kick{font-size:11px;letter-spacing:.35em;color:#8fc7b8;margin-top:2px}
+.iv-hs-shop .iv-shop-preview h3{font-size:30px;letter-spacing:.12em;margin:2px 0 6px}
+.iv-hs-shop .iv-shop-preview img.iv-hs-standing{flex:1;min-height:0;width:100%;object-fit:cover}
+.iv-hs-shop .iv-shop-preview iframe{flex:1;min-height:0;height:auto}
+.iv-hs-shop .iv-shop-details{grid-row:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.iv-hs-shop .iv-shop-details h3{font-size:13px;letter-spacing:.2em;color:#e7bd83;margin:0 0 8px}
+.iv-hs-shop-bars .iv-hs-bar{grid-template-columns:64px 1fr 92px;font-size:13px;margin:9px 0}
+.iv-hs-shop-desc{font-size:13px;color:#cfe0d6;border-top:1px solid #52796a66;padding-top:10px;margin-top:6px}
+.iv-hs-price-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:10px}
+.iv-hs-price-row span{font-size:12px;color:#9fb8ab;letter-spacing:.2em}
+.iv-hs-price-row .iv-price{font-size:30px;color:#eda354;margin:0}
+#intermission .iv-hs-buy{width:100%;min-height:54px;font-size:17px;font-weight:700;letter-spacing:.3em;background:linear-gradient(180deg,#c97a2e,#a85f1f);border-color:#eda354;color:#fff3e0;border-radius:0}
+#intermission .iv-hs-buy:disabled{background:#24343a;border-color:#456c72;color:#8a9a92}
+.iv-hs-confirm{border:1px solid #eda354;background:#2a1e10e8;padding:10px;margin-top:10px;display:grid;gap:8px}
+.iv-hs-confirm p{margin:0;font-size:13px}
+#intermission .iv-hs-go-hangar{width:100%;min-height:48px;margin-top:10px}
+.iv-hs-shop-face{grid-column:1/3;grid-row:2;padding:8px 14px 8px 8px;gap:14px}
+.iv-hs-shop-face img{width:84px;height:84px}
+.iv-hs-shop-face b{font-size:13px}
+.iv-hs-shop-face span{font-size:16px;line-height:1.5}
+.iv-hs-shop .iv-hs-shop-bottom{grid-column:1/-1;grid-row:3}
+@media (max-height:500px){
+ #intermission .iv-hs-shop{grid-template-columns:252px minmax(0,1fr) 236px;gap:6px}
+ .iv-hs-shop-h{display:none}
+ .iv-hs-cats{gap:3px;margin-bottom:5px}
+ #intermission .iv-hs-cats button{min-height:28px;padding:3px 1px;font-size:11px}
+ .iv-hs-shop .iv-shop{grid-auto-rows:minmax(30px,auto);gap:2px}
+ #intermission .iv-hs-shop .iv-shop-row{min-height:32px;padding:3px 7px}
+ .iv-hs-shop .iv-shop-row-name{font-size:12px;line-height:1.15}
+ .iv-hs-shop .iv-shop-row-price{font-size:10px}
+ .iv-hs-shop .iv-shop-pages{padding-top:3px}
+ .iv-hs-shop .iv-shop-pages button{min-height:28px;padding:2px 7px;font-size:11px}
+ .iv-hs-shop-kick{font-size:9px}
+ .iv-hs-shop .iv-shop-preview h3{font-size:19px;margin:0 0 3px}
+ .iv-hs-shop .iv-shop-details{padding:8px 10px}
+ .iv-hs-shop .iv-shop-details h3{font-size:11px;margin-bottom:4px}
+ .iv-hs-shop-bars .iv-hs-bar{grid-template-columns:48px 1fr 74px;font-size:11px;margin:4px 0}
+ .iv-hs-shop-desc{font-size:11px;padding-top:6px;margin-top:3px}
+ .iv-hs-price-row{padding-top:5px}
+ .iv-hs-price-row .iv-price{font-size:20px}
+ #intermission .iv-hs-buy{min-height:38px;font-size:14px}
+ .iv-hs-shop-face{padding:4px 10px 4px 4px;gap:10px}
+ .iv-hs-shop-face img{width:52px;height:52px}
+ .iv-hs-shop-face span{font-size:12px;line-height:1.35}
+ .iv-hs-confirm{padding:7px;margin-top:6px}
+}
+.iv-hs-shop .iv-shop-left>*{flex:none}
+.iv-hs-shop .iv-shop{flex:1 1 auto;min-height:0}
+#intermission .iv-hs-cats{flex:none;display:grid}
+.iv-hs-shop .iv-shop-preview{position:relative}
+#intermission[data-view="shop"] .iv-footer,#intermission[data-view="hangar"] .iv-footer{display:none}
+#intermission .iv-hs-shop .iv-shop-preview{position:relative}
+#intermission .iv-hs-shop .iv-shop-row{min-height:42px}
+@media (max-height:500px){
+ #intermission .iv-hs-shop .iv-shop-row{min-height:27px;padding:2px 7px}
+ .iv-hs-shop .iv-shop{grid-auto-rows:minmax(27px,auto)}
+ #intermission .iv-hs-cats button{min-height:24px}
+ .iv-hs-shop .iv-shop-pages button{min-height:24px}
+ .iv-hs-shop-face img{width:44px;height:44px}
+}
+#intermission .iv-hs-shop .iv-shop{flex:1 1 auto;min-height:0;grid-auto-rows:44px}
+@media (max-height:500px){
+ #intermission .iv-hs-shop .iv-shop{grid-auto-rows:30px}
+ #intermission .iv-hs-shop .iv-shop-row{min-height:30px}
+}
+@media (max-height:500px){
+ .iv-hs-cats{grid-template-columns:repeat(6,1fr)}
+ #intermission .iv-hs-cats button{font-size:10px;letter-spacing:0}
+ #intermission .iv-hs-shop .iv-shop{grid-auto-rows:27px}
+ #intermission .iv-hs-shop .iv-shop-row{min-height:27px}
+}
+@media (max-height:500px){
+ #intermission .iv-hs-cats button{white-space:nowrap;min-height:26px;padding:2px 0}
+ .iv-hs-cats{margin-bottom:4px}
+ .iv-hs-shop-face{padding:3px 8px 3px 3px}
+ .iv-hs-shop-face img{width:40px;height:40px}
+ .iv-hs-shop .iv-hs-nav{padding:2px 0 0}
+ .iv-hs-shop .iv-hs-nav button{padding:5px 4px}
+ #intermission[data-view="shop"] .iv-content{padding:5px 8px}
+}
+.iv-hs-shop .iv-shop-row-name{font-size:14px}
+@media (max-height:500px){
+ #intermission .iv-hs-buy{min-height:36px;padding:6px 4px;line-height:1.2}
+ .iv-hs-shop .iv-shop-row-name{font-size:12px}
+}
+
+/* スマホ横ショップ6行収まり（2026-12-16 残件修正）: 6行全部を切れずに見せる。
+   行は一覧の高さを6等分し、名前・理由は1行に収める。上下の余白を詰めて一覧へ回す。 */
+@media (max-height:500px){
+ #intermission .iv-hs-shop{grid-template-columns:262px minmax(0,1fr) 226px;gap:4px}
+ #intermission[data-view="shop"] .iv-content{padding:3px 8px}
+ .iv-hs-cats{margin-bottom:3px}
+ #intermission .iv-hs-cats button{min-height:22px}
+ #intermission .iv-hs-shop .iv-shop{grid-auto-rows:calc((100% - 10px)/6);gap:2px;overflow:hidden}
+ #intermission .iv-hs-shop .iv-shop-row{min-height:0;padding:1px 7px}
+ .iv-hs-shop .iv-shop-row-name{font-size:11px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .iv-hs-shop .iv-shop-row-sub{font-size:9px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .iv-shop-row .iv-hs-badge{font-size:9px;padding:0 3px;margin-left:4px}
+ .iv-hs-shop .iv-shop-pages{padding-top:2px}
+ .iv-hs-shop .iv-shop-pages button{min-height:20px;padding:1px 6px}
+ .iv-hs-shop-face{padding:2px 8px 2px 2px}
+ .iv-hs-shop-face img{width:34px;height:34px}
+ .iv-hs-shop-face span{font-size:11px;line-height:1.25}
+ .iv-hs-shop .iv-hs-nav{padding:1px 0 0}
+ .iv-hs-shop .iv-hs-nav button{padding:3px 4px}
+}
+@media (max-height:500px){
+ .iv-hs-shop .iv-shop-row-name{display:flex;align-items:center;font-size:10.5px}
+ .iv-shop-row .iv-hs-badge{flex:none;white-space:nowrap;font-size:8.5px}
+}
+@media (max-height:500px){
+ #intermission .iv-hs-shop .iv-shop-row-name{font-size:10.5px;letter-spacing:-.02em}
+ #intermission .iv-hs-shop .iv-shop-row-sub{font-size:9px}
+}
+
+/* ショップUI修正（2026-12-17 ユーザー実機指摘「前の3Dビューワーが残ってる
+   重い 購入ボタンが触れない」＋左リスト文字重なり）:
+   - 中央は静止画のみ（立ち姿webp／商品サムネイルwebp／記号）。
+   - 右欄は性能・説明だけがスクロールし、価格・購入・確認・装着ボタンは
+     常に欄内に完全に収まる（高さ44px以上）。
+   - 左リスト行は内容がはみ出して次の行と重ならない。 */
+.iv-hs-shop .iv-shop-preview img.iv-hs-itempic{flex:1;min-height:0;width:100%;object-fit:contain;display:block;background:radial-gradient(ellipse at 50% 62%,#27444a 0%,#12262b 58%,#0b1a1e 100%)}
+.iv-hs-shop .iv-hs-symbol{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;font-size:96px;color:#52796a}
+.iv-hs-shop .iv-shop-details{overflow:hidden}
+.iv-hs-shop-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.iv-hs-shop .iv-hs-price-row{flex:none;margin-top:0}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-buy{flex:none;min-height:44px}
+.iv-hs-shop .iv-hs-confirm{flex:none}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm button{min-height:44px}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-go-hangar{flex:none;min-height:44px}
+#intermission .iv-hs-shop .iv-shop{grid-auto-rows:minmax(44px,auto)}
+#intermission .iv-hs-shop .iv-shop-row{overflow:hidden}
+.iv-hs-shop .iv-shop-row-main{min-height:0;justify-content:center}
+.iv-hs-shop .iv-shop-row-sub{line-height:1.15;margin-top:1px}
+@media (max-height:500px){
+ #intermission .iv-hs-shop .iv-shop{grid-auto-rows:calc((100% - 10px)/6)}
+ #intermission .iv-hs-shop .iv-shop-details .iv-hs-buy{min-height:44px}
+ .iv-hs-shop .iv-hs-confirm{grid-template-columns:1fr 1fr}
+ .iv-hs-shop .iv-hs-confirm p{grid-column:1/-1}
+ .iv-hs-shop-desc{margin-top:2px}
+ .iv-hs-shop .iv-shop-details h3{margin-bottom:2px}
+}
+@media (max-height:500px){
+ /* 左リスト6行に名前＋理由の2行を切れずに収めるため、上下の帯を詰める */
+ .iv-hs-shop-face img{width:28px;height:28px}
+ .iv-hs-shop-face span{font-size:10px;line-height:1.2}
+ #intermission .iv-hs-shop .iv-hs-nav button{padding:2px 4px;font-size:11px;min-height:30px}
+ #intermission .iv-hs-cats button{min-height:20px}
+ #intermission .iv-hs-shop .iv-shop-pages button{min-height:20px;padding:1px 6px}
+ #intermission .iv-hs-shop .iv-shop-row-name{font-size:10px;line-height:1.05}
+ #intermission .iv-hs-shop .iv-shop-row-sub{font-size:8.5px;line-height:1.05}
+}
+@media (max-height:500px){
+ .iv-hs-shop .iv-shop-row .iv-hs-badge{font-size:7.5px;padding:0 2px;line-height:1.2}
+ #intermission .iv-hs-shop .iv-shop-row{padding-top:0;padding-bottom:0}
+}
+/* 2026-12-22 (やっさん 22:30): the wingmen's 装備を変える and role buttons stay one short row in the bottom bar, like the player's single button, instead of a tall column across the stand image and the stats. */
+#intermission .iv-garage.iv-hs:not([data-unit="player"]) .iv-hs-bottom .iv-garage-menu{display:flex;flex-direction:row;flex-wrap:nowrap;gap:4px;align-self:center;min-width:0}
+#intermission .iv-garage.iv-hs:not([data-unit="player"]) .iv-hs-bottom .iv-garage-menu button{min-height:34px;padding:4px 8px;font-size:12px;flex:none;grid-column:auto}
+/* 「装備を変える」: the shop's three columns (slots left, stand still centre, the rest right) in place of labels scattered round a 3D model. */
+#intermission .iv-fit.iv-hs-fit{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) minmax(150px,230px);grid-template-rows:auto minmax(0,1fr) auto;gap:6px 10px;padding:6px 10px;box-sizing:border-box}
+#intermission .iv-hs-fit .iv-fit-top{position:static;grid-column:1/-1;grid-row:1;padding:2px 4px;background:none}
+#intermission .iv-hs-fit .iv-fit-standing{grid-column:2;grid-row:2;width:100%;height:100%;min-height:0;object-fit:contain;align-self:center}
+#intermission .iv-hs-fit .iv-fit-side{position:static;grid-row:2;width:auto;justify-content:flex-start;gap:4px;min-height:0;overflow:auto;background:#0d171ccc;border:1px solid #ffffff14;padding:6px}
+#intermission .iv-hs-fit .iv-fit-side.left{grid-column:1}
+#intermission .iv-hs-fit .iv-fit-side.right{grid-column:3;align-items:stretch}
+#intermission .iv-hs-fit .iv-fit-side.right .iv-fit-slot{flex-direction:row;text-align:left}
+#intermission .iv-hs-fit .iv-fit-slot{border-left:3px solid #d23b6b;padding:3px 6px;text-shadow:none;font-size:12px}
+#intermission .iv-hs-fit .iv-fit-slot img,#intermission .iv-hs-fit .iv-fit-slot i{width:40px;height:40px;font-size:18px}
+#intermission .iv-hs-fit .iv-fit-tray{position:static;grid-column:1/3;grid-row:3;justify-content:flex-start;padding:4px 6px;background:#0d171ccc}
+#intermission .iv-hs-fit .iv-fit-tray p{margin:4px 0}
+#intermission .iv-hs-fit .iv-fit-card{width:84px}
+#intermission .iv-hs-fit .iv-fit-card img,#intermission .iv-hs-fit .iv-fit-card i{width:52px;height:52px}
+#intermission .iv-hs-fit .iv-fit-note{position:static;grid-column:3;grid-row:3;width:auto;max-height:96px;overflow:auto}
+#intermission .iv-hs-fit .iv-fit-opts{top:6px}
+/* Short phones (568×320 and the like): keep the right panel inside its row, keep the wingman row on one line, and give the stand image room in 「装備を変える」. */
+@media (max-height:340px){
+ #intermission .iv-garage.iv-hs .iv-hs-right{min-height:0;overflow:auto;align-self:stretch}
+ #intermission .iv-garage.iv-hs:not([data-unit="player"]) .iv-hs-bottom .iv-garage-menu button{min-height:30px;padding:3px 6px;font-size:11px}
+ #intermission .iv-garage.iv-hs:not([data-unit="player"]) .iv-hs-bottom .iv-garage-help{display:none}
+ #intermission .iv-fit.iv-hs-fit{grid-template-columns:minmax(120px,160px) minmax(0,1fr) minmax(120px,160px);gap:4px 6px;padding:4px 6px}
+ #intermission .iv-hs-fit .iv-fit-slot{font-size:11px;padding:2px 4px}
+ #intermission .iv-hs-fit .iv-fit-slot img,#intermission .iv-hs-fit .iv-fit-slot i{width:30px;height:30px;font-size:14px}
+ #intermission .iv-hs-fit .iv-fit-title b{font-size:14px}
+ #intermission .iv-hs-fit .iv-fit-stat .iv-fit-bar{width:60px}
+}
+/* The stats panel keeps the right column down to the bottom bar's row, and the bottom bar (faces and 装備を変える) stops at that column, so the view buttons are never under the bar. */
+#intermission .iv-garage.iv-hs .iv-hs-right{grid-row:2/4}
+#intermission .iv-garage.iv-hs .iv-hs-bottom{grid-column:1/3}
+/* 2026-12-22 narrow phones (568-wide): the wingman's role buttons ran past the bottom bar into the stats panel's view buttons.
+ The pilot's line under the face is dropped there (the face stays), which leaves the bar room for 装備を変える and the four roles. */
+@media (max-width:760px){
+ #intermission .iv-garage.iv-hs:not([data-unit="player"]) .iv-hs-face>div{display:none}
+ #intermission .iv-garage.iv-hs:not([data-unit="player"]) .iv-hs-faces{flex:none}
+ #intermission .iv-garage.iv-hs:not([data-unit="player"]) .iv-hs-bottom .iv-garage-menu{flex-shrink:1;min-width:0}
+}
+/* 2026-12-22 ベック監査: stats panel name rows (主武装・格闘・所持) are label + value; the value wraps inside the panel instead of
+ running past its right edge (ヒートナイフ, ビームライフル), and the view buttons may shrink. Wingman armour/vernier show as fixed. */
+#intermission .iv-hs-right .iv-hs-bar.iv-hs-kv{grid-template-columns:auto minmax(0,1fr)}
+#intermission .iv-hs-right .iv-hs-kv b{text-align:right;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#intermission .iv-hs-right{min-width:0;overflow-x:hidden}
+#intermission .iv-hs-view button{min-width:0;overflow:hidden;text-overflow:clip;padding-left:2px;padding-right:2px;letter-spacing:0;font-size:11px}
+#intermission .iv-hs-slot.iv-hs-slot-fixed{opacity:.6;cursor:default}
+#intermission .iv-hs-slot.iv-hs-slot-fixed em{font-style:normal;font-size:10px;color:#9fb3ac;margin-left:6px}
+/* 2026-12-23 ベック監査: on wide phones (844) the centre panel is wider than the 16:9 still, so cover cut tall machines' feet and heads
+ (LYRA/ケストレル). The whole still now shows (contain) over the same hangar, blurred and dimmed, and the still's side edges fade into it. */
+#intermission .iv-garage.iv-hs .iv-hs-center{overflow:hidden;isolation:isolate}
+#intermission .iv-garage.iv-hs .iv-hs-center::before{content:"";position:absolute;inset:-12px;background:url('./assets/intermission/hangar-bg.webp') center/cover no-repeat;filter:blur(8px) brightness(.55);z-index:-1}
+#intermission .iv-garage.iv-hs .iv-hs-center img.iv-hs-standing{object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+#intermission .iv-hs-missing{margin:0;padding:12px;font-size:12px;line-height:1.6;color:#e7bd83;text-align:center;align-self:center}
+#intermission .iv-hs-center .iv-hs-missing{position:absolute;inset:0;height:auto;display:flex;align-items:center;justify-content:center;background:#101d21cc}
+#intermission .iv-hs-fit .iv-hs-missing{grid-column:2;grid-row:2}
+/* 2026-12-23: while a standing still is loading the panel says so (no more blank panel on a slow connection). */
+#intermission .iv-hs-center:has(> img[data-loading]):not(:has(> .iv-hs-missing))::after,#intermission .iv-hs-fit:has(> img.iv-fit-standing[data-loading]):not(:has(> .iv-hs-missing))::after{content:'立ち姿を読み込み中…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#cfe3da;background:#0d1c20cc;padding:6px 12px;border:1px solid #52796a66;pointer-events:none}
+#intermission .iv-hs-fit{position:relative}
+/* 2026-12-23: on phones in landscape the left slot list showed 3 of its 6 slots (2 at 568) and hid the rest (装甲・バーニア) with no way
+ to reach them. Each slot is now one compact line; when they still do not fit, the list scrolls and fades at the bottom to say so. */
+@media (max-height:500px){
+ #intermission .iv-garage.iv-hs .iv-hs-slots{overflow-y:auto;overscroll-behavior:contain;gap:3px;min-height:0;scrollbar-width:thin}
+ #intermission .iv-garage.iv-hs .iv-hs-slot{flex:none;padding:4px 7px;font-size:11px;line-height:1.3;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #intermission .iv-garage.iv-hs .iv-hs-slot small{font-size:10px;margin-right:5px}
+ #intermission .iv-garage.iv-hs .iv-hs-slots.iv-hs-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+}
+/* 2026-12-23 ベック: the shop's standing picture had no loading label for its first 10 s (the label rule covered the hangar only),
+ and its notices sat at the bottom of the panel. Same label as the hangar, and notices centred where the picture goes. */
+#intermission .iv-shop-preview:has(> img.iv-hs-standing[data-loading]):not(:has(> .iv-hs-missing))::after{content:'立ち姿を読み込み中…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#cfe3da;background:#0d1c20cc;padding:6px 12px;border:1px solid #52796a66;pointer-events:none}
+#intermission .iv-shop-preview > .iv-hs-missing{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);background:#101d21cc}
+/* 2026-12-23 ベック監査: at 568 wide the shop's centre column was 56px, so the standing picture was a sliver and its loading label
+ and 404/no-response notices ran down one character per line over the item name. On narrow landscape phones the list and the
+ stats column give up some width (the six category buttons go to two rows of three) so the centre has room for the picture and its notice. */
+@media (max-height:500px) and (max-width:600px){
+ #intermission .iv-hs-shop{grid-template-columns:200px minmax(0,1fr) 196px}
+ #intermission .iv-hs-shop .iv-hs-cats{grid-template-columns:repeat(3,1fr)}
+ #intermission .iv-shop-preview > .iv-hs-missing{left:4px;right:4px;padding:8px 6px;font-size:11px;line-height:1.5}
+ #intermission .iv-shop-preview:has(> img.iv-hs-standing[data-loading]):not(:has(> .iv-hs-missing))::after{font-size:11px;white-space:normal;width:calc(100% - 12px);text-align:center}
+}
+/* 2026-12-23 ベック監査: the shop's item pictures (ナイフ・盾・装甲・バーニア, items with no standing still) had no loading label and
+ no notice when they failed: a broken-image icon or a blank panel. They now say so the same way as the standing still. */
+#intermission .iv-shop-preview:has(> img.iv-hs-itempic[data-loading]):not(:has(> .iv-hs-missing))::after{content:'装備の画像を読み込み中…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;color:#cfe3da;background:#0d1c20cc;padding:6px 12px;border:1px solid #52796a66;pointer-events:none;white-space:nowrap}
+@media (max-height:500px) and (max-width:600px){
+ #intermission .iv-shop-preview:has(> img.iv-hs-itempic[data-loading]):not(:has(> .iv-hs-missing))::after{font-size:11px;white-space:normal;width:calc(100% - 12px);text-align:center}
+}
+/* 2026-12-23 ベック検査: at 640x360 the centred notice was tall enough (six lines) to reach the item name above it by 9px.
+ On every landscape phone the notice is set a size smaller, which keeps it inside the picture area. */
+@media (max-height:500px){
+ #intermission .iv-shop-preview > .iv-hs-missing{left:4px;right:4px;padding:8px 6px;font-size:11px;line-height:1.5}
+}
+/* 2026-12-23 ベック/#719の続き: the notice was centred in the panel by position, so a name that wraps to two lines (両肩キャノン(背部2門),
+ the missile items, フライトユニット) ran under it by up to 12px. It now sits in the panel's own column under the name, centred in the space
+ that is left (and straight under the name while the picture is still loading), so it can never cover the name. */
+#intermission .iv-shop-preview > .iv-hs-missing{position:static;transform:none;order:1;margin:auto 8px;flex:none}
+#intermission .iv-shop-preview > img{order:2}
+@media (max-height:500px){
+ #intermission .iv-shop-preview > .iv-hs-missing{margin:auto 4px}
+}
+/* 2026-12-23 ベック: equipment-screen thumbnails say 読込中 while they load; after 10 s with no answer the bottom bar says what to do. */
+#intermission .iv-fit-thumb{position:relative;display:block;flex:none;font-weight:400}
+#intermission .iv-fit-thumb > img[data-loading]{background:#ffffff10}
+#intermission .iv-fit-thumb:has(> img[data-loading])::after{content:'読込中';position:absolute;inset:0;display:grid;place-items:center;font:400 11px/1 Arial,sans-serif;letter-spacing:.1em;color:#cfe3da;text-shadow:none;pointer-events:none}
+#intermission .iv-fit-tray > p.iv-fit-picnote{margin:0 12px 10px 0;flex:0 1 auto;color:#e7bd83;letter-spacing:0;white-space:normal;line-height:1.5}
+@media (max-height:500px){
+ #intermission .iv-fit-thumb:has(> img[data-loading])::after{font-size:10px;letter-spacing:0}
+ #intermission .iv-fit-tray > p.iv-fit-picnote{font-size:11px}
+}
+#intermission .iv-fit[data-unit="wingman"] .iv-fit-thumb:has(> img[data-loading])::after{font-size:9px}
+#intermission .iv-fit-card .iv-fit-thumb:has(> img[data-loading])::after{font-size:10px;letter-spacing:0}

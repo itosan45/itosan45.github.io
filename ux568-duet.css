@@ -1,0 +1,21 @@
+/* 568×320 など低い横画面の初見の直し（568初見監査 20・17・19番、やっさん許可 2026-12-26「おすすめの分」）。効くのは高さ340px以下の横画面だけ。 */
+/* 20番：ショップで購入した直後、価格の行と押せない「所有済み」を隠して性能・説明の欄を広げ、「納品完了」の印を機体の上へ。 */
+@media (max-height:340px) and (orientation:landscape){
+ .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-price-row{display:none!important}
+ .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-buy[disabled]{display:none!important}
+ .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-shop-scroll{flex:1 1 auto!important;max-height:none!important;height:auto!important;min-height:0!important}
+ .iv-hs-stamp{right:150px!important;top:118px!important;transform:rotate(-10deg) scale(.7)!important}
+}
+/* 17番：格納庫の装備画面の説明欄を、見出しと説明の2段にして折り返す。 */
+@media (max-height:340px) and (orientation:landscape){
+ .iv-fit-note{white-space:normal!important;text-overflow:clip!important;pointer-events:auto!important;overflow-y:auto!important}
+ .iv-fit-note b{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ .iv-fit-note span{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin-top:4px!important;line-height:1.45!important}
+}
+/* 19番：装備画面の左右の枠の列を画面の下まで伸ばし、候補の列と説明を中央へ（6枠とも44pxで見える）。 */
+@media (max-height:340px) and (orientation:landscape){
+ #intermission .iv-fit.iv-hs-fit{grid-template-rows:auto minmax(0,1fr) auto auto!important}
+ #intermission .iv-hs-fit .iv-fit-side.left,#intermission .iv-hs-fit .iv-fit-side.right{grid-row:2/5!important}
+ #intermission .iv-hs-fit .iv-fit-tray{grid-column:2!important;grid-row:3!important;min-width:0}
+ #intermission .iv-hs-fit .iv-fit-note{grid-column:2!important;grid-row:4!important;max-height:46px!important;overflow-y:auto!important}
+}

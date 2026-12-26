@@ -1,0 +1,137 @@
+/* 2026-12-23 やっさん判定「案A 斜めの帯で進めて」: the hangar top screen without stacked boxes.
+ The standing still fills the whole garage; the slots sit on a translucent band cut on a slant at the left and are split by single lines;
+ performance is numbers over thin lines on a right-hand fade; 装備を変える and 出撃 are slanted orange bars. The equipment screen (iv-hs-fit)
+ keeps its own layout. Every tap target stays 44px or more. */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit){display:block;position:relative;padding:0;overflow:hidden;isolation:isolate}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit)::before{content:'';position:absolute;left:0;top:0;bottom:0;width:46%;z-index:1;pointer-events:none;
+ background:linear-gradient(90deg,#040a0deb 0,#040a0dcc 60%,#040a0d00 100%);clip-path:polygon(0 0,100% 0,76% 100%,0 100%)}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit)::after{content:'';position:absolute;right:0;top:0;bottom:0;width:36%;z-index:1;pointer-events:none;
+ background:linear-gradient(270deg,#040a0dd9 0,#040a0d99 55%,#040a0d00 100%)}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit)>*{position:absolute;z-index:2;margin:0}
+/* the still */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center{inset:0;z-index:0;border:0;background:none;box-shadow:none}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center::before{display:none}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center img.iv-hs-standing{width:100%;height:100%;object-fit:cover;object-position:58% 42%;-webkit-mask-image:none;mask-image:none}
+/* name and unit arrows */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-head{left:2.5%;top:6px;right:2.5%;display:flex;align-items:center;gap:4px;justify-content:flex-start}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-arrow{min-width:44px;min-height:44px;background:none;border:0;box-shadow:none;color:#e9b66f;font-size:16px}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-name{flex:0 1 auto;text-align:left;min-width:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-name small{display:block;font-size:11px;line-height:1.2;letter-spacing:.3em;color:#e9b66f;margin-bottom:2px}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-name b{display:block;line-height:1.15;font-size:24px;letter-spacing:.08em;text-shadow:0 2px 10px #000;white-space:nowrap}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-name b::after{content:'';display:block;width:56px;height:2px;margin-top:4px;background:linear-gradient(90deg,#e9b66f,transparent)}
+/* slots: two columns split by single lines */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slots{left:2.5%;top:64px;width:38%;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:0;overflow:visible;-webkit-mask-image:none;mask-image:none;background:none;border:0;padding:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot{min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;padding:2px 0;background:none;border:0;border-bottom:1px solid #ffffff2e;border-radius:0;box-shadow:none;color:#e8efec;font-size:13px;font-weight:600;line-height:1.25;text-align:left;text-shadow:0 1px 3px #000,0 0 8px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot small{display:block;margin:0;font-size:11px;font-weight:400;letter-spacing:.2em;color:#e9b66f}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot.iv-hs-slot-fixed{opacity:.55}
+/* stats: numbers over thin lines on the right fade; duplicated rows (主武装・格闘・所持) are left to the slots and the header */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right{right:2.5%;top:58px;width:24%;background:none;border:0;box-shadow:none;padding:0;text-align:right;overflow:visible}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right h3{font-size:11px;letter-spacing:.3em;color:#9fb4ad;margin:0 0 4px;font-weight:400}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar{display:block;margin:0 0 8px;padding:0;background:none;border:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar>span{display:block;font-size:11px;letter-spacing:.2em;color:#b9c9c3}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar>b{display:block;font-size:22px;line-height:1.1;color:#e8efec;text-align:right}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar>i{display:block;order:3;width:100%;height:2px;margin-top:3px;background:#ffffff1c;border:0;border-radius:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar>i>em{display:block;height:100%;margin-left:auto;background:#7fe7e0;border-radius:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar{display:flex;flex-direction:column;align-items:stretch}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar>span{order:1}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar>b{order:2}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-kv{display:none}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-view{display:flex;justify-content:flex-end;gap:4px;margin-top:2px}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-view button{text-shadow:0 1px 3px #000,0 0 8px #000;flex:none;min-height:44px;min-width:44px;padding:0 8px;background:none;border:0;border-bottom:1px solid transparent;border-radius:0;box-shadow:none;color:#9fb4ad;font-size:12px;letter-spacing:.1em}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-view button.on{color:#e8efec;border-bottom-color:#7fe7e0}
+/* bottom: 装備を変える as a slanted bar under the slots, the pilot's line at the right above the menu */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom{left:2.5%;right:2.5%;bottom:58px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:none;border:0;padding:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu{order:1;display:flex;gap:6px;flex-wrap:wrap;background:none;border:0;padding:0;min-width:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button{min-height:44px;padding:0 26px 0 16px;background:linear-gradient(90deg,#a45c1e,#8a4a14);border:0;border-radius:0;box-shadow:none;color:#fff3e0;font-size:14px;font-weight:700;letter-spacing:.2em;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);flex:none;width:auto}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-faces{order:2;flex:0 1 auto;min-width:0;background:none;border:0;padding:0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-face{background:none;border:0;padding:0;box-shadow:none;gap:8px;align-items:center}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-face img{width:30px;height:30px;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-face>div{text-align:right;font-size:11px;color:#c8d6d0;text-shadow:0 1px 4px #000}
+/* menu: text tabs over a bottom fade, 出撃 as a slanted orange bar */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav{left:0;right:0;bottom:0;height:54px;display:flex;align-items:flex-end;gap:4px;padding:0 2.5% 4px;background:linear-gradient(0deg,#03080ae6,#03080a00)}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button{flex:1;max-width:none;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#9fb4ad;font-size:14px;letter-spacing:.2em}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button.on{color:#e8efec;border-bottom-color:#e9b66f}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button:nth-child(3){flex:1.15;color:#fff3e0;font-weight:700;background:linear-gradient(90deg,#a45c1e,#8a4a14);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+/* 二刀流・二丁持ち toggles (player only) sit in the slot grid as a quieter row */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot:not([data-slot]){flex-direction:row;align-items:center;font-size:12px;font-weight:400;color:#9fb4ad;letter-spacing:.08em}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot:not([data-slot]).on{color:#7fe7e0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot em{display:block;font-style:normal;font-size:11px;color:#9fb3ac;margin:0}
+/* wingman roles: text tabs beside 装備を変える, only 装備を変える is orange */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button.iv-garage-role{text-shadow:0 1px 3px #000,0 0 8px #000;padding:0 8px;background:none;clip-path:none;color:#9fb4ad;font-weight:400;letter-spacing:.1em;border-bottom:2px solid transparent;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.2}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button.iv-garage-role.on{color:#e8efec;border-bottom-color:#7fe7e0}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button.iv-garage-role span{font-size:11px;letter-spacing:0;color:#9fb4ad}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-help{display:none}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button{white-space:nowrap}
+@media (max-height:500px){
+ /* short landscape phones: slots in three columns (two rows) plus the toggles row, the pilot's line moves up beside the name,
+    and the menu bar is a little lower, so nothing meets 装備を変える */
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slots{top:44px;width:52%;grid-template-columns:repeat(3,1fr);column-gap:10px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit)::before{width:60%;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot em{display:none}
+ /* 2026-12-26 22番: 僚機の固定枠だけは小さく「固定」を残す */
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot.iv-hs-slot-fixed em{display:inline-block;font-size:9px;line-height:1.2;padding:0 3px;border:1px solid #5d6b5e;border-radius:3px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot{height:44px;min-height:44px;box-sizing:border-box;line-height:1.15}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu{right:auto}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right h3{display:none}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right{top:48px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar{margin-bottom:4px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom{top:0;bottom:0;left:0;right:0;pointer-events:none}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom>*{pointer-events:auto}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu{position:absolute;left:2.5%;right:auto;max-width:95%;bottom:46px;flex-wrap:nowrap;overflow:hidden}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button{flex:0 0 auto;width:auto}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-faces{position:absolute;right:2.5%;top:6px;max-width:42%}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-face>div b{display:none}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button.iv-garage-role span{display:none}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav{height:46px;padding-bottom:0}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button{letter-spacing:.08em}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-head{top:0}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-name b{font-size:19px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot{font-size:12px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-right .iv-hs-bar>b{font-size:18px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button{font-size:13px}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button{font-size:13px}
+}
+/* 2026-12-23 ベック確認の直し：①出撃の帯は機体の足元を避けて右端へ（タイトルメニューと並びを入れ替え、押す先は同じ）
+   ②長い機体名・装備名（CAIRN-03 の 通常機・肩砲支援仕様、両肩キャノン(背部2門)）は切らずに2行で見せる */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button:nth-child(3){order:4}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button:nth-child(4){order:3}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot{white-space:normal;overflow:visible;text-overflow:clip;word-break:break-all}
+@media (max-height:500px){
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot{height:auto;min-height:44px;padding:0;font-size:12px;line-height:1.2}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot small{font-size:11px;line-height:1.2}
+}
+/* 2026-12-23 ベック再検証の仕上げ：①二刀流・二丁持ちの行は1行のまま ②背の低い横画面では僚機の役割を「装備を変える」の1段上へ（左の帯の中、機体の脚に掛からない）
+   ③静止画を少し上へずらし、足先がナビ（タイトルメニューの文字・下の暗い帯）より上に来るように */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slot:not([data-slot]){white-space:nowrap;word-break:keep-all}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center img.iv-hs-standing{object-position:58% 58%}
+@media (max-height:500px){
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center img.iv-hs-standing{object-position:58% 100%}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu:has(.iv-garage-role){display:grid;grid-template-columns:repeat(4,auto);grid-auto-rows:44px;justify-content:start;overflow:visible}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu:has(.iv-garage-role)>button:not(.iv-garage-role){grid-row:2;grid-column:1/-1;justify-self:start}
+}
+/* 2026-12-23 ベック再確認：静止画を拡大して上下を切るのをやめ、全体が収まる大きさで表示（頭部・肩砲・足先を切らない）。
+   左右の余りは暗がりに溶かし、帯と右の暗がりにつなぐ。上の 58% 58% / 58% 100% はこれで置き換え */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center img.iv-hs-standing,
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center img.iv-hs-standing[class]{object-fit:contain;object-position:58% 0%;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 22%,#000 82%,transparent 98%);mask-image:linear-gradient(90deg,transparent 4%,#000 22%,#000 82%,transparent 98%)}
+@media (max-height:500px){#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-center img.iv-hs-standing[class]{object-position:58% 0%}}
+/* 2026-12-23 受け入れ: 下の帯の文字と背景の明暗差を4.5以上にする（橙は少し濃く、選んでいない項目の文字は少し明るく） */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button:not(.on):not(:nth-child(3)){color:#b4c8c1;text-shadow:0 1px 3px #000}
+/* 2026-12-24 user (UX, 1と2両方): 装備を変える and 出撃 keep their slanted look, but the slant used to cut the button
+   itself, so its corners could not be pressed. The slanted orange is drawn behind the label now (::before, no press),
+   and the whole rectangle takes the press. The nav buttons keep a 2px transparent bottom border, so the 出撃 slant reaches 2px
+   below the padding box to cover it, as it did before. Same fix as 出撃・次へ on the briefing and comms screens. */
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button:not(.iv-garage-role),
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button:nth-child(3){clip-path:none;background:transparent;position:relative;isolation:isolate}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button:not(.iv-garage-role)::before,
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button:nth-child(3)::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#a45c1e,#8a4a14)}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-bottom .iv-garage-menu button:not(.iv-garage-role)::before{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+#intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-nav button:nth-child(3)::before{inset:0 0 -2px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+/* 2026-12-24 (finish of the corner fix, 568x320): the bottom row of slots (二刀流・二丁持ち) ended 2px inside the top of
+   装備を変える, so a finger near that button's top-right went to 二丁持ち. On screens this short there is no spare
+   height, so the name row and the slots sit 3px higher (the ◀ ▶ arrows still fit under the top bar) and the small
+   "SHRIKE 1 ／ 自機" line stays where it was, so it is not cut by the top bar. The slots now end 1px above 装備を変える. */
+@media (max-height:340px){
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-head,
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-hs-slots{transform:translateY(-3px)}
+ #intermission .iv-garage.iv-hs:not(.iv-hs-fit) .iv-garage-name small{transform:translateY(3px)}
+}

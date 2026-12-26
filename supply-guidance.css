@@ -1,0 +1,6 @@
+#hud #supplyMarker.supply-guide:not([hidden]){display:block!important;position:absolute;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#a7e8cd;font:11px Arial,sans-serif;letter-spacing:0;white-space:nowrap;max-width:140px;pointer-events:none;text-shadow:0 1px 3px #001310,0 0 3px #001310;transform:translate(-50%,-50%);z-index:1}
+#hud #supplyMarker.supply-guide[data-mode=near]{font-size:11px;opacity:.85}
+#hud #supplyMarker.supply-guide[hidden],#hud #supplyNotice.supply-progress[hidden]{display:none!important}
+#hud #supplyNotice.supply-progress:not([hidden]){display:block!important;position:absolute;left:3%!important;right:auto!important;top:auto!important;bottom:calc(max(4%,env(safe-area-inset-bottom)) + 58px)!important;transform:none!important;padding:0!important;background:none!important;border:0!important;color:#b9f5d3;font:11px Arial,sans-serif;letter-spacing:0;text-align:left;pointer-events:none}
+#hud #repairEdge{left:3%;top:auto;bottom:calc(max(4%,env(safe-area-inset-bottom)) + 48px);width:165px}
+body:not([data-screen=battle]) #hud #supplyMarker.supply-guide,body:not([data-screen=battle]) #hud #supplyNotice.supply-progress{display:none!important}

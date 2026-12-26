@@ -1,0 +1,123 @@
+/* 2026-12-23 案A（斜めの帯）をショップへ：判定用の試し（mainには入れない）。
+ 品目の絵を主役に置き、一覧は左の斜めの半透明の帯に文字と細い線で、性能・価格は右の暗がりに数字と細い線で、購入は斜めの橙の帯。 */
+#intermission .iv-hs-shop{display:block;position:relative;padding:0;overflow:hidden;isolation:isolate;gap:0}
+#intermission .iv-hs-shop::before{content:'';position:absolute;left:0;top:0;bottom:0;width:52%;z-index:1;pointer-events:none;background:linear-gradient(90deg,#040a0deb 0,#040a0dcc 62%,#040a0d00 100%);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+#intermission .iv-hs-shop::after{content:'';position:absolute;right:0;top:0;bottom:0;width:40%;z-index:1;pointer-events:none;background:linear-gradient(270deg,#040a0de6 0,#040a0db3 55%,#040a0d00 100%)}
+#intermission .iv-hs-shop>*,#intermission .iv-hs-shop .iv-shop-preview,#intermission .iv-hs-shop .iv-shop-left,#intermission .iv-hs-shop .iv-shop-details,#intermission .iv-hs-shop .iv-hs-shop-face,#intermission .iv-hs-shop .iv-hs-shop-bottom{position:absolute;margin:0;z-index:2;grid-row:auto;grid-column:auto}
+#intermission .iv-hs-shop .iv-panel,#intermission .iv-hs-shop .iv-shop-left,#intermission .iv-hs-shop .iv-shop-details,#intermission .iv-hs-shop .iv-hs-shop-face{background:none;border:0;box-shadow:none;border-radius:0}
+/* the picture: a standing still fills the shop; an item picture floats between the band and the stats */
+#intermission .iv-hs-shop .iv-shop-preview{inset:0;width:auto;height:auto;z-index:auto;padding:0;display:block;height:auto;min-height:0;text-align:left}
+#intermission .iv-hs-shop .iv-shop-preview img.iv-hs-standing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 40%;z-index:0}
+#intermission .iv-hs-shop .iv-shop-preview img.iv-hs-itempic{position:absolute;left:46%;top:14%;width:24%;height:56%;max-width:none;flex:none;min-height:0;object-fit:contain;background:none;z-index:0;filter:drop-shadow(0 6px 14px #000c)}
+#intermission .iv-hs-shop .iv-shop-preview:has(img.iv-hs-itempic){background:radial-gradient(ellipse 30% 45% at 58% 48%,#27444a 0,#12262b 60%,#0b1a1e 100%)}
+#intermission .iv-hs-shop .iv-shop-preview .iv-part-symbol{position:absolute;left:44%;right:30%;top:20%;bottom:30%;z-index:0}
+/* item name at the top right */
+#intermission .iv-hs-shop .iv-hs-shop-kick{position:absolute;right:2.5%;top:6px;z-index:3;font-size:11px;letter-spacing:.3em;color:#e9b66f;text-align:right;margin:0}
+#intermission .iv-hs-shop .iv-shop-preview h3{position:absolute;right:2.5%;top:26px;z-index:3;max-width:38%;margin:0;font-size:20px;line-height:1.2;letter-spacing:.06em;text-align:right;color:#e8efec;text-shadow:0 2px 10px #000}
+/* notices about the picture: between the band and the stats */
+#intermission .iv-hs-shop .iv-shop-preview > .iv-hs-missing{position:absolute;left:46%;right:31%;top:auto;bottom:68px;transform:none;z-index:3;margin:0;padding:6px 8px;font-size:11px;line-height:1.5;background:#101d21d9;border:1px solid #52796a66}
+#intermission .iv-hs-shop .iv-shop-preview:has(> img[data-loading]):not(:has(> .iv-hs-missing))::after{left:58%;top:50%;z-index:3}
+/* left band: category tabs, the list, the pager */
+#intermission .iv-hs-shop .iv-shop-left{height:auto;max-height:none;left:2.5%;top:0;bottom:52px;width:44%;padding:0;display:flex;flex-direction:column;gap:2px;height:auto}
+#intermission .iv-hs-shop .iv-hs-shop-h{display:none}
+#intermission .iv-hs-shop .iv-hs-cats{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:0;flex:none}
+#intermission .iv-hs-shop .iv-hs-cats button{min-height:44px;min-width:0;padding:0;background:none;border:0;border-bottom:1px solid #ffffff24;border-radius:0;box-shadow:none;color:#9fb4ad;font-size:11px;letter-spacing:0;white-space:nowrap}
+#intermission .iv-hs-shop .iv-hs-cats button.on{color:#e8efec;border-bottom:2px solid #7fe7e0;background:none;box-shadow:none}
+#intermission .iv-hs-shop .iv-shop{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:0;grid-template-rows:none;padding:0;scroll-timeline:--shoplist block}
+#intermission .iv-hs-shop .iv-shop-row{flex:none;height:auto;max-height:none;min-height:44px;padding:0 4px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;border-bottom:1px solid #ffffff2e;border-radius:0;box-shadow:none;color:#e8efec;text-shadow:0 1px 3px #000}
+#intermission .iv-hs-shop .iv-shop-row.active{background:linear-gradient(90deg,#e9b66f33,#e9b66f00);border-bottom-color:#e9b66f;box-shadow:inset 3px 0 #e9b66f}
+#intermission .iv-hs-shop .iv-shop-row-name{font-size:13px;line-height:1.25}
+#intermission .iv-hs-shop .iv-shop-row-price{font-size:12px;color:#e9b66f;white-space:nowrap}
+#intermission .iv-hs-shop .iv-shop-pages{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0;border:0}
+#intermission .iv-hs-shop .iv-shop-pages button{min-height:44px;min-width:56px;background:none;border:0;border-radius:0;box-shadow:none;color:#9fb4ad;font-size:12px}
+#intermission .iv-hs-shop .iv-shop-pages button:disabled{opacity:.35}
+/* right column: stats as numbers over thin lines, price, slanted orange buy bar */
+#intermission .iv-hs-shop .iv-shop-details{height:auto;max-height:none;right:2.5%;top:52px;bottom:58px;width:28%;padding:0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#intermission .iv-hs-shop .iv-shop-details h3{font-size:11px;letter-spacing:.2em;color:#9fb4ad;margin:0 0 2px;font-weight:400;text-align:right}
+#intermission .iv-hs-shop .iv-hs-shop-scroll{flex:1 1 auto;min-height:0;overflow-y:auto}
+#intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 2px;column-gap:6px;margin:0 0 5px;font-size:11px;background:none;border:0}
+#intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>span{grid-column:1;grid-row:1;color:#b9c9c3}
+#intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>b{grid-column:2;grid-row:1;text-align:right;font-size:13px;color:#e8efec}
+#intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>i{grid-column:1/-1;grid-row:2;display:block;height:2px;background:#ffffff1c;border:0;border-radius:0}
+#intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>i>em{display:block;height:100%;background:#7fe7e0;border-radius:0}
+#intermission .iv-hs-shop .iv-hs-shop-desc{font-size:11px;line-height:1.45;color:#c8d6d0;border-top:1px solid #ffffff24;padding-top:4px;margin-top:2px}
+#intermission .iv-hs-shop .iv-hs-price-row{flex:none;display:flex;justify-content:space-between;align-items:baseline;padding:2px 0 4px;margin:0}
+#intermission .iv-hs-shop .iv-hs-price-row span{font-size:11px;color:#9fb4ad;letter-spacing:.2em}
+#intermission .iv-hs-shop .iv-hs-price-row .iv-price{font-size:20px;color:#e9b66f;margin:0}
+#intermission .iv-hs-shop .iv-hs-buy{flex:none;min-height:44px;width:100%;background:linear-gradient(90deg,#c97a2e,#a85f1f);border:0;border-radius:0;box-shadow:none;color:#fff3e0;font-size:14px;font-weight:700;letter-spacing:.24em;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+#intermission .iv-hs-shop .iv-hs-buy:disabled{background:linear-gradient(90deg,#2a3a40,#1d2a2e);color:#8a9a92}
+/* mechanic's line: under the picture, between the band and the stats */
+#intermission .iv-hs-shop .iv-hs-shop-face{left:46%;right:31%;bottom:58px;top:auto;display:flex;align-items:flex-start;gap:6px;padding:0;background:none;z-index:2}
+#intermission .iv-hs-shop .iv-hs-shop-face img{width:26px;height:26px;flex:none;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+#intermission .iv-hs-shop .iv-hs-shop-face b{display:none}
+#intermission .iv-hs-shop .iv-hs-shop-face span{font-size:11px;line-height:1.4;color:#c8d6d0;text-shadow:0 1px 3px #000,0 0 8px #000}
+#intermission .iv-hs-shop:has(.iv-hs-missing) .iv-hs-shop-face{display:none}
+/* menu: same as the hangar */
+#intermission .iv-hs-shop .iv-hs-shop-bottom{left:0;right:0;bottom:0;top:auto;padding:0}
+#intermission .iv-hs-shop .iv-hs-nav{position:relative;height:52px;padding-bottom:6px!important;box-sizing:border-box;display:flex;align-items:flex-end;gap:4px;padding:0 2.5%;background:linear-gradient(0deg,#03080ae6,#03080a00)}
+#intermission .iv-hs-shop .iv-hs-nav button{flex:1;max-width:none;min-height:44px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#9fb4ad;font-size:13px;letter-spacing:.08em;white-space:nowrap}
+#intermission .iv-hs-shop .iv-hs-nav button.on{color:#e8efec;border-bottom-color:#e9b66f}
+#intermission .iv-hs-shop .iv-hs-nav button:nth-child(3){flex:1.15;color:#fff3e0;font-weight:700;background:linear-gradient(90deg,#a45c1e,#8a4a14);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+@media (max-width:600px){#intermission .iv-hs-shop .iv-shop-left{width:49%}#intermission .iv-hs-shop::before{width:58%}#intermission .iv-hs-shop .iv-shop-details{width:25%}#intermission .iv-hs-shop .iv-shop-preview > .iv-hs-missing,#intermission .iv-hs-shop .iv-hs-shop-face{left:53%;right:29%}#intermission .iv-hs-shop .iv-hs-cats button{font-size:11px}#intermission .iv-hs-shop .iv-shop-preview img.iv-hs-itempic{left:53%;width:18%}}
+@media (max-height:500px){#intermission .iv-hs-shop .iv-shop-preview h3{font-size:16px;top:24px}#intermission .iv-hs-shop .iv-shop-details{top:48px;bottom:54px}#intermission .iv-hs-shop .iv-hs-price-row .iv-price{font-size:17px}#intermission .iv-hs-shop .iv-shop-details>h3{display:none}#intermission .iv-hs-shop .iv-shop-preview img.iv-hs-itempic{top:18%;height:46%}}
+/* 装備中 badge: readable size; the sortie bar goes to the right end like the hangar */
+#intermission .iv-hs-shop .iv-shop-row .iv-hs-badge{font-size:11px;padding:0 3px;line-height:1.3}
+#intermission .iv-hs-shop .iv-hs-nav button:nth-child(3){order:4}
+#intermission .iv-hs-shop .iv-hs-nav button:nth-child(4){order:3}
+#intermission .iv-hs-shop .iv-hs-shop-scroll{-webkit-mask-image:linear-gradient(#000 calc(100% - 12px),transparent);mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
+/* standing still: centred in the gap between the list band and the stats, a little smaller, so the robot sits behind neither the prices nor the mechanic's line */
+#intermission .iv-hs-shop .iv-shop-preview img.iv-hs-standing{inset:auto;left:57.5%;top:0;width:auto;height:84%;max-width:none;transform:translateX(-50%);object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
+#intermission .iv-hs-shop .iv-shop-preview:has(img.iv-hs-standing){background:radial-gradient(ellipse 34% 60% at 57.5% 40%,#1d3236 0,#0c171a 70%,#081114 100%)}
+@media (max-width:600px){#intermission .iv-hs-shop .iv-shop-preview img.iv-hs-standing{left:62%;height:80%}}
+/* short landscape phones: no room for the mechanic's line beside the robot, so it is left out (the 404 notice still shows) */
+/* ② 640×360 and lower: the mechanic's line is left out but his face stays, so it is still his shop */
+@media (max-height:370px){#intermission .iv-hs-shop .iv-hs-shop-face{left:53%;right:auto;bottom:58px}#intermission .iv-hs-shop .iv-hs-shop-face>div{display:none}#intermission .iv-hs-shop .iv-hs-shop-face img{width:30px;height:30px}}
+/* ① 'more below' cue: shown in the pager row while the list can still scroll down (scroll-driven), with a soft edge shadow as the fallback */
+#intermission .iv-hs-shop .iv-shop-left{timeline-scope:--shoplist}
+#intermission .iv-hs-shop .iv-shop-pages{position:relative}
+#intermission .iv-hs-shop .iv-shop-pages>span{transform:translateY(-6px)}
+#intermission .iv-hs-shop .iv-shop-left::after{content:'▼ 下に続く';position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:11px;letter-spacing:.1em;color:#e9b66f;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:0 1px 3px #000}
+@supports (animation-timeline:scroll()){
+ #intermission .iv-hs-shop .iv-shop-left::after{animation:ivShopMore linear both;animation-timeline:--shoplist}
+}
+@keyframes ivShopMore{0%,92%{opacity:1}100%{opacity:0}}
+@supports not (animation-timeline:scroll()){
+ #intermission .iv-hs-shop .iv-shop{background:linear-gradient(#0000,#0000) top/100% 0 no-repeat local,radial-gradient(farthest-side at 50% 100%,#e9b66f55,#0000) bottom/100% 10px no-repeat scroll}
+}
+/* 2026-12-23 やす判定の2点：①844でも整備班長のひとことが「次へ」と価格に掛からないよう、帯と性能欄の間に余白を取って置く
+   ②購入は出撃（橙、格納庫と同じ）と見分けがつくよう青緑の帯にする */
+#intermission .iv-hs-shop .iv-hs-shop-face{left:50%;right:34%}
+#intermission .iv-hs-shop .iv-hs-buy:not(:disabled){background:linear-gradient(90deg,#2b8077,#1d625b);color:#effffb;box-shadow:inset 0 0 0 1px #7fe7e066}
+#intermission .iv-hs-shop .iv-shop-details{bottom:66px}
+@media (max-height:500px){#intermission .iv-hs-shop .iv-shop-details{bottom:62px}}
+@media (max-height:370px){#intermission .iv-hs-shop .iv-hs-shop-face{left:54%;right:auto}}
+/* 2026-12-23 ベック #728：①購入の確認は性能の欄に替えて出す（568でも確定・やめるの両方が欄内に収まり、中央を押せる）
+   ②未解放条件などの補足文字を11pxに */
+#intermission .iv-hs-shop .iv-shop-details:has(.iv-hs-confirm) .iv-hs-shop-scroll,
+#intermission .iv-hs-shop .iv-shop-details:has(.iv-hs-confirm) .iv-hs-buy{display:none}
+#intermission .iv-hs-shop .iv-shop-details:has(.iv-hs-confirm) .iv-hs-price-row{margin-top:auto}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;padding:6px 0 0;border:0;border-top:1px solid #e9b66f;background:none}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm p{grid-column:1/-1;margin:0;font-size:12px;line-height:1.45;color:#e8efec}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm button{min-height:44px;border:0;border-radius:0;box-shadow:none;font-size:13px;font-weight:700;letter-spacing:.1em;background:none;color:#c8d6d0;border-bottom:1px solid #ffffff40}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm button.iv-primary{background:linear-gradient(90deg,#2b8077,#1d625b);color:#effffb;border:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#intermission .iv-hs-shop .iv-shop-row-sub{font-size:11px;line-height:1.3;color:#b4c8c1}
+#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm button{white-space:nowrap;letter-spacing:.04em}
+@media (max-height:500px){#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm{grid-template-columns:1fr}#intermission .iv-hs-shop .iv-shop-details .iv-hs-confirm p{font-size:11px;line-height:1.35}}
+@media (max-height:500px){#intermission .iv-hs-shop .iv-shop-details:has(.iv-hs-confirm) .iv-hs-price-row{display:none}#intermission .iv-hs-shop .iv-shop-details:has(.iv-hs-confirm) .iv-hs-confirm{margin-top:auto}}
+/* 2026-12-23 受け入れ: 下の帯は格納庫と同じ明るさにする（出撃の明暗差が3.5）。選んだ行の左の線が品名の1文字目に重なるので字下げする */
+#intermission .iv-hs-shop .iv-hs-nav button:not(.on):not(:nth-child(3)){color:#b4c8c1;text-shadow:0 1px 3px #000}
+#intermission .iv-hs-shop .iv-shop .iv-shop-row{padding-left:9px}
+/* 2026-12-23 受け入れ: 値段と回収の文字（3.2〜4.4）と、機体の脚に重なる整備班長のひとこと（1.3）を読めるようにする */
+#intermission .iv-hs-shop::before{background:linear-gradient(90deg,#040a0deb 0,#040a0de6 82%,#040a0d00 100%)}
+#intermission .iv-hs-shop .iv-shop .iv-shop-row .iv-shop-row-price{color:#f6cb8d;text-shadow:0 1px 3px #000}
+#intermission .iv-hs-shop .iv-hs-shop-face>:not(img){background:#040a0de0;padding:3px 6px}
+/* 2026-12-24 user (UX, 1と2両方): 出撃 keeps its slanted look; the slant is drawn behind the label so the whole
+   rectangle takes the press (same as the hangar). */
+#intermission .iv-hs-shop .iv-hs-nav button:nth-child(3){clip-path:none;background:transparent;position:relative;isolation:isolate}
+#intermission .iv-hs-shop .iv-hs-nav button:nth-child(3)::before{content:'';position:absolute;inset:0 0 -2px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#a45c1e,#8a4a14);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+/* 2026-12-26 (Beck): the thin scroll bar lay over the last pixels of the right-hand values, and close to the list's 所有 / PT.
+   The detail column grows 8px into the side margin and only its scrolling part uses it, so values, price and button stay put. */
+#intermission .iv-hs-shop .iv-shop-details{box-sizing:border-box;right:calc(2.5% - 8px);width:calc(28% + 8px);padding-right:8px}
+@media (max-width:600px){#intermission .iv-hs-shop .iv-shop-details{width:calc(25% + 8px)}}
+#intermission .iv-hs-shop .iv-hs-shop-scroll{margin-right:-8px;padding-right:8px}
+#intermission .iv-hs-shop .iv-shop .iv-shop-row{padding-right:8px}

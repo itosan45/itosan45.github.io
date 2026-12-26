@@ -1,0 +1,54 @@
+#titleSplash{position:fixed;inset:0;z-index:10;background:#000 url('./assets/intermission/kestrel-title-front.webp') center center/contain no-repeat;display:grid;place-items:end center;padding-bottom:max(7vh,env(safe-area-inset-bottom));isolation:isolate}
+#titleSplash:after{content:'';position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#000);pointer-events:none;z-index:-1}
+#titleSplash #enterMenu{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;padding:0 12px max(7vh,env(safe-area-inset-bottom));border:0;border-radius:0;background:transparent;color:#e4e8e4;font:12px/1.6 Arial,sans-serif;letter-spacing:5px;cursor:pointer;text-shadow:0 1px 10px #000}
+#enterMenu span{animation:touchSignal 2.8s ease-in-out infinite}
+#enterMenu:focus-visible span{outline:1px solid #bac7c3;outline-offset:10px}
+@keyframes touchSignal{0%,100%{opacity:.65}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#enterMenu span{animation:none}}
+body:not([data-screen=splash]) #titleSplash,#titleSplash[hidden]{display:none!important}
+body[data-screen=splash] #hud,body[data-screen=splash] #titleScreen{display:none!important}
+body[data-screen=title] #titleScreen{background:linear-gradient(90deg,#000f,#000e 32%,#0008 65%,#0005),var(--title-art,url('./assets/intermission/kestrel-title-front.webp')) center center/cover no-repeat}
+body[data-screen=title] .title-machine{display:none}
+#titleBack{background:#112126;color:#b8cac8;border-color:#617c7b!important}
+@media(max-height:500px){#titleSplash #enterMenu{font-size:10px;letter-spacing:4px;padding-bottom:6vh}body[data-screen=title] #titleScreen .title-copy{max-width:620px}}
+
+#titleSplash .splashLogo{position:absolute;left:0;right:0;bottom:17%;margin:0;text-align:center;color:#d7b484;font:900 clamp(28px,5.8vw,84px)/1 Arial,sans-serif;letter-spacing:.035em;text-shadow:0 2px 20px #000,0 2px 2px #000;pointer-events:none;z-index:1}#titleSplash .splashLogo strong{font-weight:900;color:#bd7651}#titleSplash .splashLogo small{display:block;font:10px/1.5 Arial,sans-serif;letter-spacing:.7em;color:#bb9269;margin-top:13px}@media(max-height:500px){#titleSplash .splashLogo{bottom:16%;font-size:clamp(25px,5.8vw,54px)}#titleSplash .splashLogo small{font-size:8px;margin-top:8px;letter-spacing:.55em}}
+
+/* Keep the existing artwork registration identical across both sensor states. */
+#titleSplash{background:#000;overflow:hidden}
+#titleSplash .splashArt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none}
+#titleSplash .splashArtOn{opacity:0;transition:opacity .55s ease-in}
+#titleSplash.eyes-on .splashArtOn{opacity:1}
+#titleSplash .splashLogo>span,#titleSplash .splashLogo>strong{display:inline-block;white-space:nowrap}
+#titleSplash .splashLetter{display:inline-block;font:inherit;font-style:normal;opacity:0;transform:scale(2.8) translateY(-.25em);filter:blur(6px);will-change:transform,opacity}
+#titleSplash .splashLetter.is-struck{animation:letterSlam .24s cubic-bezier(.12,.8,.2,1) both}
+#titleSplash .splashLogo small{opacity:0;transition:opacity .6s}
+#titleSplash.eyes-on .splashLogo small{opacity:1}
+#titleSplash.is-impact .splashLogo{animation:titleRecoil .16s linear}
+#titleSplash #enterMenu[hidden]{display:none!important}
+#titleSplash.is-ready #enterMenu{animation:titlePromptIn .5s ease both}
+#titleSplash.is-paused *,#titleSplash.is-paused{animation-play-state:paused!important}
+@keyframes letterSlam{0%{opacity:0;transform:scale(2.8) translateY(-.25em);filter:blur(6px)}27%{opacity:1;transform:scale(.94) translateY(.025em);filter:blur(0)}55%{transform:scale(1.05) translateY(-.015em)}100%{opacity:1;transform:none;filter:none}}
+@keyframes titleRecoil{0%{transform:translate(0,0)}20%{transform:translate(3px,3px)}45%{transform:translate(-2px,-2px)}70%{transform:translate(1px,1px)}100%{transform:none}}
+@keyframes titlePromptIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#titleSplash .splashLetter{transform:none;filter:none;will-change:auto}#titleSplash .splashLetter.is-struck{animation:none;opacity:1}#titleSplash .splashArtOn,#titleSplash .splashLogo small{transition:none}#titleSplash.is-ready #enterMenu{animation:none}#titleSplash.is-impact .splashLogo{animation:none}}
+
+/* A single compact selector keeps all eight demos reachable on a phone. */
+#titleScreen .demo-stage-controls{display:flex;align-items:stretch;gap:8px;flex:1 1 100%;max-width:530px;min-width:0}
+#titleScreen .demo-stage-controls label{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:center;gap:4px;font:10px Arial,sans-serif;letter-spacing:1px;color:#bdcfc7}
+#demoStage{width:100%;min-width:0;min-height:44px;padding:8px 10px;background:#10262bea;border:1px solid #789e95;color:#e1e9df;font:12px Arial,sans-serif;letter-spacing:.4px;border-radius:2px;color-scheme:dark}
+#titleScreen #demoStart{align-self:flex-end;min-height:44px;white-space:nowrap}
+#demoStage:focus-visible{outline:2px solid #e5c280;outline-offset:2px}
+#titleScreen #demoStart:disabled{opacity:.55;cursor:wait}
+@media(max-height:500px){#titleScreen .demo-stage-controls{flex:1 1 330px;max-width:430px;gap:6px}#titleScreen .demo-stage-controls label{font-size:9px;gap:2px}#demoStage{font-size:11px}#titleScreen .title-copy{max-height:calc(100dvh - 75px);overflow:auto;padding:3px}#titleScreen .title-actions{gap:6px}}
+#titleScreen .title-actions>button{min-height:44px}
+
+#titleSplash:after{z-index:0}
+#titleSplash #enterMenu{z-index:2}
+#titleSplash .splashStatus{position:absolute;left:12px;right:12px;top:8%;z-index:2;text-align:center;color:#c8d1cc;font:12px/1.6 Arial,sans-serif}
+#titleSplash .splashStatus[hidden]{display:none}
+
+/* Older cached title scripts still create div layers during a rolling update. */
+#titleSplash .splashArt:not(img){background-position:center;background-size:contain;background-repeat:no-repeat}
+#titleSplash .splashArtOff:not(img){background-image:url('./assets/intermission/kestrel-title-dark.webp')}
+#titleSplash .splashArtOn:not(img){background-image:url('./assets/intermission/kestrel-title-front.webp')}

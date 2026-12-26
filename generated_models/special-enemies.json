@@ -1,0 +1,188 @@
+{
+  "ground_ace": {
+    "bytes": 4958108,
+    "sha256": "07f06848e02549f099bf31ed7d0c2015ef9ce381dbec0b65b58b681fec35c1bc",
+    "vertices": 34338,
+    "triangles": 20779,
+    "mesh_draws": 1,
+    "materials": 1,
+    "skin_bones": 24,
+    "bounds": [
+      [
+        -0.6456531286239624,
+        -7.280606784121346e-09,
+        -0.43643608689308167
+      ],
+      [
+        0.6456531286239624,
+        1.7999995946884155,
+        0.4364362061023712
+      ]
+    ],
+    "clips": [
+      "Armature|clip0|baselayer"
+    ],
+    "preparation": {
+      "input_bytes": 16350112,
+      "output_bytes": 4958108,
+      "reduction_percent": 69.7,
+      "images": [
+        {
+          "index": 0,
+          "size": [
+            1024,
+            1024
+          ],
+          "mimeType": "image/jpeg",
+          "bytes": 6460
+        },
+        {
+          "index": 1,
+          "size": [
+            1024,
+            1024
+          ],
+          "mimeType": "image/png",
+          "bytes": 1980828
+        },
+        {
+          "index": 2,
+          "size": [
+            1024,
+            1024
+          ],
+          "mimeType": "image/jpeg",
+          "bytes": 336336
+        },
+        {
+          "index": 3,
+          "size": [
+            1024,
+            1024
+          ],
+          "mimeType": "image/jpeg",
+          "bytes": 138359
+        }
+      ],
+      "palette": "Gyunei Jagd Doga: teal green armor, dark blue-green torso/frame, ochre-gold shoulders/back binders, retained red sensors",
+      "gold_zone_pixels": 90032,
+      "retained_red_pixels": 4444
+    },
+    "source_bytes": 16350112,
+    "source_sha256": "c2f2632e9b610a4c6fe51fce71820386ef33933ee6a964cae7527c82c37ec8e7",
+    "orientation": "Y up, +Z forward; Armature scale 0.01",
+    "walking": {
+      "bytes": 89904,
+      "sha256": "d37ba78e0004cbb3048f646181f6f6aadf21985907ba1c92cba8b4086a29cf01"
+    },
+    "running": {
+      "bytes": 79268,
+      "sha256": "5769ef7119b6fe2befca477cf9fd91b9c4a9147068f16a261d2af5673569d958"
+    }
+  },
+  "space_heavy": {
+    "bytes": 3089520,
+    "sha256": "bba901a12cff480d6b4e8e2ff5cb92c0fa0c6371950a3ecceb123b15e0b41cad",
+    "vertices": 22911,
+    "triangles": 27733,
+    "mesh_draws": 1,
+    "materials": 1,
+    "skin_bones": 24,
+    "bounds": [
+      [
+        -2.4986512660980225,
+        0.0,
+        -1.3151129484176636
+      ],
+      [
+        2.4986512660980225,
+        5.0,
+        1.3151129484176636
+      ]
+    ],
+    "clips": [
+      "idle",
+      "walk",
+      "walk_back",
+      "run",
+      "strafe_left",
+      "strafe_right",
+      "crouch",
+      "shoot",
+      "saber",
+      "jump_boost",
+      "space_idle",
+      "space_dash",
+      "missiles",
+      "death_kneel",
+      "death_blown"
+    ],
+    "preparation": {
+      "input_bytes": 4138012,
+      "output_bytes": 3089520,
+      "reduction_percent": 25.3,
+      "images": [
+        {
+          "index": 0,
+          "size": [
+            1024,
+            1024
+          ],
+          "mimeType": "image/jpeg",
+          "bytes": 214631
+        }
+      ],
+      "sensor_pixels": 532,
+      "dark_foot_pixels": 73484,
+      "palette": "CONTIO normal: soft pink-magenta armor, brown-black joints/feet, green sensors",
+      "removed_detached_floor_triangles": 20,
+      "removed_component_triangle_counts": [
+        1,
+        3,
+        16
+      ],
+      "removed_component_bounds": [
+        [
+          [
+            -2.1835365295410156,
+            0.003085462376475334,
+            -1.2813853025436401
+          ],
+          [
+            -1.987117886543274,
+            0.014662723056972027,
+            0.10451052337884903
+          ]
+        ],
+        [
+          [
+            -1.0448671579360962,
+            0.007795432116836309,
+            0.6914110779762268
+          ],
+          [
+            -0.8420218229293823,
+            0.011103731580078602,
+            0.922024667263031
+          ]
+        ],
+        [
+          [
+            -0.6412796378135681,
+            0.005532501731067896,
+            1.0774471759796143
+          ],
+          [
+            -0.5365720987319946,
+            0.007146731484681368,
+            1.1487690210342407
+          ]
+        ]
+      ]
+    },
+    "source_bytes": 4689616,
+    "source_sha256": "1357442fba47bb415edbdc816c3e23f824a2d296aa62e67228513911e0ddf905",
+    "orientation": "Y up, +Z forward; body coordinates in meters",
+    "animation_policy": "Use supplied clips; bind anatomy differs from Meshy despite matching names"
+  }
+}

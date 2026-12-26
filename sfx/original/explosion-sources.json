@@ -1,0 +1,41 @@
+{
+  "source": "Kenney Sci-fi Sounds 1.0",
+  "sourceURL": "https://kenney.nl/assets/sci-fi-sounds",
+  "license": "CC0; sfx/LICENSE-kenney-sci-fi-sounds.txt",
+  "edited": "2026-11-06",
+  "tracks": [
+    {
+      "file": "sfx/original/explosion-clear-1.ogg",
+      "sources": [
+        "sfx/explosionCrunch_000.ogg",
+        "sfx/lowFrequency_explosion_000.ogg"
+      ],
+      "duration": 1.1,
+      "preEncodePeakDb": -1.5,
+      "sha256": "f323f88e682960bf7e5fc9200561a72e7e87ad405bae2814bf9f95b9893869e2",
+      "processing": "[0:a]volume=1[a];[1:a]volume=0.28[b];[a][b]amix=inputs=2:duration=longest:normalize=0,highpass=f=80,equalizer=f=1600:t=o:w=1:g=3,atrim=duration=1.1,afade=t=out:st=0.8500000000000001:d=0.25[out]"
+    },
+    {
+      "file": "sfx/original/explosion-clear-2.ogg",
+      "sources": [
+        "sfx/explosionCrunch_001.ogg",
+        "sfx/lowFrequency_explosion_000.ogg"
+      ],
+      "duration": 1.1,
+      "preEncodePeakDb": -1.5,
+      "sha256": "8fa883c9af0e91399c59d2e59b0cc28f1786f4eabbac872fab1146cc69e928e7",
+      "processing": "[0:a]volume=1[a];[1:a]volume=0.25[b];[a][b]amix=inputs=2:duration=longest:normalize=0,highpass=f=80,equalizer=f=1600:t=o:w=1:g=3,atrim=duration=1.1,afade=t=out:st=0.8500000000000001:d=0.25[out]"
+    },
+    {
+      "file": "sfx/original/explosion-heavy-clear.ogg",
+      "sources": [
+        "sfx/explosionCrunch_002.ogg",
+        "sfx/lowFrequency_explosion_000.ogg"
+      ],
+      "duration": 1.8,
+      "preEncodePeakDb": -1.5,
+      "sha256": "b2d88e72ae5ef4eec38e8d62176a1d7de3c7ab44209974877124e28a1fad459e",
+      "processing": "[0:a]volume=1[a];[1:a]volume=0.5[b];[a][b]amix=inputs=2:duration=longest:normalize=0,highpass=f=80,equalizer=f=1600:t=o:w=1:g=3,atrim=duration=1.8,afade=t=out:st=1.55:d=0.25[out]"
+    }
+  ]
+}

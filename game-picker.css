@@ -1,0 +1,38 @@
+/* In-game pickers (game-picker.js). Same palette as the operations room: deep teal panels, green-grey frames, brass highlight. */
+html{-webkit-tap-highlight-color:transparent}
+body,#intermission,dialog{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.gp-cycler{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:stretch;gap:4px;min-height:39px;width:100%;min-width:0}
+.gp-cycler button{font:inherit;color:#e3ece4;background:linear-gradient(#0d252b,#081a1f);border:1px solid #4f8b81;border-radius:2px;cursor:pointer;touch-action:manipulation}
+.gp-cycler .gp-step{font-size:13px;color:#b7d7cd;padding:0}
+.gp-cycler .gp-value{text-align:left;padding:4px 10px;font-size:15px;font-weight:700;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-color:#7da99d;box-shadow:inset 3px 0 0 #d8b46a}
+.gp-cycler button:hover:not(:disabled),.gp-cycler button:focus-visible{border-color:#d8b46a;color:#fff3d2;outline:none}
+.gp-cycler button:active:not(:disabled){background:#123a40}
+.gp-cycler button:disabled{opacity:.35;cursor:default}
+.gp-shade{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#02090bcc;animation:gpIn .12s ease-out both}
+.gp-menu{display:flex;flex-direction:column;gap:4px;min-width:min(380px,80vw);max-width:90vw;max-height:84dvh;overflow:auto;scrollbar-width:none;padding:10px;background:#07171cf2;border:1px solid #63a89d;box-shadow:0 0 0 1px #0a2a2f,0 0 24px #000c,inset 0 0 0 1px #12343a}
+.gp-menu::-webkit-scrollbar{display:none}
+.gp-menu-head{font-size:11px;letter-spacing:.18em;color:#9cc6b9;padding:2px 4px 6px;border-bottom:1px solid #285a57;margin-bottom:4px}
+.gp-option{font:inherit;font-size:16px;font-weight:700;text-align:left;color:#e3ece4;padding:12px 14px;background:#0b2227;border:1px solid #2f5f5b;border-radius:2px;cursor:pointer;touch-action:manipulation}
+.gp-option[aria-selected="true"]{border-color:#d8b46a;box-shadow:inset 4px 0 0 #d8b46a;color:#fff3d2}
+.gp-option:hover:not(:disabled),.gp-option:focus-visible{border-color:#d8b46a;outline:none;background:#10313a}
+.gp-option:disabled{opacity:.38;cursor:default}
+.gp-toggle{display:flex;align-items:center;gap:8px;font:inherit;color:#d7e3dc;background:transparent;border:1px solid #2f5f5b;border-radius:2px;padding:5px 10px;cursor:pointer;text-align:left;touch-action:manipulation;min-height:32px}
+.gp-toggle .gp-lamp{flex:0 0 auto;width:26px;height:12px;border:1px solid #5f8f86;background:#06161a;position:relative}
+.gp-toggle .gp-lamp::after{content:"";position:absolute;top:1px;left:1px;width:11px;height:8px;background:#3b5a57;transition:left .12s,background .12s}
+.gp-toggle.on{border-color:#d8b46a;color:#fff3d2}
+.gp-toggle.on .gp-lamp::after{left:12px;background:#d8b46a;box-shadow:0 0 6px #d8b46a}
+.gp-toggle:focus-visible{outline:none;border-color:#d8b46a}
+@keyframes gpIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gp-shade{animation:none}}
+@media(max-width:900px) and (orientation:landscape){.gp-cycler{grid-template-columns:32px minmax(0,1fr) 32px;min-height:36px}.gp-cycler .gp-value{font-size:13px;padding:3px 8px}.gp-option{padding:9px 12px;font-size:14px}.gp-toggle{font-size:11px;min-height:28px;padding:3px 8px}}
+/* Volume and sensitivity sliders drawn as game gauges instead of the browser's default slider. */
+input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;cursor:pointer;touch-action:manipulation}
+/* 2026-12-22: the menu volume and sniper-sensitivity sliders were 22px tall, half the 44px touch height. Only the touch area grows; the track and thumb look the same. */
+#systemMenu input[type=range]{height:44px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,#285a57,#0b2227);border:1px solid #4f8b81}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:20px;margin-top:-8px;background:#d8b46a;border:1px solid #fff3d2;border-radius:1px;box-shadow:0 0 6px #d8b46a88}
+input[type=range]::-moz-range-track{height:6px;background:linear-gradient(90deg,#285a57,#0b2227);border:1px solid #4f8b81}
+input[type=range]::-moz-range-thumb{width:14px;height:20px;background:#d8b46a;border:1px solid #fff3d2;border-radius:1px}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #fff3d2}

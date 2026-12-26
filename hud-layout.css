@@ -1,0 +1,28 @@
+/* HUD重なり修正(2026-12-05 ベンチマーク比較 朝夕 第1回の指摘)
+   960x540・マウス操作の画面でだけ効かせる。スマホ(coarse)・低い画面は従来の調整を維持。 */
+@media (pointer:fine) and (min-height:501px){
+  /* 右上: ボタン列(☰ メニュー等)の下に任務タグとタイマーを置く */
+  .topright{top:calc(max(3%,env(safe-area-inset-top)) + 54px)}
+  /* 宇宙の目標高度表示は、タイマーの下へ(インライン指定を上書き) */
+  #spaceAltitude{top:calc(max(3%,env(safe-area-inset-top)) + 134px)!important}
+  /* 下: 操作案内の行を空けるため、下段(HP・武器・レーダー)を持ち上げる */
+  #bottom{bottom:max(5%,44px)}
+  /* HP欄: 折り返さない */
+  #partStatus{white-space:nowrap;letter-spacing:0!important;font-size:9px}
+  /* 無線の顔窓: 左中段から右上(タイマーと宇宙の目標高度の下)へ。参考動画(ドラさん収集 #119、BLUE DESTINY PS3版)では
+     話者の顔窓は右上に一時的に出て、画面中央と自機の周りを隠さない。2026-12-06 ベンチマーク比較 */
+  #ivFieldComms{left:auto!important;right:3%!important;top:calc(max(3%,env(safe-area-inset-top)) + 168px)!important;bottom:auto!important;transform:none!important;width:min(300px,27vw)!important}
+}
+
+/* Damage figure, big at the top left like Target in Sight's (2026-12-09 benchmark #119); the small one in the unit panel keeps only its numbers. */
+#partFigureTL{position:absolute;left:22px;top:14px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));opacity:.95}
+#bottom #partStatus svg{display:none}
+/* 2026-12-22: on phones the objective (left 3%, max 150px) wraps to three lines when a countdown is shown ("… ／ 空母脱出まで 7:59") and ran over the damage figure under it. The figure now sits to the right of that block, level with its first line. top:4px keeps its feet above the boss / ace status bars (13.5% from the top), which touched it by a few px at 740x360 to 802x360. */
+body.mobile-weapon-ui #partFigureTL{top:4px;left:calc(3% + 158px)}
+body.mobile-weapon-ui #partFigureTL svg{width:36px;height:41px}
+/* 経過時間は控えめに（素材は小さい）。2026-12-09 */
+#hud .topright .timer{font-size:18px;letter-spacing:3px;margin-top:8px;opacity:.85}
+/* 2026-12-22: on short phone landscapes (about 568×320) the field radio card, kept just above the ARMOR panel, grew up over the
+   objective's progress bar. Below 340px of height it is made smaller (face 48px), so its top clears the objective block. */
+/* Beck 12/22: the mission-start line (objective + supply note) runs 4-5 lines here and the box grew up into the objective. The box is a little wider (42vw, its corner just touches the lock ring at screen centre) with a 40px face, so all 16 real messages fit in 3; the text is capped at 3 lines so the top never rises past that. */
+@media (pointer:coarse) and (max-height:340px){#ivFieldComms{min-height:52px!important;padding:5px 8px!important;gap:5px;width:min(300px,42vw)!important}#ivFieldComms .iv-field-face{width:40px;min-height:46px}#ivFieldComms .iv-field-copy b{font-size:9px;margin-bottom:1px}#ivFieldComms .iv-field-copy span{font-size:10px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}}

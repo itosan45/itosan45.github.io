@@ -1,0 +1,953 @@
+#intermission{position:fixed;inset:0;z-index:50;background:#0c1518;color:#d9dfd7;font:14px/1.6 system-ui,sans-serif;display:none;user-select:none}#intermission.open{display:flex;flex-direction:column}#intermission *{box-sizing:border-box}#intermission button,#intermission select{font:inherit;min-height:44px;border:1px solid #4c5d59;background:#18272a;color:#dde4db;padding:9px 15px;cursor:pointer;border-radius:3px}#intermission button:disabled{cursor:default;opacity:.45}#intermission button:focus-visible,#intermission select:focus-visible{outline:2px solid #f0cb89;outline-offset:2px}#intermission button.active{color:#f1d398;border-color:#cba55e;background:#413b2a}#intermission .iv-primary{background:#e2bb78;color:#162124;font-weight:700;border-color:#f0d4a2}#intermission h1,#intermission h2,#intermission h3,#intermission p{margin:0 0 12px}#intermission h2{font-size:26px;letter-spacing:.04em}#intermission h3{font-size:18px}#intermission .iv-muted{color:#a4b5ac;font-size:12px}#intermission .iv-kicker{color:#b9a67e;font-size:11px;letter-spacing:.17em}#intermission .iv-header{display:flex;align-items:center;gap:18px;min-height:62px;padding:8px 22px;border-bottom:1px solid #54605a;background:#111e21}#intermission .iv-brand{font-weight:800;letter-spacing:.12em;font-size:17px;white-space:nowrap}#intermission nav{display:flex;gap:6px;flex:1}#intermission .iv-points{color:#f0ca83;white-space:nowrap;font:bold 18px monospace}#intermission .iv-content{flex:1;min-height:0;overflow:auto;padding:20px 22px;background:radial-gradient(ellipse at 60% 10%,#27332d55,transparent 75%)}#intermission .iv-footer{padding:8px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #475852;background:#101e21;min-height:64px}#intermission .iv-footer p{margin:0}#intermission .iv-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;min-height:100%}#intermission .iv-panel{border:1px solid #4a5c55;background:#152125dd;padding:18px;min-width:0}#intermission .iv-list{display:flex;flex-direction:column;gap:8px}#intermission .iv-list button{text-align:left;display:flex;gap:12px;justify-content:space-between;align-items:center}#intermission .iv-mission{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1fr);gap:20px;align-items:center}#intermission .iv-map{width:100%;height:auto;max-height:360px;background:#112128;border:1px solid #59716a}#intermission .iv-map text{fill:#d5dace;font:12px monospace}#intermission .iv-tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#intermission .iv-tags span{padding:4px 8px;border:1px solid #48645c;font-size:12px}#intermission .iv-log{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;background:#1d2424;overflow:hidden}#intermission .iv-log img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;filter:grayscale(.8) brightness(.54);z-index:-1}#intermission .iv-dialog{padding:24px;background:linear-gradient(transparent,#10191bf5 25%);padding-top:60px}#intermission #ivDialogue{font-size:22px;max-width:800px;min-height:70px;line-height:1.9}#intermission .iv-log button{float:right}#intermission .iv-shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}#intermission .iv-card{display:flex;flex-direction:column;justify-content:space-between;min-height:180px}#intermission .iv-card p{font-size:12px;color:#adbbb1}#intermission .iv-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}#intermission .iv-price{color:#edc985;font:18px monospace}#intermission .iv-hangar{display:grid;grid-template-columns:minmax(260px,1.2fr) minmax(240px,1fr);gap:18px;height:100%;min-height:400px}#intermission iframe{width:100%;height:100%;min-height:350px;border:1px solid #4c655e;background:#1a282b}#intermission .iv-form label{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:10px;margin:0 0 12px}#intermission .iv-form select{width:100%;min-width:0}#intermission .iv-stat{display:flex;justify-content:space-between;border-bottom:1px solid #41554c;padding:8px 0}#intermission .iv-result{border-left:3px solid #d8b777;padding:12px 18px;margin:0 0 18px;background:#383a2966}#intermission .iv-warning{color:#f1c77b}body.intermission-open #hud,body.intermission-open #titleScreen{visibility:hidden!important}body.intermission-open #game{visibility:hidden}#ivNotice{min-height:20px;font-size:12px;color:#c9d5c8}#titleRoom{margin-top:10px}#roomButton{display:block}
+@media(max-width:900px){#intermission{font-size:12px}#intermission .iv-header{padding:4px 12px;gap:8px;min-height:54px}#intermission .iv-brand{font-size:13px;letter-spacing:.05em}#intermission nav{gap:4px}#intermission button,#intermission select{padding:8px 10px}#intermission .iv-points{font-size:15px}#intermission h2{font-size:21px}#intermission .iv-content{padding:10px 12px}#intermission .iv-footer{padding:6px 12px;min-height:58px}#intermission .iv-grid{grid-template-columns:160px minmax(0,1fr);gap:10px}#intermission .iv-panel{padding:12px}#intermission .iv-mission{gap:12px;grid-template-columns:minmax(140px,.8fr) minmax(200px,1fr)}#intermission .iv-hangar{min-height:300px;gap:12px}#intermission iframe{min-height:290px}#intermission #ivDialogue{font-size:17px;min-height:55px}#intermission .iv-dialog{padding:16px;padding-top:40px}#intermission .iv-list{gap:5px}#intermission .iv-list button{padding:8px;font-size:12px}#intermission .iv-shop{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}}
+@media(max-width:600px){#intermission .iv-brand{display:none}#intermission .iv-grid{grid-template-columns:1fr}#intermission .iv-list{display:grid;grid-template-columns:1fr 1fr}#intermission .iv-mission,#intermission .iv-hangar{grid-template-columns:1fr}#intermission .iv-footer .iv-muted{display:none}#intermission .iv-map{max-height:240px}}
+/* The battle HUD also styles header elements; keep this header in document flow. */
+#intermission .iv-header{position:relative;inset:auto;width:100%;flex-shrink:0;z-index:1}#intermission .iv-log img{pointer-events:none}#intermission .iv-footer{flex-shrink:0}
+#intermission .iv-shop-shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}#intermission .iv-shop-preview{position:sticky;top:0}#intermission .iv-shop-preview iframe{height:300px;min-height:260px;margin-bottom:12px}#intermission .iv-card{gap:8px}#intermission .iv-part-symbol{font-size:100px;text-align:center;color:#9ce1d1;padding:35px 0;background:#203130;margin-bottom:14px}@media(max-width:900px){#intermission .iv-shop-shell{grid-template-columns:minmax(0,1fr) 220px;gap:10px}#intermission .iv-shop-preview iframe{height:220px;min-height:180px}}@media(max-width:600px){#intermission .iv-shop-shell{grid-template-columns:1fr}#intermission .iv-shop-preview{position:static}}
+/* A desktop rule in the legacy HUD used display:contents for this menu.
+   Give the expanded menu its own scrollable panel on every viewport. */
+#systemMenu.open{position:fixed;top:74px;right:16px;left:auto;bottom:auto;width:min(340px,calc(100vw - 32px));min-width:0;max-height:calc(100dvh - 90px);overflow:auto;display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:14px;background:#0b2329fa;border:1px solid #8daf9c77;box-shadow:0 15px 50px #0009;z-index:40}#systemMenu.open>*{flex-shrink:0;max-width:100%}#systemMenu.open button.utility{width:100%;min-height:44px;text-align:left;white-space:normal}#systemMenu.open label{min-width:0}#frameSelect{max-width:100%}
+#systemMenu.open #returnTitle{display:block}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-hangar{min-height:0;height:auto;align-items:start}#intermission .iv-hangar>div:first-child{position:sticky;top:0}#intermission .iv-hangar iframe{height:calc(100dvh - 170px);min-height:180px;max-height:320px}#intermission .iv-hangar>div:first-child p{font-size:10px;margin-top:5px}}
+/* Commander communication and the opening story share existing room navigation. */
+#intermission .iv-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#intermission .iv-comms{max-width:1200px;margin:auto;display:flex;flex-direction:column;gap:14px}
+#intermission .iv-comm-upper{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+#intermission .iv-comm-portrait{position:relative;aspect-ratio:1.56;overflow:hidden;background:#182321;border:1px solid #829083;isolation:isolate}
+#intermission .iv-comm-portrait img{position:absolute;width:188.7%;max-width:none;height:auto;left:-3.1%;top:-14.4%;pointer-events:none}
+#intermission .iv-comm-portrait>span{position:absolute;left:10px;top:8px;background:#12251ee0;color:#b4d6c6;padding:3px 8px;font:11px monospace}
+#intermission .iv-comm-info{border:1px solid #4a5c55;padding:18px;min-width:0;background:#182523}
+#intermission .iv-comm-info svg{width:100%;height:auto;max-height:160px;background:#142421}
+#intermission .iv-comm-dialog{border:1px solid #6e7c6e;background:#111c1c;padding:18px}
+#intermission #ivCommText{font-size:20px;line-height:1.8;min-height:72px;white-space:pre-line}
+#intermission #ivCommLog{color:#becac1;font-size:13px}#intermission #ivCommLog summary{cursor:pointer;min-height:44px;padding:9px 0}#intermission #ivCommLog p{border-left:2px solid #647568;padding-left:12px}
+#intermission .iv-prologue{min-height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#101b1cf2,#101b1cb0),url('./assets/intermission/prologue/scene-01.webp') center/cover}
+#intermission .iv-prologue-copy{max-width:850px;padding:36px;width:100%}#intermission #ivPrologueCount{color:#a6b6ac;margin:10px 0}#intermission #ivPrologueTitle{font-size:32px}#intermission #ivPrologueText{font-size:21px;line-height:2;white-space:pre-line}
+#intermission[data-view=prologue] nav,#intermission[data-view=prologue] #ivLaunch{display:none}
+#ivFieldComms{position:fixed;z-index:12;top:70px;left:50%;transform:translateX(-50%);max-width:420px;width:45vw;background:#0d201dea;color:#d5dfd4;border-left:2px solid #d4b778;padding:8px 12px;font:13px/1.6 system-ui;pointer-events:none}#ivFieldComms[hidden]{display:none}
+@media(max-width:900px){#intermission .iv-comm-upper{gap:10px}#intermission .iv-comm-info,#intermission .iv-comm-dialog{padding:12px}#intermission #ivCommText{font-size:16px;min-height:58px}#intermission .iv-comm-info svg{max-height:100px}#intermission .iv-prologue-copy{padding:20px}#intermission #ivPrologueTitle{font-size:24px}#intermission #ivPrologueText{font-size:17px;line-height:1.8}#ivFieldComms{font-size:11px;width:40vw;top:62px;padding:5px 8px}}
+@media(max-width:600px){#intermission .iv-comm-upper{grid-template-columns:1fr}#intermission .iv-comm-info svg{max-height:140px}#intermission .iv-prologue-copy{padding:18px}}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-comms{gap:8px}#intermission .iv-comm-upper{height:145px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}#intermission .iv-comm-portrait{aspect-ratio:auto;height:145px}#intermission .iv-comm-portrait img{top:-35%}#intermission .iv-comm-info{padding:7px 10px;overflow:auto}#intermission .iv-comm-info h2{font-size:19px;margin-bottom:4px}#intermission .iv-comm-info p{margin-bottom:3px;font-size:11px}#intermission .iv-comm-info svg{height:45px}#intermission .iv-comm-dialog{padding:8px 10px}#intermission #ivCommText{font-size:15px;min-height:45px;line-height:1.6;margin-bottom:3px}#intermission #ivCommLog summary{min-height:32px;padding:4px 0}#intermission .iv-comm-dialog .iv-actions{margin-top:4px}}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-comm-upper,#intermission .iv-comm-portrait{height:120px}#intermission .iv-comm-info svg{height:32px}#intermission .iv-comm-info .iv-muted{font-size:10px}#intermission .iv-comm-dialog .iv-actions{position:sticky;bottom:0;background:#111c1c;padding-top:3px;z-index:1}#intermission #ivCommLog summary{min-height:28px;padding:2px 0}}
+
+.support-order{padding:12px 0;border-top:1px solid #6b8770}.support-order p,#supportAimStatus{font:12px/1.5 system-ui;color:#b8cfbe;margin:5px 0}#supportMap{display:block;width:100%;height:180px;touch-action:none;background:#132927;border:1px solid #6c8b73;cursor:crosshair}.support-actions{display:flex;gap:10px;margin:8px 0}.support-actions button{min-height:44px}#supportConfirm{border-color:#ebbd7d;color:#efcb91}@media(max-height:500px){#supportMap{height:120px}}
+
+#ivSoundToggle{flex-shrink:0;min-width:64px;min-height:44px;padding:8px;font-size:11px}
+@media(max-width:700px){.iv-header{flex-wrap:wrap}#ivSoundToggle{margin-left:auto}}
+
+.iv-bgm-volume{display:flex;align-items:center;gap:8px;font:11px monospace;color:#a8bdb2}.iv-bgm-volume input{width:100px;min-height:30px;accent-color:#dbbd7f}
+#intermission .iv-footer>div:first-child{display:grid;grid-template-columns:138px minmax(0,1fr);column-gap:12px;align-items:center;min-width:0}
+#intermission .iv-bgm-volume{grid-column:1;grid-row:1 / span 2;margin:0}
+#intermission .iv-bgm-volume input{min-height:44px;width:100px}
+#intermission #ivNotice,#intermission #ivSaveStatus{grid-column:2;margin:0}
+#intermission #ivNotice:empty{display:none}
+@media(max-width:600px){#intermission .iv-footer{flex-wrap:wrap}#intermission .iv-footer>div:first-child{grid-template-columns:138px minmax(0,1fr);flex:1 1 100%}}
+
+/* Short field communications stay beside the view, above the left stick. */
+#ivFieldComms{top:auto!important;left:3%!important;bottom:calc(22% + 115px);transform:none!important;width:min(280px,30vw)!important;max-height:none;overflow:visible;font-size:11px;line-height:1.5;padding:7px 9px}
+#radio{top:auto!important;left:3%!important;bottom:calc(22% + 115px)!important;transform:none!important;width:min(280px,30vw)!important;max-height:none;overflow:visible}
+body:has(#ivFieldComms:not([hidden])) #radio{display:none!important}
+
+#intermission .iv-live-portrait{background:#172021}
+#intermission .iv-comm-actor{position:absolute;height:100%;aspect-ratio:1;left:50%;transform:translateX(-50%);background-size:300% 200%;background-image:url(./assets/intermission/commander/speech.webp?v=anime-20261216)}
+#intermission .iv-comm-mouth,#intermission .iv-comm-eyes{position:absolute;inset:0;background-size:300% 200%;background-image:url(./assets/intermission/commander/speech.webp?v=anime-20261216)}
+#intermission .iv-comm-mouth{clip-path:inset(56% 30% 30% 29%)}
+#intermission .iv-comm-eyes{clip-path:inset(38% 27% 48% 26%)}
+#intermission .iv-comm-actor[data-gesture="salute"]{transform:translateX(-50%) scale(1.08);transform-origin:50% 0}
+
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-comm-actor{height:112%;top:0}}
+
+/* Operations terminal: dense mission dossier and persistent section tabs.
+   The spatial organization follows the observed PS3 reference; all artwork,
+   wording and mission data are original IRON VERDICT material. */
+#intermission{--iv-cyan:#82d9cf;--iv-line:#4d888d;--iv-amber:#d6ac67;background:#07131a;color:#dbe9e8}
+#intermission .iv-header{background:linear-gradient(180deg,#122a32,#0c1a21);border-bottom:2px solid var(--iv-line);box-shadow:0 4px 22px #0008}
+#intermission .iv-brand{color:#edf7f2;text-shadow:0 0 14px #65ddd055}
+#intermission nav button{background:#102830;border:1px solid #57878a;color:#b7d4d0;letter-spacing:.08em}
+#intermission nav button.active{background:#21433e;color:#eafff7;border-color:var(--iv-cyan);box-shadow:inset 0 -2px var(--iv-cyan),0 0 12px #3bc8bd33}
+#intermission .iv-content{background:radial-gradient(ellipse at 42% 54%,#16555284 0%,#0c2a34a0 40%,#07151c 78%),repeating-linear-gradient(25deg,transparent 0 68px,#65b4b71a 69px 70px),repeating-linear-gradient(115deg,transparent 0 68px,#65b4b71a 69px 70px);}
+#intermission .iv-footer{background:#091b22;border-top:1px solid #5c8d8e}
+#intermission .iv-primary{background:#bca071;color:#101c1e;border-color:#e0c68e;font-weight:700}
+#intermission .iv-grid{grid-template-columns:minmax(180px,23%) minmax(0,1fr)}
+#intermission .iv-list{border:1px solid #598188;background:#071b23c9;padding:10px;align-content:start}
+#intermission .iv-list:before{content:'MISSION LIST  /  作戦選択';display:block;color:#a4d9d7;font:12px monospace;letter-spacing:.13em;padding:5px 7px 11px}
+#intermission .iv-list button{background:#10222a;border:1px solid #526f73;border-left:3px solid transparent;border-radius:0;min-height:40px;line-height:1.25}
+#intermission .iv-list button.active{background:#604e39;border-color:#d5ae71;border-left-color:#f2c17a;color:#fff}
+#intermission .iv-list button:disabled{opacity:.5}
+#intermission .iv-panel{border:1px solid #72999a;background:#0c2028d9;box-shadow:0 12px 35px #0006}
+#intermission .iv-mission{grid-template-columns:minmax(220px,1.1fr) minmax(290px,1fr);align-items:stretch;gap:16px}
+#intermission .iv-map-frame{position:relative;min-height:310px;border:1px solid #5c9398;background:#0e2d32;overflow:hidden}
+#intermission .iv-map-frame:before{content:'TACTICAL MAP / 現地配置';position:absolute;top:8px;left:8px;z-index:1;padding:4px 7px;font:11px monospace;letter-spacing:.1em;color:#d1e7e1;background:#081a20ce;pointer-events:none}
+#intermission .iv-map-frame .iv-map{height:100%;max-height:none;border:0;background:transparent}
+#intermission .iv-mission-copy{min-width:0;display:flex;flex-direction:column;gap:9px}
+#intermission .iv-mission-copy h2{color:#f3d29b;font-size:24px;line-height:1.2;margin:0 0 4px}
+#intermission .iv-mission-story{line-height:1.65;margin:0}
+#intermission .iv-orders{display:grid;gap:0;margin:3px 0 0;border-top:1px solid #547779}
+#intermission .iv-orders div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px;border-bottom:1px solid #416267;padding:7px 0}
+#intermission .iv-orders dt{color:#dcb76e;font-weight:700}
+#intermission .iv-orders dd{margin:0;color:#e2edeb}
+#intermission .iv-actions{border-top:1px solid #456b70;padding-top:12px}
+#intermission .iv-actions button{min-height:44px}
+#intermission .iv-comms,#intermission .iv-shop-shell,#intermission .iv-hangar{background:#0c2028c9}
+#intermission .iv-comm-portrait,#intermission .iv-comm-info,#intermission .iv-comm-dialog,#intermission .iv-card,#intermission iframe{border-color:#58878b}
+@media(max-width:900px){#intermission .iv-grid{grid-template-columns:150px minmax(0,1fr)}#intermission .iv-mission{grid-template-columns:minmax(160px,1fr) minmax(185px,1fr);gap:9px}#intermission .iv-map-frame{min-height:185px}#intermission .iv-list{padding:5px}#intermission .iv-list:before{font-size:9px;padding:4px}#intermission .iv-list button{font-size:11px;min-height:36px}#intermission .iv-mission-copy h2{font-size:19px}#intermission .iv-orders div{grid-template-columns:65px minmax(0,1fr);padding:4px 0;font-size:11px}#intermission .iv-mission-story{font-size:11px}#intermission .iv-tags{margin:2px 0}}
+@media(max-width:600px){#intermission .iv-grid{grid-template-columns:1fr}#intermission .iv-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#intermission .iv-list:before{display:none}#intermission .iv-list button{flex:0 0 155px;scroll-snap-align:start}#intermission .iv-mission{grid-template-columns:1fr}#intermission .iv-map-frame{min-height:180px}}
+/* 2009 operation hangar hierarchy: selectable equipment at left, the machine at right. */
+#intermission .iv-shop-shell{grid-template-columns:minmax(290px,.9fr) minmax(0,1.1fr);gap:12px}
+#intermission .iv-shop{grid-template-columns:1fr;gap:4px}
+#intermission .iv-shop .iv-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 13px;border-left:3px solid #5a999b;min-height:72px}
+#intermission .iv-shop .iv-card h3{font-size:15px;margin:0}
+#intermission .iv-shop .iv-card p{grid-column:1;margin:0;font-size:11px}
+#intermission .iv-shop .iv-card>button{grid-column:2;grid-row:1/3;font-size:11px}
+#intermission .iv-shop .iv-card-bottom{grid-column:1/-1;justify-content:space-between}
+#intermission .iv-shop-preview{top:0;min-height:440px;border-top:2px solid #81bec0}
+#intermission .iv-shop-preview iframe{height:min(54dvh,430px);min-height:280px}
+#intermission .iv-hangar{grid-template-columns:minmax(290px,.75fr) minmax(0,1.25fr)}
+#intermission .iv-hangar>div:first-child{order:2;min-width:0}
+#intermission .iv-hangar>.iv-panel{order:1;border-top:2px solid #81bec0}
+#intermission .iv-hangar iframe{height:min(72dvh,580px)}
+@media(max-width:900px){#intermission .iv-shop-shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#intermission .iv-shop-preview{min-height:0}#intermission .iv-shop-preview iframe{height:240px;min-height:180px}#intermission .iv-hangar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#intermission .iv-hangar iframe{height:300px}}
+@media(max-width:600px){#intermission .iv-shop-shell,#intermission .iv-hangar{grid-template-columns:1fr}#intermission .iv-hangar>div:first-child{order:1}#intermission .iv-hangar>.iv-panel{order:2}}
+#intermission .iv-content{background:linear-gradient(90deg,#071a23ed,#081b24dc),url('./assets/intermission/base-bg.webp') center/cover fixed}
+#intermission:has(.iv-hangar) .iv-content,#intermission:has(.iv-shop-shell) .iv-content{background:linear-gradient(90deg,#071a23d8,#081b24ad),url('./assets/intermission/hangar-bg.webp') center/cover fixed}
+/* Fixed console pages: no document, panel, or equipment-list scrollbars. */
+#intermission[data-view="shop"] .iv-content,#intermission[data-view="hangar"] .iv-content{overflow:hidden;padding:8px 12px}
+#intermission .iv-shop-shell,#intermission .iv-hangar{height:100%;min-height:0;gap:6px;background:transparent}
+#intermission .iv-shop-shell{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr)}
+#intermission .iv-shop-left{display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid #6b9c9e;background:#071d25e8;padding:8px}
+#intermission .iv-shop{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));flex:1;min-height:0;gap:3px;overflow:hidden}
+#intermission .iv-shop-row{width:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;border-radius:0;border:1px solid #456c72;background:#09232bdc;padding:8px 11px}
+#intermission .iv-shop-row.active{background:#24433c;border-color:#d1b978;box-shadow:inset 3px 0 #e9c789}
+#intermission .iv-shop-row-name{font-size:16px;font-weight:700;white-space:normal;line-height:1.2}
+#intermission .iv-shop-row-price{font:12px monospace;color:#dfc182;white-space:nowrap}
+#intermission .iv-shop-pages,#intermission .iv-equip-pages{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-shrink:0;padding-top:5px;font:12px monospace}
+#intermission .iv-shop-pages button,#intermission .iv-equip-pages button{min-height:38px;padding:4px 9px}
+#intermission .iv-shop-preview{height:100%;min-height:0;position:static;padding:8px;display:flex;flex-direction:column;overflow:hidden}
+#intermission .iv-shop-preview h3{font-size:17px;margin:0 0 5px}
+#intermission .iv-shop-preview iframe,#intermission .iv-shop-preview .iv-part-symbol{height:100%;min-height:0;flex:1;margin:0}
+#intermission .iv-shop-details,#intermission .iv-hangar-stats{min-width:0;min-height:0;overflow:hidden;padding:12px;background:#071d25e8;border-top:2px solid #91b9ae}
+#intermission .iv-shop-details h3,#intermission .iv-hangar-stats h3{font-size:16px;margin-bottom:12px}
+#intermission .iv-shop-details p{font-size:12px;line-height:1.5}
+#intermission .iv-shop-details .iv-price{font-size:18px;color:#e8c787;margin-top:16px}
+#intermission .iv-shop-details button{width:100%;white-space:normal}
+#intermission .iv-hangar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.7fr)}
+#intermission .iv-hangar>.iv-form{order:1;padding:10px;overflow:hidden;min-width:0;min-height:0}
+#intermission .iv-hangar>.iv-hangar-visual{order:2;position:relative;min-width:0;min-height:0}
+#intermission .iv-hangar>.iv-hangar-stats{order:3}
+#intermission .iv-hangar iframe{width:100%;height:100%;min-height:0;max-height:none}
+#intermission .iv-hangar .iv-form h2{font-size:19px;margin:0 0 8px}
+#intermission .iv-hangar .iv-equip-row{min-height:49px;gap:7px;margin:0;align-items:center}
+#intermission .iv-hangar .iv-equip-row select{min-height:39px}
+#intermission .iv-dual-label{min-height:35px;font-size:12px}
+#intermission .iv-equip-pages{display:none}
+#intermission .iv-hangar-stats .iv-stat{display:flex;flex-wrap:wrap;gap:3px;padding:8px 0}
+#intermission .iv-hangar-stats .iv-stat b{margin-left:auto}
+#intermission .iv-hangar-stats .iv-muted{font-size:11px;margin-top:16px}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="shop"] .iv-content,#intermission[data-view="hangar"] .iv-content{padding:3px 6px}
+ #intermission .iv-shop-shell,#intermission .iv-hangar{grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,.7fr);gap:4px}
+ #intermission .iv-shop-left,#intermission .iv-shop-preview,#intermission .iv-shop-details,#intermission .iv-hangar>.iv-form,#intermission .iv-hangar-stats{padding:5px}
+ #intermission .iv-shop{grid-template-rows:repeat(6,minmax(0,1fr))}
+ #intermission .iv-shop-row{padding:4px 6px}
+ #intermission .iv-shop-row-name{font-size:13px}
+ #intermission .iv-shop-row-price{font-size:10px}
+ #intermission .iv-shop-preview h3,#intermission .iv-shop-details h3,#intermission .iv-hangar-stats h3{font-size:13px;margin:0 0 4px}
+ #intermission .iv-shop-details p{font-size:10px;margin:0 0 5px}
+ #intermission .iv-shop-details .iv-price{font-size:14px;margin:4px 0}
+ #intermission .iv-shop-details button{font-size:10px;padding:3px;min-height:36px}
+ #intermission .iv-shop-pages button,#intermission .iv-equip-pages button{min-height:33px;padding:3px 5px;font-size:10px}
+ #intermission .iv-hangar>.iv-hangar-visual{position:relative;top:auto}
+ #intermission .iv-hangar iframe{height:100%;min-height:0;max-height:none}
+ #intermission .iv-hangar .iv-form h2{font-size:14px;margin:0 0 4px}
+ #intermission .iv-hangar .iv-equip-row{display:none;min-height:48px}
+ #intermission .iv-hangar[data-page="0"] .iv-equip-row[data-mobile-page="0"],#intermission .iv-hangar[data-page="1"] .iv-equip-row[data-mobile-page="1"]{display:flex}
+ #intermission .iv-hangar .iv-equip-row select{min-height:39px;padding:4px;font-size:11px}
+ #intermission .iv-equip-pages{display:flex}
+ #intermission .iv-dual-label{min-height:30px;font-size:10px;white-space:nowrap}
+ /* Each dual option sits on the page of the weapon it belongs to (guns with the primary, blades with the melee), so the pager never drops under the footer (2026-11-01 user report). */
+ #intermission .iv-hangar .iv-dual-label{display:none}
+ #intermission .iv-hangar[data-page="0"] .iv-dual-label[data-mobile-page="0"],#intermission .iv-hangar[data-page="1"] .iv-dual-label[data-mobile-page="1"]{display:flex;align-items:center;gap:6px}
+ #intermission .iv-hangar-stats .iv-stat{font-size:10px;padding:6px 0}
+ #intermission .iv-hangar-stats .iv-muted{font-size:9px;margin-top:5px}
+}
+#intermission .iv-shop-shell,#intermission .iv-hangar{align-items:stretch}
+#intermission .iv-shop-left,#intermission .iv-shop-preview,#intermission .iv-shop-details,#intermission .iv-hangar>.iv-form,#intermission .iv-hangar>.iv-hangar-visual,#intermission .iv-hangar-stats{height:100%}
+#intermission .iv-hangar>.iv-hangar-visual{overflow:hidden}
+/* Stronger equipment-terminal hierarchy informed by the PS3 hangar reference. */
+#intermission[data-view="shop"] .iv-shop-left,#intermission[data-view="shop"] .iv-shop-preview,#intermission[data-view="shop"] .iv-shop-details,#intermission[data-view="hangar"] .iv-form,#intermission[data-view="hangar"] .iv-hangar-visual,#intermission[data-view="hangar"] .iv-hangar-stats{border-color:#75bf9a;box-shadow:inset 0 0 0 1px #214f43,0 0 12px #113f35aa;border-radius:0}
+#intermission[data-view="shop"] .iv-shop-row{border-color:#477c67}
+#intermission[data-view="shop"] .iv-shop-row.active{border-color:#bde89a;color:#fff4c8;box-shadow:inset 4px 0 #e8c577,0 0 7px #427b53}
+#intermission[data-view="shop"] .iv-shop-pages,#intermission[data-view="hangar"] .iv-equip-pages{border-top:1px solid #6a9c78}
+#intermission[data-view="hangar"] .iv-hangar-stats .iv-stat{border-bottom:1px solid #5a926d}
+#intermission[data-view="shop"] .iv-shop-details h3,#intermission[data-view="hangar"] .iv-hangar-stats h3{color:#b5e5be;letter-spacing:.06em}
+
+#intermission .iv-shop{align-items:stretch;align-content:stretch}
+#intermission .iv-shop-row{height:100%}
+#intermission .iv-footer{min-height:54px}
+#intermission .iv-footer-actions{display:flex;align-items:center;gap:7px}
+#intermission .iv-room-more{position:relative}
+#intermission .iv-room-more summary{display:grid;place-items:center;min-width:36px;min-height:36px;border:1px solid #5b7773;cursor:pointer;list-style:none;font-size:20px;line-height:1}
+#intermission .iv-room-more summary::-webkit-details-marker{display:none}
+#intermission .iv-room-more button{position:absolute;right:0;bottom:42px;width:130px;z-index:5;background:#0c2228f5}
+#intermission[data-view="comms"] #ivLaunch,#intermission[data-view="report"] #ivLaunch{display:none}
+#intermission[data-view="comms"] #ivCommBack,#intermission[data-view="comms"] #ivCommHangar,#intermission[data-view="report"] #ivCommBack,#intermission[data-view="report"] #ivCommHangar{display:none}
+#intermission .iv-header #ivSoundToggle,#intermission .iv-header [data-bgm-toggle]{display:none}
+#intermission .iv-mission-pages{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;font:11px monospace}
+#intermission .iv-mission-pages button{padding:4px 7px;min-height:36px}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-content{overflow:hidden;padding:3px 6px}
+ #intermission .iv-grid{height:100%;min-height:0;align-items:stretch;gap:5px}
+ #intermission .iv-list{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:4px}
+ #intermission .iv-list:before{font-size:8px;padding:2px 3px 4px}
+ #intermission .iv-list button[data-mission]{min-height:0;flex:1;padding:3px 5px;font-size:10px}
+ #intermission .iv-list .iv-mission-pages button{min-height:30px;flex:none;padding:2px 3px;font-size:9px}
+ #intermission .iv-grid>.iv-panel{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:5px}
+ #intermission .iv-mission{flex:1;min-height:0;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5px}
+ #intermission .iv-map-frame{height:100%;min-height:0}
+ #intermission .iv-mission-copy{gap:2px;overflow:hidden}
+ #intermission .iv-mission-copy .iv-kicker{font-size:9px}
+ #intermission .iv-mission-copy h2{font-size:17px;margin:0}
+ #intermission .iv-mission-story{font-size:10px;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #intermission .iv-mission-copy .iv-tags,#intermission .iv-mission-copy .iv-muted{display:none}
+ #intermission .iv-orders{margin:0}
+ #intermission .iv-orders div{padding:2px 0;font-size:10px}
+ #intermission .iv-grid>.iv-panel>.iv-actions{flex:none;margin:3px 0 0;gap:5px}
+ #intermission .iv-grid>.iv-panel>.iv-actions button{min-height:32px;padding:3px 7px;font-size:10px}
+ #intermission .iv-grid>.iv-panel>.iv-warning,#intermission .iv-grid>.iv-panel>.iv-result{font-size:9px;margin:0 0 2px;padding:1px}
+}
+#intermission .iv-pilot-card{display:flex;align-items:center;gap:10px;margin-top:12px;padding:7px;border:1px solid #5c9879;background:#0c2827d9;min-height:82px}
+#intermission .iv-pilot-card img{width:68px;height:68px;object-fit:cover;object-position:center 22%;flex:none}
+#intermission .iv-pilot-card div{display:flex;flex-direction:column;gap:4px;min-width:0}
+#intermission .iv-pilot-card b{color:#cfe8b6;font:13px monospace}
+#intermission .iv-pilot-card span{color:#9dbdb3;font-size:11px}
+#intermission .iv-hangar>.iv-form{display:flex;flex-direction:column}
+#intermission .iv-hangar>.iv-form .iv-pilot-card{margin-top:auto}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-pilot-card{display:none}}
+#intermission #ivSaveStatus{display:none}
+#intermission .iv-footer #ivNotice:empty{display:none}
+#intermission .iv-footer{min-height:48px;padding:3px 12px}
+#intermission .iv-footer #ivLaunch{min-height:40px}
+#intermission #ivSaveStatus.iv-warning{display:block;color:#f3bb8b;font-size:11px;margin:0}
+#intermission[data-view="comms"] .iv-footer,#intermission[data-view="report"] .iv-footer{display:none}
+#intermission .iv-header{min-height:42px;padding:3px 12px;gap:12px}
+#intermission .iv-brand{font-size:14px}
+#intermission .iv-nav-menu{position:relative;order:1}
+#intermission .iv-nav-menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;min-height:34px;min-width:68px;padding:3px 9px;border:1px solid #76b090;color:#d8e8d2;font:12px monospace;letter-spacing:.08em}
+#intermission .iv-nav-menu summary::-webkit-details-marker{display:none}
+#intermission .iv-nav-menu[open] nav{position:absolute;z-index:15;top:38px;right:0;display:flex;flex-direction:column;min-width:190px;max-width:calc(100vw - 24px);gap:2px;padding:5px;border:1px solid #8bc69d;background:#081e24f7;box-shadow:0 10px 30px #000a}
+#intermission .iv-nav-menu nav button{min-height:40px;text-align:left;border-radius:0;white-space:nowrap}
+#intermission .iv-nav-menu #ivClose,#intermission .iv-nav-menu #ivTitle{position:absolute;z-index:15;top:216px;right:0;width:190px;text-align:left;min-height:40px;border:1px solid #8bc69d;border-radius:0;background:#081e24f7}#intermission .iv-nav-menu #ivTitle{top:258px}
+#intermission .iv-header .iv-points{margin-left:auto}
+#intermission .iv-footer{min-height:44px}
+#intermission .iv-footer-actions{margin-left:auto}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-header{min-height:38px;padding:2px 8px}#intermission .iv-brand{font-size:11px}#intermission .iv-nav-menu summary{min-height:32px;min-width:58px;font-size:10px}#intermission .iv-nav-menu[open] nav{top:35px}#intermission .iv-footer{min-height:43px}}
+#intermission .iv-nav-menu:not([open]) nav,#intermission .iv-nav-menu:not([open]) #ivClose,#intermission .iv-nav-menu:not([open]) #ivTitle{display:none}
+@font-face{font-family:'IV Console';src:url('/assets/intermission/fonts/Rajdhani-SemiBold.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'IV Console';src:url('/assets/intermission/fonts/Rajdhani-Bold.woff') format('woff');font-weight:700;font-display:swap}
+#intermission{font-family:'IV Console','Noto Sans JP',system-ui,sans-serif;letter-spacing:.015em}
+#intermission .iv-brand,#intermission .iv-kicker,#intermission .iv-list:before,#intermission .iv-points,#intermission .iv-shop-row-price,#intermission .iv-nav-menu summary{font-family:'IV Console','Noto Sans JP',sans-serif;font-weight:700;letter-spacing:.1em}
+#intermission .iv-panel,#intermission .iv-shop-left,#intermission .iv-shop-preview,#intermission .iv-shop-details,#intermission .iv-hangar-stats,#intermission .iv-comm-info,#intermission .iv-comm-dialog{box-shadow:inset 0 0 0 1px #5dd7942b,0 0 12px #3fc47724}
+#intermission .iv-list button.active,#intermission .iv-shop-row.active{background:linear-gradient(90deg,#83542e,#44372b 72%,#24372d);border-color:#f2c477;box-shadow:inset 4px 0 #ffd57f,0 0 8px #f2b66955}
+#intermission .iv-mission-copy h2,#intermission .iv-comm-info h2{color:#f5d196;text-shadow:0 0 8px #e4a54a44}
+
+/* Mission briefing reveal: let the operation map establish the scene before its details. */
+@keyframes ivBriefingPanelIn{0%{opacity:0;transform:translateY(20px)}65%{opacity:1;transform:translateY(-3px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes ivBriefingMapIn{0%{opacity:.12;transform:scale(1.12);filter:brightness(2.1) saturate(.35);box-shadow:0 0 0 #4cc9b700}65%{opacity:1;filter:brightness(1.5) saturate(1.2);box-shadow:0 0 34px #4cc9b799}100%{opacity:1;transform:scale(1);filter:brightness(1) saturate(1);box-shadow:0 0 18px #4cc9b755}}
+@keyframes ivBriefingListIn{0%{opacity:0;transform:translateX(-28px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes ivBriefingSweep{0%{transform:translateX(-120%) skewX(-12deg);opacity:0}18%{opacity:.9}82%{opacity:.78}100%{transform:translateX(160%) skewX(-12deg);opacity:0}}
+#intermission[data-view="briefing"] .iv-list{animation:ivBriefingListIn .8s cubic-bezier(.2,.75,.2,1) both}
+#intermission[data-view="briefing"] .iv-list button[data-mission]{animation:ivBriefingPanelIn .55s ease-out both}
+#intermission[data-view="briefing"] .iv-list button[data-mission]:nth-child(2){animation-delay:.12s}
+#intermission[data-view="briefing"] .iv-list button[data-mission]:nth-child(3){animation-delay:.24s}
+#intermission[data-view="briefing"] .iv-list button[data-mission]:nth-child(4){animation-delay:.36s}
+#intermission[data-view="briefing"] .iv-mission-copy{animation:ivBriefingPanelIn .75s 1.05s ease-out both}
+#intermission[data-view="briefing"] .iv-map-frame{position:relative;isolation:isolate;overflow:hidden;transform-origin:center;animation:ivBriefingMapIn 1.65s cubic-bezier(.18,.72,.25,1) both}
+#intermission[data-view="briefing"] .iv-map-frame:after{content:"";position:absolute;z-index:2;pointer-events:none;inset:-20% auto -20% 0;width:22%;background:linear-gradient(90deg,transparent,#71f7d388 48%,#d2fff0aa 52%,transparent);filter:blur(7px);animation:ivBriefingSweep 1.5s .35s ease-in-out both}
+#intermission[data-view="briefing"] .iv-mission-copy .iv-orders{animation:ivBriefingPanelIn .55s 1.5s ease-out both}
+@media(prefers-reduced-motion:reduce){#intermission[data-view="briefing"] .iv-list,#intermission[data-view="briefing"] .iv-list button[data-mission],#intermission[data-view="briefing"] .iv-mission-copy,#intermission[data-view="briefing"] .iv-map-frame,#intermission[data-view="briefing"] .iv-mission-copy .iv-orders{animation:none;transform:none;filter:none;opacity:1}}
+/* Briefing entrance, second pass (2026-12-09 user: make it look cool). Order: the map is scanned in from the left, its corner brackets close in,
+   then the kicker, the mission name with a rule drawn under it, the description line by line, then the orders. Opacity / transform / clip-path only (light on old phones). */
+@keyframes ivBriefingMapScan{0%{clip-path:inset(0 100% 0 0);opacity:.35}60%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes ivBriefingBracket{0%{opacity:0;transform:scale(1.08)}35%{opacity:1}100%{opacity:.9;transform:scale(1)}}
+@keyframes ivBriefingKicker{0%{opacity:0;transform:translateX(-22px);letter-spacing:.34em}100%{opacity:1;transform:translateX(0);letter-spacing:.1em}}
+@keyframes ivBriefingTitle{0%{opacity:0;transform:translateX(-16px);filter:blur(5px)}100%{opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes ivBriefingRule{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes ivBriefingLine{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes ivBriefingActive{0%,100%{box-shadow:inset 4px 0 #ffd57f,0 0 8px #f2b66955}45%{box-shadow:inset 4px 0 #fff0c4,0 0 22px #ffd57fcc}}
+#intermission[data-view="briefing"] .iv-map-frame{animation:ivBriefingMapScan .8s cubic-bezier(.3,.7,.2,1) backwards,ivBriefingMapIn 1.65s cubic-bezier(.18,.72,.25,1) both}
+#intermission[data-view="briefing"] .iv-map-frame:before{content:"";position:absolute;z-index:3;pointer-events:none;inset:5px;
+ background:linear-gradient(#9ff5dd,#9ff5dd) top left/18px 2px no-repeat,linear-gradient(#9ff5dd,#9ff5dd) top left/2px 18px no-repeat,linear-gradient(#9ff5dd,#9ff5dd) top right/18px 2px no-repeat,linear-gradient(#9ff5dd,#9ff5dd) top right/2px 18px no-repeat,
+ linear-gradient(#9ff5dd,#9ff5dd) bottom left/18px 2px no-repeat,linear-gradient(#9ff5dd,#9ff5dd) bottom left/2px 18px no-repeat,linear-gradient(#9ff5dd,#9ff5dd) bottom right/18px 2px no-repeat,linear-gradient(#9ff5dd,#9ff5dd) bottom right/2px 18px no-repeat;
+ animation:ivBriefingBracket .9s .5s ease-out both}
+#intermission[data-view="briefing"] .iv-mission-copy .iv-kicker{animation:ivBriefingKicker .6s 1.1s cubic-bezier(.2,.75,.2,1) both}
+#intermission[data-view="briefing"] .iv-mission-copy h2{position:relative;animation:ivBriefingTitle .6s 1.25s cubic-bezier(.2,.75,.2,1) both}
+#intermission[data-view="briefing"] .iv-mission-copy h2:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:linear-gradient(90deg,#ffd57f,#f2b669 55%,transparent);transform-origin:left;animation:ivBriefingRule .55s 1.5s cubic-bezier(.2,.75,.2,1) both}
+#intermission[data-view="briefing"] .iv-mission-copy p{animation:ivBriefingLine .5s 1.6s ease-out both}
+#intermission[data-view="briefing"] .iv-list button.active[data-mission]{animation:ivBriefingPanelIn .55s ease-out both,ivBriefingActive .9s .7s ease-in-out 1 both}
+@media(prefers-reduced-motion:reduce){#intermission[data-view="briefing"] .iv-map-frame,#intermission[data-view="briefing"] .iv-map-frame:before,#intermission[data-view="briefing"] .iv-mission-copy .iv-kicker,#intermission[data-view="briefing"] .iv-mission-copy h2,#intermission[data-view="briefing"] .iv-mission-copy h2:after,#intermission[data-view="briefing"] .iv-mission-copy p,#intermission[data-view="briefing"] .iv-list button.active[data-mission]{animation:none!important}}
+/* Sortie doors: the room closes under two shutters that slide apart onto the sortie scene (2026-12-09). */
+@keyframes ivDoorTop{0%,18%{transform:translateY(0)}100%{transform:translateY(-101%)}}
+@keyframes ivDoorBottom{0%,18%{transform:translateY(0)}100%{transform:translateY(101%)}}
+@keyframes ivDoorLine{0%{opacity:1;transform:scaleX(1)}18%{opacity:1;transform:scaleX(1)}55%{opacity:.9;transform:scaleX(.55)}100%{opacity:0;transform:scaleX(0)}}
+#ivSortieDoors{position:fixed;inset:0;z-index:100000;pointer-events:none;overflow:hidden}
+#ivSortieDoors .iv-door{position:absolute;left:0;right:0;height:50.5%;background:linear-gradient(#050b0f,#0b1a1d);will-change:transform}
+#ivSortieDoors .iv-door-top{top:0;border-bottom:2px solid #5de3c3;animation:ivDoorTop .75s cubic-bezier(.65,0,.2,1) both}
+#ivSortieDoors .iv-door-bottom{bottom:0;border-top:2px solid #5de3c3;animation:ivDoorBottom .75s cubic-bezier(.65,0,.2,1) both}
+#ivSortieDoors .iv-door-line{position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:linear-gradient(90deg,transparent,#aaffe9 50%,transparent);box-shadow:0 0 14px #5de3c3;animation:ivDoorLine .75s ease-out both}
+@media(prefers-reduced-motion:reduce){#ivSortieDoors{display:none}}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission .iv-shop-row{padding:4px 7px}
+ #intermission .iv-shop-row-name{font-size:13px}
+ #intermission .iv-hangar .iv-equip-row{min-height:48px}
+ #intermission .iv-hangar .iv-form h2{font-size:13px}
+}
+
+/* Active briefing cues: route movement, target vicinity inset and live commander's order. */
+@keyframes ivRouteMarch{to{stroke-dashoffset:-48}}
+@keyframes ivRouteUnfold{from{opacity:0}to{opacity:1}}
+@keyframes ivTargetPulse{0%,100%{opacity:.75;filter:drop-shadow(0 0 1px #ff5e56)}50%{opacity:1;filter:drop-shadow(0 0 7px #ff5e56)}}
+#intermission[data-view="briefing"] .iv-map [data-route-arrow]{animation:ivRouteUnfold .4s 1.2s both,ivRouteMarch 1.4s 1.6s linear infinite}
+#intermission[data-view="briefing"] .iv-map rect[fill="#ffb25e"]{animation:ivTargetPulse 1.4s ease-in-out infinite}
+#intermission .iv-map-frame{position:relative;isolation:isolate}
+#intermission .iv-target-zoom{position:absolute;z-index:3;right:10px;bottom:10px;width:min(32%,230px);padding:5px;background:#061317ed;border:1px solid #75c8b4;box-shadow:0 0 14px #49d1ae55}
+#intermission .iv-target-zoom b,#intermission .iv-target-zoom span{display:block;font:10px monospace;color:#d9e9dc}
+#intermission .iv-target-zoom span{color:#f1c982}
+#intermission .iv-target-zoom .iv-map{display:block;width:100%;height:90px;max-height:none;border:0}
+#intermission .iv-location-scout{width:min(36%,270px)}
+@keyframes ivReconFeed{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+#intermission[data-view="briefing"] .iv-location-scout{animation:ivReconFeed .45s 1.8s both}
+#intermission .iv-location-scout img{display:block;width:100%;height:98px;object-fit:cover;object-position:50% 58%;filter:sepia(.35) saturate(.72) contrast(1.15) brightness(.8)}
+#intermission .iv-location-scout span{font-size:9px;line-height:1.2;white-space:normal}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-location-scout{width:31%}#intermission .iv-location-scout img{height:52px}#intermission .iv-location-scout span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#intermission[data-view="briefing"] .iv-location-scout{animation:none}}
+#intermission .iv-briefing-command{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:12px;align-items:center;margin-top:12px;padding:9px;background:#07171ce8;border:1px solid #63a89d}
+#intermission .iv-briefing-command .iv-comm-portrait{width:100%;min-height:90px}
+#intermission .iv-briefing-command p{margin:3px 0 0;font-size:15px;line-height:1.7;color:#e0e7df}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-briefing-command{grid-template-columns:130px minmax(0,1fr);gap:8px;margin-top:5px;padding:5px}#intermission .iv-briefing-command .iv-comm-portrait{min-height:56px}#intermission .iv-briefing-command .iv-comm-portrait>span{font-size:8px;left:4px;top:2px}#intermission .iv-briefing-command p{font-size:11px;line-height:1.35;margin:0}#intermission .iv-target-zoom{right:4px;bottom:4px;width:28%;padding:3px}#intermission .iv-target-zoom .iv-map{height:52px}}
+@media(prefers-reduced-motion:reduce){#intermission[data-view="briefing"] .iv-map [data-route-arrow],#intermission[data-view="briefing"] .iv-map rect[fill="#ffb25e"]{animation:none}}
+#intermission .iv-briefing-command-head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+#intermission .iv-briefing-command-head img{width:34px;height:40px;object-fit:contain;filter:drop-shadow(0 0 5px #6cc5b766)}
+@keyframes ivCommanderBreathing{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.025)}}
+#intermission .iv-briefing-command .iv-comm-portrait[data-actor="commander"]>img{transform-origin:50% 72%;animation:ivCommanderBreathing 3.2s ease-in-out infinite}
+/* 2026-11-06 user: the commander's face was not visible. The breathing keyframes replaced the actor's translateX(-50%) centring, so the
+   sprite sat half a width to the right; the actor gets its own keyframes that keep the centring. */
+#intermission .iv-briefing-command .iv-comm-actor{animation:ivCommanderActorBreathing 3.2s ease-in-out infinite}
+@keyframes ivCommanderActorBreathing{0%,100%{transform:translateX(-50%) translateY(0) scaleY(1)}50%{transform:translateX(-50%) translateY(-2px) scaleY(1.025)}}
+#intermission .iv-briefing-command .iv-comm-actor[data-gesture="salute"]{animation:none}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-briefing-command-head{gap:5px;margin:0}#intermission .iv-briefing-command-head img{width:24px;height:28px}#intermission .iv-briefing-command-head .iv-kicker{font-size:8px;letter-spacing:.06em}}
+@media(min-width:901px){#intermission[data-view="briefing"] .iv-mission{grid-template-columns:minmax(0,1.3fr) minmax(260px,.9fr);gap:12px;align-items:stretch}#intermission[data-view="briefing"] .iv-map-frame{height:min(36dvh,300px);min-height:240px}#intermission[data-view="briefing"] .iv-mission-copy{max-height:min(36dvh,300px);overflow:auto}#intermission[data-view="briefing"] .iv-briefing-command{grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr);min-height:104px}#intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait{height:104px}}
+@media(max-width:900px) and (orientation:landscape){#intermission[data-view="briefing"] .iv-grid>.iv-panel{overflow:auto}#intermission[data-view="briefing"] .iv-mission{flex:0 0 56%;min-height:0}#intermission[data-view="briefing"] .iv-map-frame{height:100%}#intermission[data-view="briefing"] .iv-briefing-command{flex:0 0 72px;grid-template-columns:120px minmax(0,1fr)}#intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait{height:60px}}
+/* Landscape phones need a real map viewport: percentage heights collapsed when
+   the mission card also contained the post-mission report and recovery notice. */
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-grid>.iv-panel{min-height:0}
+ #intermission[data-view="briefing"] .iv-mission{flex:0 0 clamp(116px,32dvh,138px);height:clamp(116px,32dvh,138px);min-height:116px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ #intermission[data-view="briefing"] .iv-map-frame{height:100%;min-height:116px}
+ #intermission[data-view="briefing"] .iv-mission-copy{min-height:0;overflow:auto}
+ #intermission[data-view="briefing"] .iv-target-zoom{max-width:42%;max-height:calc(100% - 8px);overflow:hidden}
+ #intermission[data-view="briefing"] .iv-location-scout img{height:clamp(38px,12dvh,48px)}
+}
+@keyframes ivPortraitBreathFull{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.012)}}
+#intermission .iv-briefing-command .iv-comm-portrait{order:0;min-height:0;height:104px;aspect-ratio:auto}
+#intermission .iv-briefing-command .iv-comm-portrait .iv-squad-portrait{animation:ivPortraitBreathFull 3.2s ease-in-out infinite;transform-origin:50% 80%}
+#intermission .iv-comm-portrait[data-actor="commander"]>img{transform-origin:50% 75%;animation:ivPortraitBreathFull 3.2s ease-in-out infinite}
+#intermission .iv-briefing-command-head img{flex:none}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-briefing-command .iv-comm-portrait{order:0;height:60px;min-height:0}#intermission .iv-briefing-command .iv-comm-portrait .iv-squad-portrait{inset:0}}
+@media(prefers-reduced-motion:reduce){#intermission .iv-briefing-command .iv-comm-portrait .iv-squad-portrait,#intermission .iv-comm-portrait[data-actor="commander"]>img{animation:none;transform:none}}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-grid>.iv-panel{gap:2px;min-height:0}
+ #intermission[data-view="briefing"] .iv-result{font-size:9px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 6px;margin:0}
+ #intermission[data-view="briefing"] #ivReturnComms{align-self:flex-start;min-height:30px!important;padding:2px 7px;font-size:9px}
+ #intermission[data-view="briefing"] #ivResult~.iv-warning{display:none}
+ #intermission[data-view="briefing"] .iv-mission{flex:0 0 clamp(116px,32dvh,138px);height:clamp(116px,32dvh,138px);min-height:116px}
+ #intermission[data-view="briefing"] .iv-mission-copy{font-size:9px}
+ #intermission[data-view="briefing"] .iv-mission-copy h2{font-size:14px;line-height:1.2}
+ #intermission[data-view="briefing"] .iv-mission-story{font-size:9px}
+ #intermission[data-view="briefing"] .iv-grid>.iv-panel>.iv-actions{margin:0}
+ #intermission[data-view="briefing"] .iv-grid>.iv-panel>.iv-actions button{min-height:30px;padding:2px 7px}
+ #intermission[data-view="briefing"] .iv-briefing-command{flex:0 0 76px;height:76px;min-height:76px;grid-template-columns:88px minmax(0,1fr);align-items:stretch;gap:5px;margin-top:2px;padding:3px;overflow:hidden}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait{height:100%;min-height:0}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait>span{display:none}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-squad-portrait{background-size:contain;background-position:center;background-color:#101e23}
+ #intermission[data-view="briefing"] .iv-briefing-command>div:last-child{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+ #intermission[data-view="briefing"] .iv-briefing-command-head{flex:none}
+ #intermission[data-view="briefing"] .iv-briefing-command-head img{width:18px;height:21px}
+ #intermission[data-view="briefing"] .iv-briefing-command-head .iv-kicker{font-size:7px;letter-spacing:0}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:9px;line-height:1.2;overflow-wrap:anywhere;margin:0}
+}
+@media(max-width:900px) and (max-height:380px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-orders div:nth-child(n+3){display:none}
+}
+/* Landscape phones: reserve separate, stable areas for the speaker, map and full dialogue. */
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="comms"] .iv-comms,#intermission[data-view="report"] .iv-comms{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;min-height:0}
+ #intermission[data-view="comms"] .iv-comm-upper,#intermission[data-view="report"] .iv-comm-upper{height:auto;min-height:0;grid-template-columns:minmax(0,1.65fr) minmax(150px,.85fr)}
+ #intermission[data-view="comms"] .iv-comm-portrait,#intermission[data-view="report"] .iv-comm-portrait{order:2;height:100%;min-height:0}
+ #intermission[data-view="comms"] .iv-comm-info,#intermission[data-view="report"] .iv-comm-info{order:1;min-height:0}
+ #intermission[data-view="comms"] .iv-comm-dialog,#intermission[data-view="report"] .iv-comm-dialog{height:auto;min-height:112px;max-height:45dvh;padding:5px 9px;overflow:visible}
+ #intermission[data-view="comms"] #ivCommText,#intermission[data-view="report"] #ivCommText{font-size:clamp(11px,1.6vw,14px);line-height:1.35;min-height:0;overflow:visible;flex:0 1 auto;overflow-wrap:anywhere}
+ #intermission[data-view="comms"] .iv-comm-dialog .iv-actions,#intermission[data-view="report"] .iv-comm-dialog .iv-actions{margin-top:auto;padding-top:3px}
+ #intermission[data-view="comms"] .iv-comm-portrait .iv-squad-portrait,#intermission[data-view="report"] .iv-comm-portrait .iv-squad-portrait{background-size:contain;background-position:center;background-color:#101e23}
+ #intermission[data-view="comms"] .iv-comm-portrait>span,#intermission[data-view="report"] .iv-comm-portrait>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+}
+
+/* Garage top (2026-11-16): the machine fills the screen, a name with ◀ ▶, two dots, a few large commands, one help line. */
+.iv-garage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,32%);grid-template-rows:auto 1fr auto;gap:10px;height:100%;min-height:0;touch-action:pan-y}
+.iv-garage-visual{grid-column:1;grid-row:1/4;position:relative;min-height:0;background:radial-gradient(ellipse at 50% 85%,#2c3a44 0,#121a20 60%,#0a0f13 100%);overflow:hidden}
+.iv-garage-visual iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.iv-garage-head{grid-column:2;grid-row:1;display:flex;align-items:center;gap:8px}
+.iv-garage-name{flex:1;text-align:center;line-height:1.2}.iv-garage-name small{display:block;font-size:10px;letter-spacing:.18em;color:#c9a96a}.iv-garage-name b{font-size:clamp(16px,2.4vw,22px);letter-spacing:.06em}
+#intermission .iv-garage-arrow{min-width:44px;min-height:44px;background:#0d171cdd;border:1px solid #ffffff2a;color:#e8eef0;font-size:16px}
+.iv-garage-dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;grid-column:1}
+.iv-garage-dots i{width:8px;height:8px;border-radius:50%;background:#ffffff40}.iv-garage-dots i.on{background:#e6c07a}
+.iv-garage-menu{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:8px;align-self:start}
+#intermission .iv-garage-menu button{min-height:46px;text-align:left;padding:10px 14px;background:#0d171cdd;border:0;border-left:4px solid #d23b6b;color:#eef3f4;font-size:14px;letter-spacing:.05em}
+#intermission .iv-garage-role{display:flex;flex-direction:column;gap:2px}.iv-garage-role span{font-size:11px;color:#a9b7bb}#intermission .iv-garage-role.on{border-left-color:#e6c07a;background:#2a2617dd}
+.iv-garage-help{grid-column:2;grid-row:3;margin:0;font-size:12px;color:#a9b7bb}
+.iv-garage-back{min-height:40px;margin-bottom:6px}
+@media (max-width:760px),(max-height:520px){.iv-garage{grid-template-columns:minmax(0,1fr) minmax(190px,38%)}.iv-garage-menu button{min-height:40px;padding:6px 10px;font-size:13px}.iv-garage-role span{display:none}}
+/* Picture-card equipment (2026-11-16): slot tiles, then the selected slot's owned items as cards. */
+#intermission .iv-hangar .iv-equip-legacy,#intermission .iv-hangar .iv-equip-pages{display:none}
+#intermission .iv-slot-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+#intermission .iv-slot-tile,#intermission .iv-item-card{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:4px 4px 6px;background:#0d1719d9;border:1px solid #5d7a7066;color:#d7e3dc;font:11px/1.25 Arial,sans-serif;cursor:pointer;text-align:center}
+#intermission .iv-slot-tile img,#intermission .iv-item-card img{width:100%;max-width:84px;aspect-ratio:1;object-fit:contain;filter:brightness(1.35) contrast(1.05)}
+#intermission .iv-slot-tile i,#intermission .iv-item-card i{display:grid;place-items:center;width:100%;max-width:84px;aspect-ratio:1;font-style:normal;font-size:12px;color:#9fb8ad;border:1px dashed #5d7a7066}
+#intermission .iv-slot-tile small{color:#c9a96a;letter-spacing:.12em;font-size:10px}
+#intermission .iv-slot-tile b,#intermission .iv-item-card b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#intermission .iv-slot-tile.on,#intermission .iv-item-card.on{border-color:#7fe7f0;box-shadow:inset 0 0 0 1px #7fe7f0,0 0 10px #7fe7f033}
+#intermission .iv-item-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin:4px 0 8px;padding:6px;background:#050b0ccc;border-top:2px solid #7fe7f0}
+#intermission .iv-item-card:disabled{opacity:.4;cursor:not-allowed}
+#intermission .iv-item-card small{color:#e0a080;font-size:10px}
+@media (max-height:520px){#intermission .iv-slot-tile img,#intermission .iv-slot-tile i{max-width:46px}#intermission .iv-item-card img,#intermission .iv-item-card i{max-width:54px}#intermission .iv-slot-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}#intermission .iv-slot-tile{font-size:10px;padding:2px}#intermission .iv-slot-tile small{display:none}#intermission .iv-slot-tile i,#intermission .iv-item-card i{font-size:9px;overflow:hidden;line-height:1.1;padding:2px}#intermission .iv-item-cards{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}}
+/* Box-free equipment screen (2026-11-16). */
+#intermission .iv-fit{position:relative;height:100%;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 88%,#2c3a44 0,#121a20 55%,#070b0e 100%)}
+#intermission .iv-fit>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+#intermission .iv-fit-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:8px 12px;background:linear-gradient(#000a,#0000);pointer-events:none}
+#intermission .iv-fit-top>*{pointer-events:auto}
+#intermission .iv-fit-back{background:none;border:0;color:#cfe0dc;font:600 13px Arial;letter-spacing:.08em;padding:8px 4px;cursor:pointer}
+#intermission .iv-fit-title{display:flex;flex-direction:column;line-height:1.2}#intermission .iv-fit-title b{font-size:18px;letter-spacing:.06em;color:#f2f6f5}#intermission .iv-fit-title span{font-size:11px;color:#9fb5ad;letter-spacing:.08em}
+#intermission .iv-fit-side{position:absolute;top:56px;bottom:96px;display:flex;flex-direction:column;justify-content:center;gap:10px;width:min(26%,230px)}
+#intermission .iv-fit-side.left{left:10px}#intermission .iv-fit-side.right{right:10px;align-items:flex-end}
+#intermission .iv-fit-slot{display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 0;color:#e4ecea;font:600 13px/1.2 Arial,sans-serif;text-align:left;cursor:pointer;text-shadow:0 1px 3px #000}
+#intermission .iv-fit-side.right .iv-fit-slot{flex-direction:row-reverse;text-align:right}
+#intermission .iv-fit-slot img,#intermission .iv-fit-slot i{width:84px;height:84px;object-fit:contain;flex:none;filter:brightness(1.4) drop-shadow(0 2px 4px #000c)}
+#intermission .iv-fit-slot i{display:grid;place-items:center;background:#ffffff10;color:#c9a96a;font-style:normal;font-size:28px}
+#intermission .iv-fit-slot span{display:flex;flex-direction:column;min-width:0}#intermission .iv-fit-slot small{color:#c9a96a;font-size:10px;letter-spacing:.18em;font-weight:400}
+#intermission .iv-fit-slot.on{border-bottom:2px solid #7fe7f0}#intermission .iv-fit-slot.on span{color:#7fe7f0}
+#intermission .iv-fit-tray{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:flex-end;justify-content:center;padding:18px 12px 8px;overflow-x:auto;background:linear-gradient(#0000,#000c 45%)}
+#intermission .iv-fit-tray p{margin:0 0 10px;color:#9fb5ad;font-size:12px;letter-spacing:.12em}
+#intermission .iv-fit-card{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:96px;background:none;border:0;border-bottom:2px solid #0000;color:#dfe8e6;font:12px Arial,sans-serif;padding:2px 2px 4px;cursor:pointer;text-shadow:0 1px 3px #000}
+#intermission .iv-fit-card img,#intermission .iv-fit-card i{width:72px;height:72px;object-fit:contain;filter:brightness(1.4)}#intermission .iv-fit-card i{display:grid;place-items:center;background:#ffffff10;color:#c9a96a;font-style:normal;font-size:24px}
+#intermission .iv-fit-card.on{border-bottom-color:#7fe7f0;color:#7fe7f0}#intermission .iv-fit-card:disabled{opacity:.35}#intermission .iv-fit-card small{display:block;color:#e0a080;font-size:10px}
+#intermission .iv-fit-opts{position:absolute;top:10px;right:12px;display:flex;gap:6px}
+#intermission .iv-fit-chip{background:none;border:0;border-bottom:2px solid #ffffff30;color:#9fb5ad;font:12px Arial;padding:6px 4px;cursor:pointer}#intermission .iv-fit-chip.on{color:#e6c07a;border-bottom-color:#e6c07a}
+#intermission .iv-fit .iv-equip-legacy{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Garage look (2026-11-18): performance as bars + numbers, and a description band for the selected slot. No boxes: dividers are gradients, a thin band and type hierarchy. */
+#intermission .iv-fit-stats{display:inline-flex;gap:14px;align-items:center;flex-wrap:wrap}
+#intermission .iv-fit-stat{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#9fb5ad}
+#intermission .iv-fit-stat i{font-style:normal;letter-spacing:.12em;color:#c9a96a}
+#intermission .iv-fit-stat .iv-fit-bar{display:inline-block;width:110px;height:4px;background:#ffffff22;vertical-align:middle}
+#intermission .iv-fit-stat .iv-fit-bar span{display:block;height:100%;background:#d8b46a}
+#intermission .iv-fit-stat b{color:#e8eef0;font-weight:600}
+#intermission .iv-fit-autosave{display:block;font-size:10px;color:#9fb5ad;letter-spacing:.08em}
+#intermission .iv-fit-note{position:absolute;right:10px;bottom:124px;width:min(26%,230px);padding:8px 10px 8px 12px;background:linear-gradient(90deg,transparent,#0d171ccc 30%);border-left:2px solid #d8b46a;color:#dfe8e6;font-size:12px;line-height:1.5;pointer-events:none}
+#intermission .iv-fit-note b{display:block;color:#f2c477;font-size:12px;letter-spacing:.06em}
+#intermission .iv-fit-note span{display:block}
+@media (max-height:520px){#intermission .iv-fit-side{top:44px;bottom:78px;gap:4px}#intermission .iv-fit-slot{font-size:11px}#intermission .iv-fit-slot img,#intermission .iv-fit-slot i{width:54px;height:54px}#intermission .iv-fit-card{width:70px;font-size:10px}#intermission .iv-fit-card img,#intermission .iv-fit-card i{width:48px;height:48px}#intermission .iv-fit-title b{font-size:14px}#intermission .iv-fit-tray{padding-top:10px}#intermission .iv-fit-stat .iv-fit-bar{width:48px}#intermission .iv-fit-note{left:240px;right:240px;top:auto;bottom:78px;width:auto;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#intermission .iv-fit-note b{display:inline;margin-right:8px}#intermission .iv-fit-note span{display:inline}}
+/* LYRA keeps the equipment action and four roles reachable in landscape. */
+#intermission .iv-garage[data-unit="wingman"] .iv-garage-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#intermission .iv-garage[data-unit="wingman"] .iv-garage-menu>button:first-child{grid-column:1/-1}
+@media(max-height:520px){#intermission .iv-garage[data-unit="wingman"] .iv-garage-menu button{min-height:44px;padding:6px 8px;font-size:13px}}
+@media(max-height:520px){#intermission .iv-fit[data-unit="wingman"] .iv-fit-side{gap:4px}#intermission .iv-fit[data-unit="wingman"] .iv-fit-slot img,#intermission .iv-fit[data-unit="wingman"] .iv-fit-slot i{width:40px;height:40px}}
+
+#intermission.iv-free-hangar .iv-nav-menu{display:none}
+#intermission #ivFreeBack,#intermission #ivFreeSave,#intermission.iv-free-hangar #ivLaunch{min-height:44px}
+#intermission[data-view=hangar] .iv-brand{display:block}
+
+/* Briefing refresh stage 1 (2026-12-15): visual grammar only.
+   Colour grammar: friendly cyan / hostile orange-red / target glow,
+   full-bleed tactical-map backdrop, clipped translucent panels,
+   scanlines + one sweep band. Scoped to briefing/comms/report so the
+   hangar, shop and story tabs keep their current look. Motion staging
+   (timed reveal, scramble text, route arrows) is stage 2. */
+#intermission[data-view="briefing"],#intermission[data-view="comms"],#intermission[data-view="report"]{
+ --iv-friendly:#5eead4;--iv-friendly-dim:#2b8f83;--iv-hostile:#ff7a45;--iv-hostile-red:#ff5a3c;
+ --iv-target:#ffb25e;--iv-target-glow:rgba(255,140,40,.55);
+ --iv-panel:rgba(3,18,24,.84);--iv-panel-line:rgba(94,234,212,.45);
+ --iv-clip:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+ background:#04141a}
+/* full-bleed tactical map backdrop (existing missionMap SVG, dimmed) */
+#intermission .iv-briefing-bg{display:none}
+#intermission[data-view="briefing"] .iv-briefing-bg,#intermission[data-view="comms"] .iv-briefing-bg,#intermission[data-view="report"] .iv-briefing-bg{
+ display:block;position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#intermission .iv-briefing-bg-map{width:100%;height:100%;max-height:none;border:0;opacity:.42;filter:saturate(1.25) brightness(.9)}
+#intermission .iv-briefing-bg:after{content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,rgba(4,20,26,.55),rgba(4,20,26,.18) 45%,rgba(4,20,26,.62)),
+ radial-gradient(120% 90% at 50% 42%,transparent 40%,rgba(2,10,14,.72) 100%)}
+/* content sits above the backdrop */
+#intermission[data-view="briefing"] .iv-header,#intermission[data-view="comms"] .iv-header,#intermission[data-view="report"] .iv-header,
+#intermission[data-view="briefing"] .iv-footer,#intermission[data-view="comms"] .iv-footer,#intermission[data-view="report"] .iv-footer{
+ position:relative;z-index:2;background:rgba(3,16,22,.88)}
+#intermission[data-view="briefing"] .iv-content,#intermission[data-view="comms"] .iv-content,#intermission[data-view="report"] .iv-content{
+ position:relative;z-index:1}
+/* scanlines + one slow sweep band (CSS only, glow kept restrained) */
+#intermission[data-view="briefing"]:after,#intermission[data-view="comms"]:after,#intermission[data-view="report"]:after{
+ content:"";position:absolute;inset:0;z-index:60;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+#intermission[data-view="briefing"]:before,#intermission[data-view="comms"]:before,#intermission[data-view="report"]:before{
+ content:"";position:absolute;left:0;right:0;top:-22%;height:20%;z-index:59;pointer-events:none;
+ background:linear-gradient(180deg,transparent,rgba(94,234,212,.07),transparent);
+ animation:ivBriefingBgSweep 9s linear infinite}
+@keyframes ivBriefingBgSweep{to{transform:translateY(640%)}}
+/* panels: translucent black, thin cyan frame, clipped corners */
+#intermission[data-view="briefing"] .iv-list,#intermission[data-view="briefing"] .iv-panel,
+#intermission[data-view="comms"] .iv-comm-info,#intermission[data-view="report"] .iv-comm-info,
+#intermission[data-view="comms"] .iv-comm-dialog,#intermission[data-view="report"] .iv-comm-dialog,
+#intermission[data-view="briefing"] .iv-briefing-command{
+ background:var(--iv-panel);border:1px solid var(--iv-panel-line);clip-path:var(--iv-clip)}
+#intermission[data-view="briefing"] .iv-map-frame{border-color:var(--iv-panel-line);clip-path:var(--iv-clip)}
+#intermission[data-view="comms"] .iv-comm-portrait,#intermission[data-view="report"] .iv-comm-portrait,
+#intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait{
+ border-color:var(--iv-panel-line);clip-path:var(--iv-clip)}
+/* colour grammar in text and controls */
+#intermission[data-view="briefing"] .iv-kicker,#intermission[data-view="comms"] .iv-kicker,#intermission[data-view="report"] .iv-kicker{color:var(--iv-friendly)}
+#intermission[data-view="briefing"] .iv-list:before{color:var(--iv-friendly)}
+#intermission[data-view="briefing"] .iv-list button.active{
+ background:linear-gradient(90deg,rgba(255,140,40,.34),rgba(255,140,40,.06) 72%,transparent);
+ border-color:var(--iv-target);border-left-color:#ff8c28;color:#ffd9ae;
+ box-shadow:inset 4px 0 #ff8c28,0 0 10px var(--iv-target-glow)}
+#intermission[data-view="briefing"] .iv-mission-copy h2,#intermission[data-view="comms"] .iv-comm-info h2,#intermission[data-view="report"] .iv-comm-info h2{
+ color:var(--iv-target);text-shadow:0 0 10px var(--iv-target-glow)}
+#intermission[data-view="briefing"] .iv-orders dt{color:#ff9c3f}
+#intermission[data-view="briefing"] .iv-orders{border-top-color:var(--iv-panel-line)}
+#intermission[data-view="briefing"] .iv-orders div{border-bottom-color:rgba(94,234,212,.22)}
+#intermission[data-view="briefing"] .iv-primary,#intermission[data-view="comms"] .iv-primary,#intermission[data-view="report"] .iv-primary{
+ background:linear-gradient(180deg,#ffa245,#f07f1e);color:#160f06;border-color:#ffc98a;
+ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,10px 100%)}
+#intermission[data-view="comms"] #ivCommSpeaker,#intermission[data-view="report"] #ivCommSpeaker{color:var(--iv-friendly)}
+#intermission[data-view="briefing"] .iv-brand,#intermission[data-view="comms"] .iv-brand,#intermission[data-view="report"] .iv-brand{
+ color:#eafffa;text-shadow:0 0 12px rgba(94,234,212,.45)}
+#intermission[data-view="briefing"] .iv-points,#intermission[data-view="comms"] .iv-points,#intermission[data-view="report"] .iv-points{color:var(--iv-target)}
+/* variant B (integrated): backdrop map is the map; drop the in-panel maps */
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-map-frame{display:none}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-mission{grid-template-columns:minmax(0,1fr)}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-mission-copy{max-width:560px;margin-left:auto}
+#intermission[data-map-variant="integrated"][data-view="comms"] .iv-comm-info svg,
+#intermission[data-map-variant="integrated"][data-view="report"] .iv-comm-info svg{display:none}
+#intermission[data-map-variant="integrated"] .iv-briefing-bg-map{opacity:.6}
+@media (prefers-reduced-motion:reduce){
+ #intermission[data-view="briefing"]:before,#intermission[data-view="comms"]:before,#intermission[data-view="report"]:before{animation:none}
+}
+/* stage 1 tuning: make the backdrop map actually read as a map */
+#intermission .iv-briefing-bg-map{opacity:.82;filter:saturate(1.55) brightness(1.4) contrast(1.06)}
+#intermission .iv-briefing-bg-map>rect:first-of-type{fill:#0b3a47}
+#intermission .iv-briefing-bg:after{
+ background:linear-gradient(90deg,rgba(4,20,26,.42),rgba(4,20,26,.08) 45%,rgba(4,20,26,.5)),
+ radial-gradient(120% 90% at 50% 42%,transparent 45%,rgba(2,10,14,.66) 100%),
+ repeating-linear-gradient(0deg,rgba(94,234,212,.07) 0 1px,transparent 1px 64px),
+ repeating-linear-gradient(90deg,rgba(94,234,212,.07) 0 1px,transparent 1px 64px)}
+#intermission[data-map-variant="integrated"] .iv-briefing-bg-map{opacity:.92}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-mission{flex:1 1 auto}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-mission-copy{max-height:none;overflow:visible}
+#intermission .iv-briefing-bg-map text{display:none}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-panel{background:rgba(3,18,24,.42)}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-list{background:rgba(3,18,24,.68)}
+#intermission[data-map-variant="integrated"][data-view="comms"] .iv-comm-info,
+#intermission[data-map-variant="integrated"][data-view="report"] .iv-comm-info{background:rgba(3,18,24,.42)}
+#intermission[data-map-variant="integrated"] .iv-briefing-bg-map{filter:saturate(1.7) brightness(1.85) contrast(1.08)}
+#intermission .iv-briefing-bg-map [data-route-arrow]{stroke-width:5;filter:drop-shadow(0 0 6px rgba(94,234,212,.9))}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-panel{background:rgba(3,18,24,.3)}
+#intermission[data-map-variant="integrated"][data-view="briefing"] .iv-list{background:rgba(3,18,24,.55)}
+#intermission[data-map-variant="integrated"][data-view="comms"] .iv-comm-info,
+#intermission[data-map-variant="integrated"][data-view="report"] .iv-comm-info{background:rgba(3,18,24,.3)}
+
+/* Briefing refresh stage 1 revision (2026-12-15 user: make the backdrop map
+   the protagonist by redesigning the layout; fix text clipping).
+   Landscape: mission list is a thin left rail, the centre is left open so the
+   full-bleed tactical map (route / target / units) reads, detail panel sits
+   at the right edge, commander line is a bottom band. Portrait: stacked flow
+   with an explicit map block. Scoped to briefing/comms/report only. */
+#intermission .iv-map-legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;
+ padding:6px 10px;background:rgba(3,18,24,.78);border:1px solid var(--iv-panel-line,rgba(94,234,212,.45));
+ color:#cfe6dc;font-size:12px;line-height:1.5}
+#intermission .iv-map-legend b{color:#eafffa;letter-spacing:.08em}
+#intermission .iv-briefing-bg-map text{display:block}
+#intermission .iv-briefing-bg-map text[data-map-text="header"],
+#intermission .iv-briefing-bg-map text[data-map-text="label"],
+#intermission .iv-briefing-bg-map text[data-map-text="legend"]{display:none}
+#intermission[data-view="briefing"] .iv-briefing-bg-map,
+#intermission[data-view="comms"] .iv-briefing-bg-map,
+#intermission[data-view="report"] .iv-briefing-bg-map{opacity:.96;filter:saturate(1.5) brightness(1.5) contrast(1.05)}
+#intermission[data-view="briefing"] .iv-briefing-bg:after,
+#intermission[data-view="comms"] .iv-briefing-bg:after,
+#intermission[data-view="report"] .iv-briefing-bg:after{
+ background:linear-gradient(90deg,rgba(4,20,26,.5),rgba(4,20,26,.04) 32%,rgba(4,20,26,.04) 68%,rgba(4,20,26,.5)),
+ radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(2,10,14,.5) 100%),
+ repeating-linear-gradient(0deg,rgba(94,234,212,.06) 0 1px,transparent 1px 64px),
+ repeating-linear-gradient(90deg,rgba(94,234,212,.06) 0 1px,transparent 1px 64px)}
+/* face-window label: never clipped, wraps inside the window */
+#intermission[data-view="briefing"] .iv-comm-portrait>span,
+#intermission[data-view="comms"] .iv-comm-portrait>span,
+#intermission[data-view="report"] .iv-comm-portrait>span{
+ left:6px;right:6px;top:6px;white-space:normal;overflow-wrap:anywhere;
+ font-size:10.5px;line-height:1.4;padding:3px 7px;max-width:none;overflow:visible;text-overflow:clip}
+
+@media(min-width:601px){
+ /* --- briefing: list rail / open map stage / detail right / command band --- */
+ #intermission[data-view="briefing"] .iv-content{overflow:hidden;padding:8px 10px}
+ #intermission[data-view="briefing"] .iv-grid{display:grid;height:100%;min-height:0;gap:10px;
+  grid-template-columns:204px minmax(0,1fr) 336px;
+  grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"list stage side" "list command command"}
+ #intermission[data-view="briefing"] .iv-list{grid-area:list;display:flex;flex-direction:column;
+  height:100%;min-height:0;overflow:hidden;padding:8px;gap:6px;
+  background:rgba(3,18,24,.72);border:1px solid var(--iv-panel-line);clip-path:var(--iv-clip)}
+ #intermission[data-view="briefing"] .iv-list:before{padding:2px 4px 6px;font-size:11px}
+ #intermission[data-view="briefing"] .iv-list button[data-mission]{flex:1 1 0;min-height:34px;
+  padding:4px 10px;font-size:13.5px;text-align:left;white-space:normal;line-height:1.35}
+ #intermission[data-view="briefing"] .iv-briefing-stage{grid-area:stage;position:relative;min-height:0;min-width:0}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-frame{display:none}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{position:absolute;left:0;bottom:0;max-width:100%}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-target-zoom{position:absolute;right:0;bottom:0;
+  width:248px;max-width:46%;padding:6px;background:rgba(3,18,24,.88)}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-target-zoom .iv-map{height:104px;width:100%}
+ #intermission[data-view="briefing"] .iv-briefing-side{grid-area:side;display:flex;flex-direction:column;
+  gap:8px;min-height:0;overflow:visible;padding:14px 16px;
+  background:rgba(3,18,24,.84);border:1px solid var(--iv-panel-line);clip-path:var(--iv-clip)}
+ #intermission[data-view="briefing"] .iv-mission-copy{display:flex;flex-direction:column;gap:8px;
+  min-height:0;max-height:none;overflow:visible}
+ #intermission[data-view="briefing"] .iv-mission-copy h2{font-size:27px;line-height:1.25;margin:0}
+ #intermission[data-view="briefing"] .iv-mission-story{font-size:13.5px;line-height:1.65;margin:0;
+  display:block;-webkit-line-clamp:none;overflow:visible}
+ #intermission[data-view="briefing"] .iv-orders{margin:2px 0 0}
+ #intermission[data-view="briefing"] .iv-orders div{grid-template-columns:82px minmax(0,1fr);
+  padding:6px 0;font-size:13px;line-height:1.5}
+ #intermission[data-view="briefing"] .iv-tags{display:flex;margin:2px 0}
+ #intermission[data-view="briefing"] .iv-mission-copy .iv-muted{display:block;font-size:12px;line-height:1.6;margin:0}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions{margin-top:auto;padding-top:10px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions button{min-height:44px;font-size:14px}
+ #intermission[data-view="briefing"] .iv-result{font-size:13px;line-height:1.55;white-space:normal;
+  overflow:visible;text-overflow:clip;padding:8px 10px;margin:0}
+ #intermission[data-view="briefing"] #ivReturnComms{align-self:flex-start;min-height:40px;font-size:13px}
+ #intermission[data-view="briefing"] .iv-warning{font-size:12.5px;line-height:1.55;margin:0}
+ #intermission[data-view="briefing"] .iv-briefing-command{grid-area:command;display:grid;
+  grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;margin:0;padding:8px 14px 8px 8px;
+  background:rgba(3,18,24,.84);border:1px solid var(--iv-panel-line);clip-path:var(--iv-clip)}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait{height:92px;min-height:0;width:100%}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:14.5px;line-height:1.65;margin:2px 0 0;overflow:visible}
+ /* --- comms / report: open map upper-left, portrait right, dialogue band --- */
+ #intermission[data-view="comms"] .iv-content,#intermission[data-view="report"] .iv-content{
+  overflow:hidden;padding:8px 10px}
+ #intermission[data-view="comms"] .iv-comms,#intermission[data-view="report"] .iv-comms{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;min-height:0;gap:8px;max-width:none;margin:0}
+ #intermission[data-view="comms"] .iv-comm-upper,#intermission[data-view="report"] .iv-comm-upper{
+  display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:10px;height:auto;min-height:0}
+ #intermission[data-view="comms"] .iv-comm-info,#intermission[data-view="report"] .iv-comm-info{
+  order:1;align-self:start;justify-self:start;width:min(400px,100%);max-height:100%;
+  display:flex;flex-direction:column;gap:5px;overflow:visible;padding:12px 16px;
+  background:rgba(3,18,24,.78);border:1px solid var(--iv-panel-line);clip-path:var(--iv-clip)}
+ #intermission[data-view="comms"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend),
+ #intermission[data-view="report"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend){display:none}
+ #intermission[data-view="comms"] .iv-comm-info h2,#intermission[data-view="report"] .iv-comm-info h2{
+  font-size:26px;line-height:1.25;margin:0}
+ #intermission[data-view="comms"] .iv-comm-info p,#intermission[data-view="report"] .iv-comm-info p{
+  font-size:13px;line-height:1.6;margin:0}
+ #intermission[data-view="comms"] .iv-comm-info .iv-muted,
+ #intermission[data-view="report"] .iv-comm-info .iv-muted{display:block;font-size:12px}
+ #intermission[data-view="comms"] .iv-comm-info .iv-map-legend,
+ #intermission[data-view="report"] .iv-comm-info .iv-map-legend{margin-top:4px}
+ #intermission[data-view="comms"] .iv-comm-portrait,#intermission[data-view="report"] .iv-comm-portrait{
+  order:2;height:100%;min-height:0}
+ #intermission[data-view="comms"] .iv-comm-dialog,#intermission[data-view="report"] .iv-comm-dialog{
+  position:relative;display:flex;flex-direction:column;gap:4px;height:auto;min-height:158px;
+  padding:10px 16px 12px;overflow:visible;
+  background:rgba(3,18,24,.88);border:1px solid var(--iv-panel-line);clip-path:var(--iv-clip)}
+ #intermission[data-view="comms"] #ivCommText,#intermission[data-view="report"] #ivCommText{
+  font-size:17px;line-height:1.65;min-height:84px;flex:none;margin:0;overflow:visible;overflow-wrap:anywhere}
+ #intermission[data-view="comms"] .iv-comm-dialog .iv-actions,
+ #intermission[data-view="report"] .iv-comm-dialog .iv-actions{margin-top:auto;padding-top:6px}
+ #intermission[data-view="comms"] .iv-comm-dialog .iv-actions button,
+ #intermission[data-view="report"] .iv-comm-dialog .iv-actions button{min-height:42px;font-size:13.5px}
+ #intermission[data-view="comms"] #ivCommLog,#intermission[data-view="report"] #ivCommLog{
+  display:block;position:absolute;right:14px;bottom:62px;font-size:12px;background:rgba(3,18,24,.9)}
+ #intermission[data-view="comms"] #ivCommLog summary,#intermission[data-view="report"] #ivCommLog summary{
+  min-height:30px;padding:4px 8px;cursor:pointer}
+ #intermission[data-view="comms"] #ivCommLog[open],#intermission[data-view="report"] #ivCommLog[open]{
+  max-height:42dvh;overflow:auto;z-index:5;border:1px solid var(--iv-panel-line);padding:6px 10px;width:min(520px,80vw)}
+}
+/* landscape phones: same composition, tighter rails; side spans both rows */
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-content{padding:5px 6px}
+ #intermission[data-view="briefing"] .iv-grid{grid-template-columns:152px minmax(0,1fr) 252px;gap:7px;
+  grid-template-areas:"list stage side" "list command side"}
+ #intermission[data-view="briefing"] .iv-list{padding:5px;gap:4px}
+ #intermission[data-view="briefing"] .iv-list:before{font-size:9px;padding:1px 3px 3px}
+ #intermission[data-view="briefing"] .iv-list button[data-mission]{min-height:30px;font-size:11.5px;padding:3px 7px}
+ #intermission[data-view="briefing"] .iv-list .iv-mission-pages button{min-height:32px;font-size:10.5px}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-target-zoom{width:176px;padding:4px}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-target-zoom .iv-map{height:62px}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{font-size:10.5px;padding:4px 7px}
+ #intermission[data-view="briefing"] .iv-briefing-side{padding:9px 11px;gap:5px}
+ #intermission[data-view="briefing"] .iv-mission-copy{gap:5px}
+ #intermission[data-view="briefing"] .iv-mission-copy .iv-kicker{font-size:10px}
+ #intermission[data-view="briefing"] .iv-mission-copy h2{font-size:20px}
+ #intermission[data-view="briefing"] .iv-mission-story{font-size:11.5px;line-height:1.5}
+ #intermission[data-view="briefing"] .iv-orders div{grid-template-columns:64px minmax(0,1fr);
+  padding:3.5px 0;font-size:11.5px;line-height:1.45}
+ #intermission[data-view="briefing"] .iv-tags span{font-size:10.5px;padding:3px 6px}
+ #intermission[data-view="briefing"] .iv-mission-copy .iv-muted{font-size:10.5px;line-height:1.5}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions{padding-top:6px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions button{min-height:38px;font-size:12px}
+ #intermission[data-view="briefing"] .iv-briefing-command{grid-template-columns:124px minmax(0,1fr);
+  gap:9px;padding:5px 10px 5px 5px}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait{height:62px}
+ #intermission[data-view="briefing"] .iv-briefing-command-head img{width:22px;height:26px}
+ #intermission[data-view="briefing"] .iv-briefing-command-head .iv-kicker{font-size:9.5px}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:11.5px;line-height:1.45}
+ #intermission[data-view="briefing"] .iv-result{font-size:11px;padding:5px 7px}
+ #intermission[data-view="briefing"] .iv-warning{font-size:11px}
+ #intermission[data-view="comms"] .iv-comm-upper,#intermission[data-view="report"] .iv-comm-upper{
+  grid-template-columns:minmax(0,1fr) 238px;gap:7px}
+ #intermission[data-view="comms"] .iv-comm-info,#intermission[data-view="report"] .iv-comm-info{
+  width:min(312px,100%);padding:8px 11px;gap:3px}
+ #intermission[data-view="comms"] .iv-comm-info h2,#intermission[data-view="report"] .iv-comm-info h2{font-size:19px}
+ #intermission[data-view="comms"] .iv-comm-info p,#intermission[data-view="report"] .iv-comm-info p{font-size:11px;line-height:1.5}
+ #intermission[data-view="comms"] .iv-comm-info .iv-muted,#intermission[data-view="report"] .iv-comm-info .iv-muted{font-size:10.5px}
+ #intermission[data-view="comms"] .iv-comm-info .iv-map-legend,
+ #intermission[data-view="report"] .iv-comm-info .iv-map-legend{font-size:10.5px;padding:4px 7px}
+ #intermission[data-view="comms"] .iv-comm-dialog,#intermission[data-view="report"] .iv-comm-dialog{
+  min-height:112px;padding:7px 11px 8px}
+ #intermission[data-view="comms"] #ivCommText,#intermission[data-view="report"] #ivCommText{
+  font-size:14px;line-height:1.5;min-height:63px}
+ #intermission[data-view="comms"] .iv-comm-dialog .iv-actions button,
+ #intermission[data-view="report"] .iv-comm-dialog .iv-actions button{min-height:36px;font-size:12px}
+ #intermission[data-view="comms"] #ivCommLog,#intermission[data-view="report"] #ivCommLog{bottom:50px;right:9px}
+}
+/* portrait: stacked flow, explicit map block, nothing clipped inside blocks */
+@media(max-width:600px){
+ #intermission[data-view="briefing"] .iv-content{overflow-y:auto;padding:8px}
+ #intermission[data-view="briefing"] .iv-grid{display:grid;height:auto;min-height:0;gap:8px;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;
+  grid-template-areas:"list" "stage" "side" "command"}
+ #intermission[data-view="briefing"] .iv-list{grid-area:list;display:flex;flex-direction:row;
+  overflow-x:auto;overflow-y:hidden;height:auto;padding:6px;gap:6px;scroll-snap-type:x mandatory;
+  background:rgba(3,18,24,.72);border:1px solid var(--iv-panel-line)}
+ #intermission[data-view="briefing"] .iv-list:before{display:none}
+ #intermission[data-view="briefing"] .iv-list button[data-mission]{flex:0 0 auto;min-height:44px;
+  padding:6px 12px;font-size:13px;white-space:nowrap;scroll-snap-align:start}
+ #intermission[data-view="briefing"] .iv-briefing-stage{grid-area:stage;position:relative}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-frame{display:block;height:232px;min-height:0;
+  border:1px solid var(--iv-panel-line);overflow:hidden;position:relative}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-frame .iv-map{width:100%;height:100%;max-height:none}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-target-zoom{position:absolute;right:6px;bottom:44px;
+  width:152px;padding:4px;background:rgba(3,18,24,.9)}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-target-zoom .iv-map{height:62px;width:100%}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{position:static;margin-top:6px;font-size:11.5px}
+ #intermission[data-view="briefing"] .iv-briefing-side{grid-area:side;display:flex;flex-direction:column;
+  gap:7px;padding:12px 14px;background:rgba(3,18,24,.84);border:1px solid var(--iv-panel-line)}
+ #intermission[data-view="briefing"] .iv-mission-copy{display:flex;flex-direction:column;gap:7px;overflow:visible}
+ #intermission[data-view="briefing"] .iv-mission-copy h2{font-size:24px;line-height:1.25;margin:0}
+ #intermission[data-view="briefing"] .iv-mission-story{font-size:13.5px;line-height:1.65;margin:0;overflow:visible}
+ #intermission[data-view="briefing"] .iv-orders div{grid-template-columns:76px minmax(0,1fr);
+  padding:6px 0;font-size:13px;line-height:1.5}
+ #intermission[data-view="briefing"] .iv-tags{display:flex}
+ #intermission[data-view="briefing"] .iv-mission-copy .iv-muted{display:block;font-size:12px;line-height:1.6;margin:0}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions button{min-height:44px;font-size:14px}
+ #intermission[data-view="briefing"] .iv-result{font-size:13px;line-height:1.55;white-space:normal;overflow:visible;margin:0}
+ #intermission[data-view="briefing"] .iv-briefing-command{grid-area:command;display:grid;
+  grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;margin:0;padding:8px;
+  background:rgba(3,18,24,.84);border:1px solid var(--iv-panel-line)}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-comm-portrait{height:98px;min-height:0;width:100%}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:13.5px;line-height:1.6;margin:2px 0 0;overflow:visible}
+ #intermission[data-view="comms"] .iv-content,#intermission[data-view="report"] .iv-content{
+  overflow-y:auto;padding:8px}
+ #intermission[data-view="comms"] .iv-comms,#intermission[data-view="report"] .iv-comms{
+  display:flex;flex-direction:column;height:auto;min-height:0;gap:8px;max-width:none;margin:0}
+ #intermission[data-view="comms"] .iv-comm-upper,#intermission[data-view="report"] .iv-comm-upper{
+  display:flex;flex-direction:column;gap:8px;height:auto;min-height:0}
+ #intermission[data-view="comms"] .iv-comm-info,#intermission[data-view="report"] .iv-comm-info{
+  order:1;display:flex;flex-direction:column;gap:5px;overflow:visible;padding:10px 12px;
+  background:rgba(3,18,24,.84);border:1px solid var(--iv-panel-line)}
+ #intermission[data-view="comms"] .iv-comm-info h2,#intermission[data-view="report"] .iv-comm-info h2{
+  font-size:23px;line-height:1.25;margin:0}
+ #intermission[data-view="comms"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend),
+ #intermission[data-view="report"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend){
+  display:block;flex:none;height:196px}
+ #intermission[data-view="comms"] .iv-comm-info svg,#intermission[data-view="report"] .iv-comm-info svg{
+  width:100%;height:100%;max-height:none}
+ #intermission[data-view="comms"] .iv-comm-info p,#intermission[data-view="report"] .iv-comm-info p{
+  font-size:13px;line-height:1.6;margin:0}
+ #intermission[data-view="comms"] .iv-comm-info .iv-muted,
+ #intermission[data-view="report"] .iv-comm-info .iv-muted{display:block;font-size:12px}
+ #intermission[data-view="comms"] .iv-comm-portrait,#intermission[data-view="report"] .iv-comm-portrait{
+  order:2;height:214px;min-height:0;width:100%}
+ #intermission[data-view="comms"] .iv-comm-portrait>img,#intermission[data-view="report"] .iv-comm-portrait>img{
+  width:100%;height:100%;left:0;top:0;object-fit:cover;object-position:center 18%}
+ #intermission[data-view="comms"] .iv-comm-portrait .iv-squad-portrait,
+ #intermission[data-view="report"] .iv-comm-portrait .iv-squad-portrait{
+  background-size:cover;background-position:center 25%}
+ #intermission[data-view="comms"] .iv-comm-dialog,#intermission[data-view="report"] .iv-comm-dialog{
+  position:relative;display:flex;flex-direction:column;gap:4px;height:auto;min-height:0;
+  padding:10px 12px 12px;overflow:visible;
+  background:rgba(3,18,24,.88);border:1px solid var(--iv-panel-line)}
+ #intermission[data-view="comms"] #ivCommText,#intermission[data-view="report"] #ivCommText{
+  font-size:16px;line-height:1.65;min-height:79px;flex:none;margin:0;overflow:visible;overflow-wrap:anywhere}
+ #intermission[data-view="comms"] .iv-comm-dialog .iv-actions,
+ #intermission[data-view="report"] .iv-comm-dialog .iv-actions{margin-top:4px;padding-top:8px}
+ #intermission[data-view="comms"] .iv-comm-dialog .iv-actions button,
+ #intermission[data-view="report"] .iv-comm-dialog .iv-actions button{min-height:44px;font-size:13.5px}
+ #intermission[data-view="comms"] #ivCommLog,#intermission[data-view="report"] #ivCommLog{
+  display:block;position:absolute;right:10px;bottom:66px;font-size:12px;background:rgba(3,18,24,.92)}
+ #intermission[data-view="comms"] #ivCommLog summary,#intermission[data-view="report"] #ivCommLog summary{
+  min-height:32px;padding:5px 8px;cursor:pointer}
+ #intermission[data-view="comms"] #ivCommLog[open],#intermission[data-view="report"] #ivCommLog[open]{
+  max-height:40dvh;overflow:auto;z-index:5;border:1px solid var(--iv-panel-line);padding:6px 10px;width:min(480px,84vw)}
+}
+/* revision fix: the room backdrop photo on .iv-content was covering the map */
+#intermission[data-view="briefing"] .iv-content,
+#intermission[data-view="comms"] .iv-content,
+#intermission[data-view="report"] .iv-content{background:transparent}
+@media(min-width:601px){
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{max-width:calc(100% - 262px)}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{max-width:calc(100% - 188px)}
+}
+@media(max-width:600px){
+ #intermission[data-view="comms"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend),
+ #intermission[data-view="report"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend){height:168px}
+ #intermission[data-view="comms"] .iv-comm-portrait,
+ #intermission[data-view="report"] .iv-comm-portrait{height:192px}
+}
+/* revision fix 2: map legibility + phone fit */
+#intermission .iv-briefing-bg:after{background:linear-gradient(90deg,#04141a52,transparent 22%,transparent 78%,#04141a52),linear-gradient(180deg,#04141a66,transparent 24%,transparent 72%,#04141acc)}
+#intermission .iv-briefing-bg-map rect[fill="#53655e"]{fill:#81998c;opacity:.8}
+#intermission .iv-briefing-bg-map circle[fill="#ff7a45"]{r:4.6px;filter:drop-shadow(0 0 4px #ff7a45)}
+#intermission .iv-briefing-bg-map rect[fill="#ffb25e"]{filter:drop-shadow(0 0 5px #ffb25e)}
+#intermission .iv-briefing-bg-map text[data-map-text="mark"]{font-weight:700}
+#intermission[data-view="briefing"] .iv-briefing-command .iv-squad-portrait{background-position:center 22%}
+@media(max-width:600px){
+ #intermission[data-view="comms"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend),
+ #intermission[data-view="report"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend){height:158px}
+ #intermission[data-view="comms"] .iv-comm-portrait,
+ #intermission[data-view="report"] .iv-comm-portrait{height:180px}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-grid{grid-template-columns:140px minmax(0,1fr) 292px}
+ #intermission[data-view="briefing"] .iv-briefing-side{gap:6px;padding:10px 12px;overflow:hidden}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-kicker{font-size:10px}
+ #intermission[data-view="briefing"] .iv-briefing-side h2{font-size:21px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-mission-story{font-size:11.5px;line-height:1.45}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-orders>div{padding:2.5px 0;font-size:11.5px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-tags{gap:5px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-tags span{font-size:10.5px;padding:3px 7px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-note{display:none}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions button{min-height:38px;padding:6px 12px}
+ #intermission[data-view="briefing"] .iv-briefing-command{gap:10px;padding:8px 10px}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-squad-portrait{width:76px;height:76px}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-command-emblem{display:none}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:12px;line-height:1.55}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-kicker{font-size:10px;margin-bottom:2px}
+ #intermission[data-view="briefing"] .iv-target-zoom{width:178px}
+ #intermission[data-view="briefing"] .iv-target-zoom .iv-recon-title{white-space:nowrap;font-size:11px}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{max-width:calc(100% - 190px);font-size:10.5px}
+}
+/* revision fix 3: phone side/command fit, portrait comms fit */
+@media(max-width:600px){
+ #intermission[data-view="comms"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend),
+ #intermission[data-view="report"] .iv-comm-info>div:not(.iv-kicker):not(.iv-map-legend){height:140px}
+ #intermission[data-view="comms"] .iv-comm-portrait,
+ #intermission[data-view="report"] .iv-comm-portrait{height:168px}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-briefing-side{gap:5px}
+ #intermission[data-view="briefing"] .iv-briefing-side h2{font-size:20px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-mission-story{font-size:11px;line-height:1.4}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-orders>div{padding:1.5px 0;font-size:11px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-tags span{font-size:10px;padding:2px 6px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions button{min-height:34px}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:11.5px;line-height:1.5}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-kicker{font-size:9.5px}
+}
+/* revision fix 4: phone note hide + no flex overlap; shift bg map so target/enemies sit in the open center */
+@media(min-width:901px){
+ #intermission .iv-briefing-bg-map{transform:translateX(-110px)}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-briefing-side>*{flex:0 0 auto}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-muted{display:none}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions{margin-top:2px}
+ #intermission[data-view="briefing"] .iv-briefing-command>*{flex:0 0 auto}
+ #intermission[data-view="briefing"] .iv-briefing-command>div:last-child{flex:1 1 auto;min-width:0}
+}
+/* revision fix 5: phone tags one row so the comms button fits */
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-grid{grid-template-columns:128px minmax(0,1fr) 308px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-tags{flex-wrap:nowrap}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-tags span{font-size:9.5px;white-space:nowrap}
+ #intermission[data-view="briefing"] .iv-briefing-command .iv-squad-portrait{width:68px;height:68px}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:11px}
+}
+/* revision fix 6: phone command band gets its full height */
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-grid{grid-template-rows:minmax(0,1fr) auto}
+ #intermission[data-view="briefing"] .iv-list{min-height:0;overflow:hidden}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{top:8px;bottom:auto}
+ #intermission[data-view="briefing"] .iv-target-zoom{bottom:8px}
+}
+/* revision fix 7: phone command band min height for 5 lines */
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-briefing-command{min-height:106px}
+ #intermission[data-view="briefing"] .iv-list button{font-size:11px}
+}
+
+/* revision fix 8 (2026-12-17 user screenshot): mission-select text clipping.
+   Phone landscape: the comms button fell below the side panel (side content
+   326px in a 293px panel at 844x390), mission titles wrapped to two lines in
+   the 128px rail, and the legend/command text was cramped. Compact the side
+   panel so the screenshot case fits without scrolling, widen the rail, and
+   pin the comms action to the panel bottom (sticky) so longer stories can
+   scroll behind it instead of pushing the button off-screen. Desktop gets
+   the same sticky action + scrollable side (longest story + result strip
+   overflowed the 493px panel at 1280x720) and an h2 line-height that does
+   not clip glyphs. */
+#intermission[data-view="briefing"] .iv-briefing-side h2{line-height:1.45}
+@media(min-width:601px){
+ #intermission[data-view="briefing"] .iv-briefing-side{overflow-y:auto}
+ #intermission[data-view="briefing"] .iv-grid>.iv-briefing-side>.iv-actions{position:sticky;bottom:5px;background:rgba(3,18,24,.94)}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="briefing"] .iv-grid{grid-template-columns:150px minmax(0,1fr) 300px;gap:6px}
+ #intermission[data-view="briefing"] .iv-list{padding:5px;gap:4px}
+ #intermission[data-view="briefing"] .iv-list button[data-mission]{font-size:10.5px;padding:3px 6px;white-space:nowrap;line-height:1.3}
+ #intermission[data-view="briefing"] .iv-list .iv-mission-pages{gap:4px}
+ #intermission[data-view="briefing"] .iv-list .iv-mission-pages button{white-space:nowrap;padding:2px 4px}
+ #intermission[data-view="briefing"] .iv-list .iv-mission-pages span{white-space:nowrap}
+ #intermission[data-view="briefing"] .iv-briefing-side{padding:5px 10px;gap:1px;overflow-y:auto}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-result{font-size:9.5px;padding:1px 6px}
+ #intermission[data-view="briefing"] .iv-briefing-side #ivReturnComms{min-height:25px;padding:3px 8px;font-size:11px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-warning{font-size:9.5px;line-height:1.3;margin:0}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-kicker{font-size:9.5px}
+ #intermission[data-view="briefing"] .iv-briefing-side h2{font-size:19px;margin:0 0 2px}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-mission-story{font-size:10.5px;line-height:1.35;margin:0}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-orders>div{padding:.5px 0;font-size:10.5px;line-height:1.3}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-tags{gap:4px;margin:0}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-tags span{font-size:9px;padding:1px 5px}
+ #intermission[data-view="briefing"] .iv-grid>.iv-briefing-side>.iv-actions{margin-top:auto;padding-top:2px;position:sticky;bottom:5px;background:rgba(3,18,24,.94)}
+ #intermission[data-view="briefing"] .iv-briefing-side .iv-actions button{min-height:32px;padding:4px 10px;font-size:11.5px}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend{max-width:62%;font-size:9.5px;line-height:1.35;padding:4px 7px;gap:1px 8px}
+ #intermission[data-view="briefing"] .iv-briefing-stage .iv-map-legend b{display:block}
+ #intermission[data-view="briefing"] .iv-target-zoom{width:168px}
+ #intermission[data-view="briefing"] .iv-briefing-command{grid-template-columns:96px minmax(0,1fr);gap:8px}
+ #intermission[data-view="briefing"] .iv-briefing-command p{font-size:10.5px;line-height:1.4}
+}
+/* 2026-12-26 22番: 押せない枠・札は押すと理由を出す。理由の表示（通知欄が見えない画面用） */
+#intermission .iv-hs-slot.iv-hs-slot-fixed,#intermission .iv-fit-card[aria-disabled=true]{cursor:help}
+#intermission .iv-fit-card[aria-disabled=true]{opacity:.45}
+#intermission .iv-fit-card[aria-disabled=true] small{white-space:normal;line-height:1.15;color:#d9b36c}
+#ivHint{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:9999;max-width:86vw;background:rgba(8,14,12,.94);border:1px solid #d9b36c;color:#f1e6c8;font-size:11px;line-height:1.35;padding:5px 10px;border-radius:4px;pointer-events:none;text-align:center}
+#ivHint[popover]{inset:auto;left:50%;bottom:58px;margin:0;overflow:visible;color:#f1e6c8}
+/* 568 など低い横画面：理由の帯を押せる物と重ねない（格納庫は「装備を変える」の上、装備画面は説明欄の中） */
+@media (max-height:500px) and (orientation:landscape){#ivHint[data-where=garage]{bottom:98px;left:auto;right:8px;transform:none;max-width:46vw}#ivHint[data-where=fit]{bottom:8px;max-width:204px}}
+/* 22番: 341px より高い横画面では説明欄が右側にあるので、装備画面の帯はそこに置く（候補の札に重ねない） */
+@media (min-height:341px) and (max-height:500px) and (orientation:landscape){#ivHint[data-where=fit]{left:auto;right:16px;bottom:40px;transform:none;max-width:214px}}
