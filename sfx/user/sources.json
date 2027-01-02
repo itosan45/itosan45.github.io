@@ -1,0 +1,29 @@
+{
+  "source": "User attachments supplied for this game on 2026-10-21; no public license asserted.",
+  "assets": [
+    {
+      "asset": "beam.ogg",
+      "uploaded_filename": "ビーム砲1.mp3",
+      "source_sha256": "be624697d0e421f9366640621eff9af12e1365f62496ed00671321875f50bea3",
+      "conversion": "mono 32000 Hz Vorbis quality 4"
+    },
+    {
+      "asset": "missile.ogg",
+      "uploaded_filename": "ミサイル.mp3",
+      "source_sha256": "4e74ac17ffb156ca9e91be7a9ba0faf24d12561e1e0e2f19ea10241626a66db3",
+      "conversion": "mono 32000 Hz Vorbis quality 4"
+    },
+    {
+      "asset": "bazooka.ogg",
+      "uploaded_filename": "ロケットランチャー.mp3",
+      "source_sha256": "c27bab4681444894f63f8d56134ea0c162bed39247df542f8553b259cb53cd24",
+      "conversion": "mono 32000 Hz Vorbis quality 4"
+    },
+    {
+      "asset": "mg.ogg",
+      "uploaded_filename": "サブマシンガン発射2.mp3",
+      "source_sha256": "30d14f6d726ff2208e2dac0a1d0642f2b9fd584cba7a99ca5017cf8a75c5395c",
+      "conversion": "mono 32000 Hz Vorbis quality 4; first 0.14 seconds, final 0.03 seconds faded for per-shot MG playback"
+    }
+  ]
+}

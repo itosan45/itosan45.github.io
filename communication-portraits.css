@@ -1,0 +1,85 @@
+/* Original individual portraits. Briefing and combat use different pilot attire. */
+.iv-face{display:block;position:relative;flex:none;overflow:hidden;border:1px solid #75a5ae;background:#13282e;color:#90c6c9;isolation:isolate}
+.iv-face[data-actor="operator"]{background:url('./assets/intermission/portraits/operator-brief.webp?v=anime-20261216') center 30%/cover no-repeat}
+.iv-face[data-actor="raven"]{background:url('./assets/intermission/portraits/raven-brief.webp?v=anime-20261216') center 30%/cover no-repeat}
+.iv-face[data-actor="cairn"]{background:url('./assets/intermission/portraits/cairn-brief.webp?v=anime-20261216') center 30%/cover no-repeat}
+.iv-face[data-actor="lyra"]{background:url('./assets/intermission/portraits/lyra-brief.webp?v=anime-20261216') center 30%/cover no-repeat}
+#ivFieldComms .iv-face[data-actor="raven"],#storyScene .iv-face[data-actor="raven"],.mc-talk .iv-face[data-actor="raven"]{background-image:url('./assets/intermission/portraits/raven-combat.webp?v=anime-20261216')}
+#ivFieldComms .iv-face[data-actor="cairn"],#storyScene .iv-face[data-actor="cairn"],.mc-talk .iv-face[data-actor="cairn"]{background-image:url('./assets/intermission/portraits/cairn-combat.webp?v=anime-20261216')}
+#ivFieldComms .iv-face[data-actor="lyra"],#storyScene .iv-face[data-actor="lyra"],.mc-talk .iv-face[data-actor="lyra"]{background-image:url('./assets/intermission/portraits/lyra-combat.webp?v=anime-20261216')}
+/* Named enemy pilots: the signal card shows until the image file is added (the layered background falls through when the url fails to load). */
+.iv-face[data-actor="julia"]{background:url('./assets/intermission/portraits/julia.webp?v=anime-20261216') center 30%/cover no-repeat,repeating-linear-gradient(0deg,#0c2630 0 3px,#1d4f50 4px 5px)}
+.iv-face[data-actor="bork"]{background:url('./assets/intermission/portraits/bork.webp?v=anime-20261216') center 30%/cover no-repeat,repeating-linear-gradient(0deg,#0c2630 0 3px,#1d4f50 4px 5px)}
+.iv-face[data-actor="carlo"]{background:url('./assets/intermission/portraits/carlo.webp?v=anime-20261216') center 30%/cover no-repeat,repeating-linear-gradient(0deg,#0c2630 0 3px,#1d4f50 4px 5px)}
+.iv-face[data-actor="commander"]{background:url('./assets/intermission/portraits/commander-brief.webp?v=anime-20261216') center 10%/cover no-repeat}
+.iv-face[data-actor="signal"]{background:repeating-linear-gradient(0deg,#0c2630 0 3px,#1d4f50 4px 5px);}
+.iv-face[data-actor="signal"]:after{content:'NO IMAGE';position:absolute;inset:0;display:grid;place-items:center;font:10px monospace;letter-spacing:.1em}
+.iv-face:before{content:'';position:absolute;inset:0;border:5px solid #0b1b2599;box-shadow:inset 0 0 20px #0019;pointer-events:none}
+.iv-face:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#b8fff00c 4px 5px);pointer-events:none}
+#intermission .iv-comm-upper{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
+#intermission .iv-comm-info{order:1}
+#intermission .iv-comm-upper{height:min(35dvh,270px)}
+#intermission .iv-comm-info{overflow:auto}
+#intermission .iv-comm-portrait{order:2;min-height:0;height:100%;aspect-ratio:auto}
+#intermission .iv-comm-portrait .iv-squad-portrait{position:absolute;inset:0;border:0}
+#intermission .iv-comm-portrait[data-actor="commander"] .iv-squad-portrait{display:none}
+#intermission .iv-comm-portrait:not([data-actor="commander"]) .iv-comm-actor,#intermission .iv-comm-portrait:not([data-actor="commander"])>img{display:none!important}
+#ivFieldComms{display:flex;align-items:stretch;gap:8px;width:min(355px,35vw)!important;min-height:82px}
+/* The pause panel (z 7) lies under this caption (z 12), and the caption's own update stops while the game is paused, so it stayed drawn over the panel's view row on a phone (2026-12-12). It waits hidden during the pause and is shown again on resume. */
+body[data-screen="pause"] #ivFieldComms{visibility:hidden}
+#ivFieldComms .iv-field-face{width:82px;min-height:76px}
+#ivFieldComms .iv-field-copy{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+#ivFieldComms .iv-field-copy b{display:block;color:#b6e1d8;font:10px monospace;letter-spacing:.03em;margin-bottom:3px}
+#ivFieldComms .iv-field-copy span{font-size:11px;line-height:1.45}
+@media(max-width:900px){#intermission .iv-comm-portrait{min-height:0}#ivFieldComms{width:min(280px,34vw)!important;min-height:66px;gap:5px}#ivFieldComms .iv-field-face{width:64px;min-height:62px}#ivFieldComms .iv-field-copy b{font-size:9px}#ivFieldComms .iv-field-copy span{font-size:10px}}
+@media(max-width:600px){#intermission .iv-comm-upper{grid-template-columns:1fr}}
+@media(max-width:900px) and (orientation:landscape){#intermission .iv-comm-upper{height:120px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}#intermission .iv-comm-portrait{height:120px}}
+#storyScene .ss-face,.mc-talk .mc-face{float:left;width:78px;height:78px;margin:0 12px 2px 0}
+#storyScene .ss-talk:after,.mc-talk:after{content:'';display:block;clear:both}
+@media(max-height:480px){#storyScene .ss-face,.mc-talk .mc-face{width:56px;height:56px;margin-right:8px}}
+#intermission .iv-story-face{float:left;width:86px;height:86px;margin:0 16px 8px 0}
+#intermission .iv-dialog:after{content:'';display:block;clear:both}
+@media(max-height:480px){#intermission .iv-story-face{width:64px;height:64px;margin-right:10px}}
+/* Full-frame mission link: map and speaker fill the stage, dialogue stays at the foot. */
+#intermission[data-view="comms"] .iv-content,#intermission[data-view="report"] .iv-content{overflow:hidden;padding:8px 14px}
+#intermission .iv-comms{height:100%;max-width:none;margin:0;gap:6px}
+#intermission .iv-comm-upper{height:calc(100% - 160px);min-height:0;gap:6px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+#intermission .iv-comm-info{display:flex;flex-direction:column;overflow:hidden;padding:10px 16px;min-height:0;background:#0b2028e8;order:1}
+#intermission .iv-comm-info h2{font-size:24px;margin:0 0 5px}
+#intermission .iv-comm-info>div:not(.iv-kicker){flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center}
+#intermission .iv-comm-info svg{height:100%;width:100%;max-height:none;object-fit:contain}
+#intermission .iv-comm-info p{font-size:12px;line-height:1.35;margin:4px 0 0}
+#intermission .iv-comm-info .iv-muted{display:none}
+#intermission .iv-comm-portrait{height:100%;min-height:0;order:2}
+#intermission .iv-comm-dialog{height:154px;min-height:0;display:flex;flex-direction:column;padding:9px 16px;overflow:hidden}
+#intermission #ivCommText{font-size:18px;line-height:1.45;min-height:0;flex:1;margin:2px 0;overflow:hidden}
+#intermission #ivCommLog{position:absolute;right:20px;bottom:67px;font-size:11px;background:#12252ad9}
+#intermission #ivCommLog summary{min-height:25px;padding:2px 6px}
+#intermission #ivCommLog[open]{max-height:45dvh;overflow:auto;z-index:4;border:1px solid #6b9c9e;padding:4px}
+#intermission .iv-comm-dialog .iv-actions{margin:0;display:flex;gap:5px;flex-shrink:0}
+#intermission .iv-comm-dialog .iv-actions button{min-height:38px;padding:5px 10px;font-size:12px}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="comms"] .iv-content,#intermission[data-view="report"] .iv-content{padding:4px 8px}
+ #intermission .iv-comms{gap:4px}
+ #intermission .iv-comm-upper{height:calc(100% - 116px);grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:4px}
+ #intermission .iv-comm-portrait{height:100%}
+ #intermission .iv-comm-info{padding:5px 8px}
+ #intermission .iv-comm-info h2{font-size:16px;margin:0 0 2px}
+ #intermission .iv-comm-info p{font-size:10px;margin:1px 0 0}
+ #intermission .iv-comm-dialog{height:112px;padding:4px 8px}
+ #intermission #ivCommText{font-size:14px;line-height:1.3;margin:1px 0}
+ #intermission #ivCommLog{bottom:55px;right:12px}
+ #intermission #ivCommLog summary{min-height:21px}
+ #intermission .iv-comm-dialog .iv-actions button{min-height:35px;padding:4px 8px;font-size:10px}
+}
+#intermission .iv-comm-dialog{position:relative}
+#intermission #ivCommLog{bottom:53px;right:12px}
+@media(max-width:900px) and (orientation:landscape){#intermission #ivCommLog{bottom:43px;right:8px}}
+#intermission .iv-comm-dialog #ivCommLog{display:none}
+@media(max-width:900px) and (orientation:landscape){
+ #intermission[data-view="comms"] .iv-header,#intermission[data-view="report"] .iv-header{display:none}
+ #intermission .iv-comm-upper{height:calc(100% - 92px);grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+ #intermission .iv-comm-dialog{height:88px}
+ #intermission .iv-comm-dialog .iv-actions{justify-content:flex-end}
+ #intermission #ivCommText{font-size:15px}
+}

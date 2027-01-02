@@ -1,0 +1,7 @@
+/* Small per-ally action state, evaluated once per simulation step. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SquadTactics=api})(typeof window==='undefined'?globalThis:window,function(){
+ // Gun ranges hold off from the target (2026-11-13 user: NPCs fire bazookas and MGs point-blank): flank with the bazooka at 60 m
+ // (outside its 19 m blast), the decoy MG at 40 m, support cannons at 70 m. Blades still close to 8 m.
+ function plan(u,input,dt){const s=u.squadAction||=( {age:0,dodgeLeft:0,cooldown:0,evades:0,sign:1} );s.age+=dt;s.cooldown=Math.max(0,s.cooldown-dt);s.dodgeLeft=Math.max(0,s.dodgeLeft-dt);let jump=false;if(input.threat&&s.cooldown===0){s.dodgeLeft=.32;s.cooldown=2.4;s.sign*=-1;s.evades++;jump=!input.space}const retreat=input.order===3||u.hp/u.max<.18||!!input.crippled,approach=!retreat&&!input.support&&(input.order!==0||input.distance<13)&&input.canMelee&&input.distance<70&&(s.age%7<3||input.distance<13),melee=!retreat&&input.canMelee&&input.distance<13;return{retreat,approach,jump,dodge:s.dodgeLeft>0,sign:s.sign,range:retreat?45:approach?8:input.order===0?85:input.support?70:input.order===1?40:60,weapon:melee?(input.meleeWeapon===5?5:4):input.order===0?2:input.support?3:input.order===1?0:1,mode:s.dodgeLeft>0?'EVADE':retreat?'RETREAT':approach?'MELEE_APPROACH':input.order===0?'SNIPE':'FLANK'}}
+ return {plan};
+});

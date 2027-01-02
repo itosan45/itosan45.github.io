@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 144" role="img" aria-labelledby="title desc">
+<title id="title">Shrike Flight insignia</title>
+<desc id="desc">A stylized bird head over three flight marks inside a dark military shield.</desc>
+<path d="M64 4 117 22v40c0 34-21 59-53 77C32 121 11 96 11 62V22z" fill="#0b1b21" stroke="#8eb6a8" stroke-width="3"/>
+<path d="M64 11 110 27v34c0 29-17 51-46 68C35 112 18 90 18 61V27z" fill="#142a31" stroke="#d2bd81" stroke-width="1.5"/>
+<path d="M26 38 54 49 44 29l19 12 8-19 4 23 25-8-19 19 20 11-28-1-9 17-9-18-29 4 20-15z" fill="#d4ddd3"/>
+<path d="m73 47 30 5-28 8-13 11 5-19z" fill="#0b1418"/>
+<circle cx="78" cy="43" r="2.8" fill="#e0b66c"/>
+<path d="M38 92h52M44 101h40M51 110h26" stroke="#8eb6a8" stroke-width="3" stroke-linecap="square"/>
+<path d="M31 126h66" stroke="#d2bd81" stroke-width="2"/>
+<text x="64" y="137" text-anchor="middle" fill="#d8e0d4" font-family="monospace" font-weight="700" font-size="8" letter-spacing="1.2">SHRIKE</text>
+</svg>

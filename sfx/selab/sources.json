@@ -1,0 +1,621 @@
+{
+  "provider": "効果音ラボ",
+  "terms": "https://soundeffect-lab.info/agreement/",
+  "checked": "2026-10-20",
+  "purpose": "IRON VERDICTのゲーム内効果音・操作音。素材としての再配布は禁止。",
+  "assets": [
+    {
+      "id": "mg",
+      "title": "重機関銃を乱射1",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "heavy-machine-gun1.mp3",
+      "file": "sfx/selab/mg.ogg",
+      "start": 0,
+      "duration": 0.18,
+      "bytes": 4722,
+      "sha256": "cac19853f1015c56c2679f96882abc8e58153328e959824bdec7ebf15ac01ad3"
+    },
+    {
+      "id": "beam",
+      "title": "ビーム砲2",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "beamgun2.mp3",
+      "file": "sfx/selab/beam-rifle-r3.ogg",
+      "start": 0,
+      "duration": 0.58,
+      "bytes": 6717,
+      "sha256": "49e53deef3a48d1a9f5239f41c31c6ec9c6b4eff325b93030f190a886e5761a8",
+      "processing": "atrim=start=0:duration=0.58,asetpts=PTS-STARTPTS,highpass=f=85,lowpass=f=5500,afade=t=in:d=0.003,afade=t=out:st=0.40:d=0.18",
+      "previousVersion": {
+        "id": "beam",
+        "title": "ビームガン",
+        "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+        "sourceFile": "beamgun-shot1.mp3",
+        "file": "sfx/selab/beam.ogg",
+        "start": 0,
+        "duration": 0.7,
+        "bytes": 7814,
+        "sha256": "fd7fd24f525ec39d60697128c3d829f7375e8c710f25908175243aa55fd0b4e6"
+      }
+    },
+    {
+      "id": "charge",
+      "title": "ビーム砲チャージ",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "beam-gun-charge1.mp3",
+      "file": "sfx/selab/charge.ogg",
+      "start": 0.0421,
+      "duration": 0.7,
+      "bytes": 7296,
+      "sha256": "728b2146d0be00f03292abfe76939a753f5c79ab728971fe8142d27d8e8255e4"
+    },
+    {
+      "id": "cannon",
+      "title": "大砲1",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "cannon1.mp3",
+      "file": "sfx/selab/cannon.ogg",
+      "start": 0,
+      "duration": 1.3,
+      "bytes": 10219,
+      "sha256": "5e62d3cbdd4f5c0891b49ef948a616593d68e3e2ed7797008eee3ba34655787f"
+    },
+    {
+      "id": "bazooka",
+      "title": "大砲2",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "cannon2.mp3",
+      "file": "sfx/selab/bazooka.ogg",
+      "start": 0,
+      "duration": 1.1,
+      "bytes": 9280,
+      "sha256": "7f8fb9e63b255d8fc30f9a63bb10dff2166a9dc53bdcc5d3ac65f8e64c6d1f5d"
+    },
+    {
+      "id": "missile",
+      "title": "ミサイル",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "missile1.mp3",
+      "file": "sfx/selab/missile.ogg",
+      "start": 0,
+      "duration": 1.0,
+      "bytes": 8987,
+      "sha256": "7c19caa66a766bdd15c55bb79193244bfaaf6bacfd706a2c3aec06de21dd3c7d"
+    },
+    {
+      "id": "explosion-small",
+      "title": "爆発2",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "bomb2.mp3",
+      "file": "sfx/selab/explosion-small.ogg",
+      "start": 0,
+      "duration": 0.9,
+      "bytes": 8284,
+      "sha256": "f1b49ace3791ae323af5764044778beef6ad22f489ee43fe520cf55e900bb22a"
+    },
+    {
+      "id": "explosion-metal",
+      "title": "爆発3",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "bomb3.mp3",
+      "file": "sfx/selab/explosion-metal.ogg",
+      "start": 0,
+      "duration": 1.2,
+      "bytes": 9695,
+      "sha256": "4329ebe0b383a8273093b19997e3480119e8f5aae829665d1c7937e86dad863a"
+    },
+    {
+      "id": "explosion-large",
+      "title": "大爆発1",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "big-explosion1.mp3",
+      "file": "sfx/selab/explosion-large.ogg",
+      "start": 0.01412,
+      "duration": 1.8,
+      "bytes": 12873,
+      "sha256": "2c8574d4fbc20c27cbbcabc640d86c086f40e130a1e2a395b645ab53da194296"
+    },
+    {
+      "id": "blade-swing",
+      "title": "剣の素振り1",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+      "sourceFile": "sword-gesture1.mp3",
+      "file": "sfx/selab/blade-swing.ogg",
+      "start": 0.03911,
+      "duration": 0.4779,
+      "bytes": 5741,
+      "sha256": "ed64ca40369cc91d976738ea07fb4e0dc43eee3081b714b6316d5c969053e045"
+    },
+    {
+      "id": "blade-cut",
+      "title": "剣で斬る2",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+      "sourceFile": "sword-slash2.mp3",
+      "file": "sfx/selab/blade-cut.ogg",
+      "start": 0.01494,
+      "duration": 0.6,
+      "bytes": 6322,
+      "sha256": "5639dc998b071bb8bdef9eef93cfa97784bd6250db56712bc9191f720e83b7e8"
+    },
+    {
+      "id": "shield",
+      "title": "盾で防御",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+      "sourceFile": "shield1.mp3",
+      "file": "sfx/selab/shield.ogg",
+      "start": 0,
+      "duration": 0.55,
+      "bytes": 5847,
+      "sha256": "e60778a928c5e7f031be6df8804acf36e3f792606d385f3e52213144cbff9211"
+    },
+    {
+      "id": "metal-light",
+      "title": "ロボットを殴る1",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+      "sourceFile": "machine-hit1.mp3",
+      "file": "sfx/selab/metal-light.ogg",
+      "start": 0,
+      "duration": 0.32,
+      "bytes": 5473,
+      "sha256": "1b0f0893c2b4fd9c8bd11263310fb808988e38e84d86e786eff7904dc23d5861"
+    },
+    {
+      "id": "metal-hit",
+      "title": "ロボットを殴る3",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+      "sourceFile": "machine-hit3.mp3",
+      "file": "sfx/selab/metal-hit.ogg",
+      "start": 0,
+      "duration": 0.5,
+      "bytes": 6343,
+      "sha256": "40c13c8b75a5a415c882fa7581ee39c193c6dbd3fa9b377c181e012aeeaa8601"
+    },
+    {
+      "id": "metal-hard",
+      "title": "ロボットを強く殴る2",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+      "sourceFile": "machine-hard-hit2.mp3",
+      "file": "sfx/selab/metal-hard.ogg",
+      "start": 0,
+      "duration": 0.65,
+      "bytes": 6911,
+      "sha256": "810629e9c0f601f6d10f41b6d5aecd0b4b3b5ef5d672485db75c96ff1cc86fc8"
+    },
+    {
+      "id": "metal-heavy",
+      "title": "ロボットを強く殴る3",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+      "sourceFile": "machine-hard-hit3.mp3",
+      "file": "sfx/selab/metal-heavy.ogg",
+      "start": 0,
+      "duration": 0.75,
+      "bytes": 7592,
+      "sha256": "0d0ab9debe5598969273a75612085206ae0c488da02a79c200055b98078fd522"
+    },
+    {
+      "id": "foot-a",
+      "title": "ロボットの足音2",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "robot-footstep2.mp3",
+      "file": "sfx/selab/foot-a.ogg",
+      "start": 0,
+      "duration": 0.42,
+      "bytes": 5890,
+      "sha256": "4690ec5ec7da9615e41ac9d99116a4db1dbce24fbd8482383ad23a8f9d613b64"
+    },
+    {
+      "id": "foot-b",
+      "title": "ロボットの足音3",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "robot-footstep3.mp3",
+      "file": "sfx/selab/foot-b.ogg",
+      "start": 0,
+      "duration": 0.55,
+      "bytes": 6423,
+      "sha256": "18cc8d9d05f0b204bbceb87ea51ee356ca2a8cd62e7c1f921e4d44f43abba435"
+    },
+    {
+      "id": "land",
+      "title": "ロボット合体2",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "union2.mp3",
+      "file": "sfx/selab/land.ogg",
+      "start": 0,
+      "duration": 1.1,
+      "bytes": 9577,
+      "sha256": "ef47e13219b31cfd3f3119d4985380f9b730f111ae357de987ddc7b146588d4f",
+      "runtimeActive": false,
+      "replacedBy": "sfx/original/landing-heavy-v1.ogg"
+    },
+    {
+      "id": "boost",
+      "title": "ブースタージャンプ1",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "booster1.mp3",
+      "file": "sfx/selab/boost.ogg",
+      "start": 0,
+      "duration": 0.9,
+      "bytes": 8086,
+      "sha256": "fe14352ace41bed556cd74e8a337a902dea3a347da37bffd8c1b1b388142d816"
+    },
+    {
+      "id": "engine",
+      "title": "ブースタージャンプ2",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "booster2.mp3",
+      "file": "sfx/selab/engine.ogg",
+      "start": 0,
+      "duration": 1.94526,
+      "bytes": 11907,
+      "sha256": "21a9bde887a3b4de903a0f0beff2e4f8a64b3d50ada1625a8346cf382b29b598"
+    },
+    {
+      "id": "servo",
+      "title": "巨大ロボットが腕を動かす3",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "giant-arm-action3.mp3",
+      "file": "sfx/selab/servo.ogg",
+      "start": 0.00945,
+      "duration": 0.65,
+      "bytes": 6984,
+      "sha256": "4130a7c95dc667728e4a92ba920a0793846718962598151858beae81e53ab33e"
+    },
+    {
+      "id": "reload-a",
+      "title": "大型狙撃銃の弾倉をセット",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "largerifle-magazine1.mp3",
+      "file": "sfx/selab/reload-a.ogg",
+      "start": 0,
+      "duration": 0.8,
+      "bytes": 8357,
+      "sha256": "e44beae21ef2f6b4c708a1f335776847f5755445edefcb6d7f08bcefa126d652"
+    },
+    {
+      "id": "reload-b",
+      "title": "大型狙撃銃のボルトアクション",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "largerifle-boltaction1.mp3",
+      "file": "sfx/selab/reload-b.ogg",
+      "start": 0,
+      "duration": 0.75,
+      "bytes": 7944,
+      "sha256": "d3a72763572e1a40a0c030fb3bbb35b71123f0db07309e85e3c2a7eb55439185"
+    },
+    {
+      "id": "empty",
+      "title": "拳銃の弾切れ",
+      "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+      "sourceFile": "handgun-out-bullets1.mp3",
+      "file": "sfx/selab/empty.ogg",
+      "start": 0,
+      "duration": 0.18,
+      "bytes": 4565,
+      "sha256": "177f73f51b737a6273ca5de8bb6bff6ef8276009601ed0b6bb9bab10ee6df7bf"
+    },
+    {
+      "id": "startup",
+      "title": "ロボット起動2",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "robot-startup2.mp3",
+      "file": "sfx/selab/startup.ogg",
+      "start": 0,
+      "duration": 1.3,
+      "bytes": 10330,
+      "sha256": "cab844060c4acaaad69acd94e4d8b88014e2fa2c78a3ac7ee68dc8ccdf61af63"
+    },
+    {
+      "id": "lock",
+      "title": "カーソル移動6・短縮クリック",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "cursor6.mp3",
+      "file": "sfx/selab/lock-soft.ogg",
+      "start": 0,
+      "duration": 0.065,
+      "bytes": 3810,
+      "sha256": "46b0c2536d83589c5b35f7615a0cd29897f187fe26b8fcf4bfdfdd9a435227a5",
+      "processing": "atrim=start=0:duration=0.065,asetpts=PTS-STARTPTS,lowpass=f=1600,afade=t=in:d=0.003,afade=t=out:st=0.025:d=0.04",
+      "previousVersion": {
+        "id": "lock",
+        "title": "ロボットの目が光る",
+        "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+        "sourceFile": "robot-eye-flash1.mp3",
+        "file": "sfx/selab/lock.ogg",
+        "start": 0,
+        "duration": 0.6,
+        "bytes": 6796,
+        "sha256": "6152bd4dc53173da8e45b7ec8e1d60d4532d33c1e9d8fe6b8d6312dee25e0a3d"
+      }
+    },
+    {
+      "id": "radio-open",
+      "title": "トランシーバーのノイズ",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "snow-noise1.mp3",
+      "file": "sfx/selab/radio-open.ogg",
+      "start": 0.00537,
+      "duration": 0.28,
+      "bytes": 5190,
+      "sha256": "47abb3a9c61c2126c73ae08eaf195cb3845aa493f7cc016753234f72efc76ff3"
+    },
+    {
+      "id": "radio-close",
+      "title": "電話が切れる2",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "phone-cut2.mp3",
+      "file": "sfx/selab/radio-close.ogg",
+      "start": 0,
+      "duration": 0.2,
+      "bytes": 4908,
+      "sha256": "32cb678eb4c1d1101961eea633cc98de933fb2998348b8c456f2543a50f910ec"
+    },
+    {
+      "id": "data",
+      "title": "データ表示4",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "data-display4.mp3",
+      "file": "sfx/selab/data.ogg",
+      "start": 0.03176,
+      "duration": 0.5,
+      "bytes": 6608,
+      "sha256": "1cf722222999d3d521810ed91c0ff1281cbbbdc9f3293585fb4f41a0b4224485"
+    },
+    {
+      "id": "confirm",
+      "title": "決定ボタンを押す6",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "decision6.mp3",
+      "file": "sfx/selab/confirm.ogg",
+      "start": 0,
+      "duration": 0.18,
+      "bytes": 4588,
+      "sha256": "03f9ec6ac39e38a30ffb101f118ce5e61925d2cf6eb25a11e967a80e8b46d2dd"
+    },
+    {
+      "id": "cursor",
+      "title": "カーソル移動6",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "cursor6.mp3",
+      "file": "sfx/selab/cursor.ogg",
+      "start": 0,
+      "duration": 0.1,
+      "bytes": 3972,
+      "sha256": "33aa52969a347cb74eb137e13ce7969836e3d151488584b2c944b246245a6591"
+    },
+    {
+      "id": "cancel",
+      "title": "キャンセル2",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "cancel2.mp3",
+      "file": "sfx/selab/cancel.ogg",
+      "start": 0.00297,
+      "duration": 0.2,
+      "bytes": 4668,
+      "sha256": "652e9f87ae0bcaaae66fc14938a848df056480aa446d7d47b779fc6ab96c794d"
+    },
+    {
+      "id": "warning",
+      "title": "警告音1",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "warning1.mp3",
+      "file": "sfx/selab/warning.ogg",
+      "start": 0,
+      "duration": 0.7,
+      "bytes": 6027,
+      "sha256": "6b9e02bea4bdb1c70dac14c812fd6c69121dc04c4c35ae9ba6ef385c7e9040df"
+    },
+    {
+      "id": "alarm",
+      "title": "警告音2",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "warning2.mp3",
+      "file": "sfx/selab/alarm.ogg",
+      "start": 0,
+      "duration": 1.0,
+      "bytes": 8120,
+      "sha256": "44ffca9dfca20abefff3d75db21855f2f20dabb37f58b3744ddb9eb7a668d998"
+    },
+    {
+      "id": "success",
+      "title": "成功音",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "success1.mp3",
+      "file": "sfx/selab/success.ogg",
+      "start": 0,
+      "duration": 1.2,
+      "bytes": 9622,
+      "sha256": "b07ab1b6581734ee223f7a593115e226071fe86a1cd946b1efef680d5e70f1fb",
+      "runtimeActive": false,
+      "replacedBy": "sfx/original/mission-clear-v1.ogg"
+    },
+    {
+      "id": "equip",
+      "title": "決定ボタンを押す19",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "decision19.mp3",
+      "file": "sfx/selab/equip.ogg",
+      "start": 0,
+      "duration": 0.5,
+      "bytes": 6144,
+      "sha256": "f13b1dfe1c050d4198c90025db054af250431113b1061f4de92fa098e622092a"
+    },
+    {
+      "id": "purchase",
+      "title": "決定ボタンを押す4",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "decision4.mp3",
+      "file": "sfx/selab/purchase.ogg",
+      "start": 0.02242,
+      "duration": 0.6,
+      "bytes": 6545,
+      "sha256": "20e4fd45497c88585b0a43b12c3e75b8c20afd6d894af26e15900ccecd65b2c0"
+    },
+    {
+      "id": "window",
+      "title": "説明ウインドウが開く",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "description-window1.mp3",
+      "file": "sfx/selab/window.ogg",
+      "start": 0,
+      "duration": 0.4,
+      "bytes": 4993,
+      "sha256": "bf5c89b287d0162bf659bca37617887cc11cacb7bb4efb274282dc1b64c37504"
+    },
+    {
+      "id": "page",
+      "title": "データ表示1",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "data-display1.mp3",
+      "file": "sfx/selab/page.ogg",
+      "start": 0,
+      "duration": 0.5,
+      "bytes": 5915,
+      "sha256": "0043a620883a05c293c7c651a90f360237e8a68523a6d00b447f3713629741be"
+    },
+    {
+      "id": "repair",
+      "title": "ゲージ回復3",
+      "sourcePage": "https://soundeffect-lab.info/sound/button/",
+      "sourceFile": "gauge-recovery3.mp3",
+      "file": "sfx/selab/repair.ogg",
+      "start": 0,
+      "duration": 0.59247,
+      "bytes": 7004,
+      "sha256": "974af3d2bfa4e44663fa5daa821210339818454041e520cc7e21adb922ff053c"
+    },
+    {
+      "id": "saber-swing",
+      "title": "ビームサーベルの振り（効果音ラボ素材を加工）",
+      "sources": [
+        {
+          "title": "メニューを開く3",
+          "sourcePage": "https://soundeffect-lab.info/sound/button/",
+          "sourceFile": "menu3.mp3"
+        }
+      ],
+      "file": "sfx/selab/saber-swing.ogg",
+      "duration": 0.907,
+      "processing": {
+        "generator": "scripts/audio/compose_saber_selab.py",
+        "layers": [
+          {
+            "source": "menu3",
+            "start": 0.03,
+            "duration": 0.75,
+            "rate": 0.9,
+            "highpass": 45,
+            "lowpass": null,
+            "fadeOut": 0.3,
+            "gain": 1.0
+          }
+        ],
+        "peak": 0.7
+      },
+      "bytes": 15062,
+      "sha256": "a27f650b1098f6e6e5fb394b884c35eaec546a5464fc0b017431203da7507516"
+    },
+    {
+      "id": "saber-hit",
+      "title": "ビームサーベルの斬撃（効果音ラボ素材を加工）",
+      "sources": [
+        {
+          "title": "大剣で斬る",
+          "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+          "sourceFile": "large-sword-slash1.mp3"
+        },
+        {
+          "title": "ビーム砲1",
+          "sourcePage": "https://soundeffect-lab.info/sound/battle/battle2.html",
+          "sourceFile": "beamgun1.mp3"
+        },
+        {
+          "title": "雷魔法3",
+          "sourcePage": "https://soundeffect-lab.info/sound/battle/",
+          "sourceFile": "magic-electron3.mp3"
+        }
+      ],
+      "file": "sfx/selab/saber-hit.ogg",
+      "duration": 1.361,
+      "processing": {
+        "generator": "scripts/audio/compose_saber_selab.py",
+        "layers": [
+          {
+            "source": "large-sword-slash1",
+            "start": 0.08,
+            "duration": 1.0,
+            "rate": 0.8,
+            "highpass": 80,
+            "lowpass": null,
+            "fadeOut": 0.4,
+            "gain": 1.0
+          },
+          {
+            "source": "beamgun1",
+            "start": 0,
+            "duration": 0.9,
+            "rate": 0.75,
+            "highpass": 50,
+            "lowpass": 4000,
+            "fadeOut": 0.45,
+            "gain": 0.6
+          },
+          {
+            "source": "magic-electron3",
+            "start": 0,
+            "duration": 0.35,
+            "rate": 0.9,
+            "highpass": 1500,
+            "lowpass": null,
+            "fadeOut": 0.25,
+            "gain": 0.25
+          }
+        ],
+        "peak": 0.89
+      },
+      "bytes": 17259,
+      "sha256": "ec3f4dd70e2f158a2bd9dedc9f48aba63146d7636e62244b6b72a4d6a57da288"
+    },
+    {
+      "id": "servo-giant1",
+      "title": "巨大ロボットが腕を動かす1",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "giant-arm-action1.mp3",
+      "file": "sfx/selab/servo-giant1.ogg",
+      "bytes": 8327,
+      "sha256": "86f3701eb789c0c01d1d42d092405144ed7c9bf7d2bb2a4c6cb0b3b8ee9d274d",
+      "added": "2026-11-17 (Muse)"
+    },
+    {
+      "id": "servo-giant2",
+      "title": "巨大ロボットが腕を動かす2",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "giant-arm-action2.mp3",
+      "file": "sfx/selab/servo-giant2.ogg",
+      "bytes": 8167,
+      "sha256": "455721551a7cab92ab667957047a2538a0dfebdb4ec0f84f111f8d585c81c799",
+      "added": "2026-11-17 (Muse)"
+    },
+    {
+      "id": "roller-dash",
+      "title": "超高速ダッシュ",
+      "sourcePage": "https://soundeffect-lab.info/sound/anime/",
+      "sourceFile": "machdash1.mp3",
+      "file": "sfx/selab/roller-dash.ogg",
+      "bytes": 11706,
+      "sha256": "72fb205d907edf827272be110fdf28d89d3655434544d263ac25151a773bd4c7",
+      "processing": "mp3からOgg Vorbis 22050Hz mono 40kb/sへ変換（切り出しなし）",
+      "added": "2026-11-18 (Muse)"
+    },
+    {
+      "id": "roller-motor-start",
+      "title": "巨大モーター起動",
+      "sourcePage": "https://soundeffect-lab.info/sound/machine/",
+      "sourceFile": "giant-motor1.mp3",
+      "file": "sfx/selab/roller-motor-start.ogg",
+      "bytes": 61788,
+      "sha256": "7c004d2416ffa5d052e051e2a56dc97d53e075f9325ea589f08b414366d5c737",
+      "processing": "mp3からOgg Vorbis 22050Hz mono 40kb/sへ変換（切り出しなし）",
+      "added": "2026-11-18 (Muse)"
+    }
+  ]
+}

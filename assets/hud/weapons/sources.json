@@ -1,0 +1,26 @@
+{
+  "renderer": "Three.js offline render, same saber/missile preparation as gameplay",
+  "source_models": {
+    "mg": "weapon_mg_game.glb",
+    "bazooka": "weapon_bazooka_game.glb",
+    "beamrifle": "weapon_beamrifle_game.glb",
+    "cannon": "weapon_cannon_game.glb",
+    "dagger": "weapon_dagger_game.glb",
+    "shotgun": "weapon_shotgun_game.glb",
+    "shield": "weapon_shield_game.glb",
+    "saber": "weapon_saber_meshy.glb",
+    "missile_launcher": "missile-pod.mjs#createMissilePod(2)",
+    "missile_pod": "missile-pod.mjs#createMissilePod(3)",
+    "boost": "high_mobility_vernier_game.glb"
+  },
+  "sizes": {
+    "weapons": [
+      256,
+      160
+    ],
+    "shield_and_boost": [
+      256,
+      256
+    ]
+  }
+}

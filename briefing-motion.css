@@ -1,0 +1,71 @@
+/* Briefing refresh stage 2 (motion) prototype.
+   Scoped to briefing/comms/report only. Existing keyframes stay; this layer
+   adds two-stage panel opening and staggered information reveal.
+   Typewriter text is untouched. */
+@keyframes ivMotionPanel{
+ 0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-14px)}
+ 45%{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)}
+ 70%{clip-path:inset(0 0 55% 0)}
+ 100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ivMotionRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ivMotionSide{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes ivMotionBgZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+#intermission[data-view="briefing"] .iv-briefing-bg-map,
+#intermission[data-view="comms"] .iv-briefing-bg-map,
+#intermission[data-view="report"] .iv-briefing-bg-map{animation:ivMotionBgZoom 1.6s ease-out both}
+/* two-stage panel opening */
+#intermission[data-view="briefing"] .iv-panel,
+#intermission[data-view="comms"] .iv-comm-info,
+#intermission[data-view="report"] .iv-comm-info,
+#intermission[data-view="comms"] .iv-comm-dialog,
+#intermission[data-view="report"] .iv-comm-dialog{animation:ivMotionPanel .62s cubic-bezier(.2,.8,.25,1) both}
+#intermission[data-view="briefing"] .iv-briefing-command{animation:ivMotionPanel .62s .34s cubic-bezier(.2,.8,.25,1) both}
+/* staggered reveal: mission list rows */
+#intermission[data-view="briefing"] [data-mission]{animation:ivMotionSide .38s ease-out both}
+#intermission[data-view="briefing"] [data-mission]:nth-child(1){animation-delay:.05s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(2){animation-delay:.09s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(3){animation-delay:.13s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(4){animation-delay:.17s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(5){animation-delay:.21s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(6){animation-delay:.25s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(7){animation-delay:.29s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(8){animation-delay:.33s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(9){animation-delay:.37s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(10){animation-delay:.41s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(11){animation-delay:.45s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(12){animation-delay:.49s}
+#intermission[data-view="briefing"] [data-mission]:nth-child(13){animation-delay:.53s}
+/* staggered reveal: detail / comm info children */
+#intermission[data-view="briefing"] .iv-briefing-side>*,
+#intermission[data-view="comms"] .iv-comm-info>*,
+#intermission[data-view="report"] .iv-comm-info>*{animation:ivMotionRise .4s ease-out both}
+#intermission[data-view="briefing"] .iv-briefing-side>*:nth-child(1),
+#intermission[data-view="comms"] .iv-comm-info>*:nth-child(1),
+#intermission[data-view="report"] .iv-comm-info>*:nth-child(1){animation-delay:.18s}
+#intermission[data-view="briefing"] .iv-briefing-side>*:nth-child(2),
+#intermission[data-view="comms"] .iv-comm-info>*:nth-child(2),
+#intermission[data-view="report"] .iv-comm-info>*:nth-child(2){animation-delay:.28s}
+#intermission[data-view="briefing"] .iv-briefing-side>*:nth-child(3),
+#intermission[data-view="comms"] .iv-comm-info>*:nth-child(3),
+#intermission[data-view="report"] .iv-comm-info>*:nth-child(3){animation-delay:.38s}
+#intermission[data-view="briefing"] .iv-briefing-side>*:nth-child(4),
+#intermission[data-view="comms"] .iv-comm-info>*:nth-child(4),
+#intermission[data-view="report"] .iv-comm-info>*:nth-child(4){animation-delay:.48s}
+#intermission[data-view="briefing"] .iv-briefing-side>*:nth-child(5),
+#intermission[data-view="comms"] .iv-comm-info>*:nth-child(5),
+#intermission[data-view="report"] .iv-comm-info>*:nth-child(5){animation-delay:.58s}
+#intermission[data-view="briefing"] .iv-briefing-side>*:nth-child(6),
+#intermission[data-view="comms"] .iv-comm-info>*:nth-child(6),
+#intermission[data-view="report"] .iv-comm-info>*:nth-child(6){animation-delay:.68s}
+@media(prefers-reduced-motion:reduce){
+ #intermission[data-view="briefing"] .iv-panel,
+ #intermission[data-view="briefing"] [data-mission],
+ #intermission[data-view="briefing"] .iv-briefing-side>*,
+ #intermission[data-view="briefing"] .iv-briefing-command,
+ #intermission[data-view="comms"] .iv-comm-info,
+ #intermission[data-view="comms"] .iv-comm-info>*,
+ #intermission[data-view="comms"] .iv-comm-dialog,
+ #intermission[data-view="report"] .iv-comm-info,
+ #intermission[data-view="report"] .iv-comm-info>*,
+ #intermission[data-view="report"] .iv-comm-dialog,
+ #intermission .iv-briefing-bg-map{animation:none}}

@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "IRON VERDICT — 灰燼の小隊",
+  "short_name": "IRON VERDICT",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1422",
+  "theme_color": "#0a1422",
+  "icons": [
+    {
+      "src": "./assets/icons/app-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/app-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/app-maskable-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "orientation": "landscape"
+}

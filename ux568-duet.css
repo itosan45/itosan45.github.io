@@ -1,0 +1,137 @@
+/* 568×320 など低い横画面の初見の直し（568初見監査 20・17・19番、やっさん許可 2026-12-26「おすすめの分」）。効くのは高さ340px以下の横画面だけ。 */
+/* 20番：ショップで購入した直後、価格の行と押せない「所有済み」を隠して性能・説明の欄を広げ、「納品完了」の印を機体の上へ。 */
+@media (max-height:340px) and (orientation:landscape){
+ .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-price-row{display:none!important}
+ .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-buy[disabled]{display:none!important}
+ .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-shop-scroll{flex:1 1 auto!important;max-height:none!important;height:auto!important;min-height:0!important}
+ .iv-hs-stamp{right:150px!important;top:118px!important;transform:rotate(-10deg) scale(.7)!important}
+}
+/* 17番：格納庫の装備画面の説明欄を、見出しと説明の2段にして折り返す。 */
+@media (max-height:340px) and (orientation:landscape){
+ .iv-fit-note{white-space:normal!important;text-overflow:clip!important;pointer-events:auto!important;overflow-y:auto!important}
+ .iv-fit-note b{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ .iv-fit-note span{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin-top:4px!important;line-height:1.45!important}
+}
+/* 19番：装備画面の左右の枠の列を画面の下まで伸ばし、候補の列と説明を中央へ（6枠とも44pxで見える）。 */
+@media (max-height:340px) and (orientation:landscape){
+ #intermission .iv-fit.iv-hs-fit{grid-template-rows:auto minmax(0,1fr) auto auto!important}
+ #intermission .iv-hs-fit .iv-fit-side.left,#intermission .iv-hs-fit .iv-fit-side.right{grid-row:2/5!important}
+ #intermission .iv-hs-fit .iv-fit-tray{grid-column:2!important;grid-row:3!important;min-width:0}
+ #intermission .iv-hs-fit .iv-fit-note{grid-column:2!important;grid-row:4!important;max-height:46px!important;overflow-y:auto!important}
+}
+
+/* 2026-12-27 00:10 試作（候補枝のみ、mainへ入れない）: ベック監査（連絡板）の指摘「試作は高さ340px以下の横画面すべてに効き、右の欄を左292px・幅246pxの固定で置くので、480×320では右欄が画面の外へ出る。640×320・844×320でも同じ固定位置で効く」への直し案。
+ 固定のpxを、ショップ全体の幅に対する割合（568での値÷552）に置き換えただけ。568では今の試作と同じ位置・大きさになり、480では欄全体が縮み、640・844では右へ広がる。字の大きさ・文・数値・ボタンの形は変えない。 */
+/* 2026-12-26 試作（ページの中だけ、mainへ入れない）: ショップ右の詳細欄（568では幅138px・高さ約90px）に性能と説明が収まらず、7画面で計34行分が隠れる件の直し案。
+ 568横だけ、性能と説明を左右2列に分ける。性能は品目の絵があった中央の列（x300〜405）に1行ずつ詰めて並べ、説明は右の列（x408〜546）に上から流す。
+ 品目の絵は題名の左の空き（x300〜372）へ小さく移す。価格の行と購入ボタンは今の位置・大きさ・形のまま。字の大きさ・文・数値は変えない。 */
+@media (max-height:340px) and (orientation:landscape){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-shop-details{left:calc(100% * 292 / 552)!important;right:auto!important;width:calc(100% * 246 / 552)!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-scroll{display:grid!important;grid-template-columns:max(calc((100% - 3px) * 105 / 243),97px) minmax(0,1fr);column-gap:3px;flex:none!important;height:124px;overflow:hidden!important;-webkit-mask-image:none!important;mask-image:none!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars{grid-column:1;grid-row:1;align-self:start;background:linear-gradient(90deg,#040a0dc7 0,#040a0de6 8px,#040a0de6 100%);padding-left:4px;text-shadow:0 1px 2px #000}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars .iv-hs-bar{margin:0 0 2px!important;column-gap:3px!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars .iv-hs-bar>span,#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars .iv-hs-bar>b{line-height:1.25!important;white-space:nowrap}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars .iv-hs-bar>b{white-space:normal!important;text-align:right}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars .iv-hs-bar>b>span{white-space:nowrap}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars:has(.iv-hs-bar:nth-child(6)) .iv-hs-bar{row-gap:1px!important;margin-bottom:1px!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars:has(.iv-hs-bar:nth-child(6)) .iv-hs-bar>span,#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars:has(.iv-hs-bar:nth-child(6)) .iv-hs-bar>b{line-height:1.1!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-desc{grid-column:2;grid-row:1;align-self:start;max-height:91px;line-height:1.36!important;overflow-y:auto;margin:0!important;padding-top:0!important;border-top:0!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 10px),#0004);mask-image:linear-gradient(#000 calc(100% - 10px),#0004)}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-price-row{margin:-33px 0 0 calc(max(calc((100% - 3px) * 105 / 243),97px) + 3px)!important;width:calc(100% - max(calc((100% - 3px) * 105 / 243),97px) - 3px)!important;box-sizing:border-box;position:relative;z-index:1}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-buy{margin-left:calc(max(calc((100% - 3px) * 105 / 243),97px) + 3px)!important;width:calc(100% - max(calc((100% - 3px) * 105 / 243),97px) - 3px)!important;box-sizing:border-box}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-shop-preview img.iv-hs-itempic{left:calc(100% * 292 / 552)!important;top:4px!important;width:74px!important;height:42px!important}
+/* 12-26 22:40（ベック22:12）: ビームランスの「火力/秒」は性能欄の左端（帯が薄い所）が立ち姿の明るい刃に重なり明暗比2.6だった→帯の左端から濃くする。
+ バスティオンの「価格」は立ち姿の白い脚に重なりWindowsで4.11だった→価格の行の裏に左から薄くなる暗い帯と字の影を付ける（形・位置・大きさは変えない）。
+ ミサイル2品（性能6行）は性能欄の上端が1px外に出た→6行の時だけ上に2pxの余白。 */
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-price-row{background:linear-gradient(90deg,#040a0de0 0,#040a0dc0 55%,#040a0d00 100%);text-shadow:0 1px 2px #000,0 0 3px #000}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars:has(.iv-hs-bar:nth-child(6)){padding-top:2px!important}
+/* 00:30 480では説明の列が104pxになり、4桁の価格「1,100 PT」が2行に折れて購入ボタン（残高不足）が下に押し出された→価格の行（「価格」の字と値）を折らない（字の大きさは同じ）。 */
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-price-row,#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-price-row>*{white-space:nowrap}
+}
+/* 00:40 480幅だけ（横幅520px以下）: 性能の列97pxと説明の列107pxの取り合いで、「火力/秒 140 ▼78」の行か「価格 1,100 PT」のどちらかが切れる→性能の帯の左の余白を4→1px、「価格」の字の間隔を.2em→.05emに詰めて両方を1行に収める（字の大きさ・文・数値は同じ）。 */
+@media (max-height:340px) and (orientation:landscape) and (max-width:520px){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-bars{padding-left:1px!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-price-row span{letter-spacing:.05em!important}
+}
+/* 2026-12-27 01:10 試作（候補枝のみ）: ベック00:59（04238444）の指摘への直し。
+ ①長い品名（4連装ミサイルランチャー・小型6連装ミサイルポッド・鹵獲軍用機・アイアンバック）が2行に折れ、2行目が説明の頭（y89）に重なる→高さ340px以下の横画面で、分類の小見出しを上へ4px寄せて行の高さを詰め、品名は2行分（32px）の枠に下揃えで入れる。1行の品名は今より少し下（説明のすぐ上）、2行の品名は説明に重ならない。字の大きさは同じ（行の間隔だけ19.2→16px）。
+ ②480幅（横520px以下）で説明が91pxの枠からはみ出す件→性能が2行以下の品目だけ、性能を左に寄せて置き、説明の文を性能の右から下へ回り込ませる（性能の下が空いている分、説明が広く使える）。3行以上の品目は今の2列のまま（性能が隠れないように）。 */
+@media (max-height:340px) and (orientation:landscape){
+#intermission .iv-hs-shop .iv-hs-shop-kick{top:2px!important;line-height:12px!important}
+#intermission .iv-hs-shop .iv-shop-preview>h3{top:14px!important;height:32px!important;line-height:16px!important;margin:0!important;display:flex!important;flex-direction:column;justify-content:flex-end}
+}
+@media (max-height:340px) and (orientation:landscape) and (max-width:520px){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-scroll:not(:has(.iv-hs-bar:nth-child(3))){display:block!important;height:91px!important;overflow-y:auto!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 10px),#0004)!important;mask-image:linear-gradient(#000 calc(100% - 10px),#0004)!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-scroll:not(:has(.iv-hs-bar:nth-child(3))) .iv-hs-shop-bars{float:left;width:97px;box-sizing:border-box;margin:0 3px 2px 0!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-scroll:not(:has(.iv-hs-bar:nth-child(3))) .iv-hs-shop-desc{display:block!important;max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-scroll:not(:has(.iv-hs-bar:nth-child(3)))~.iv-hs-price-row{margin-top:0!important}
+}
+/* 2026-12-27 02:00 v3（候補枝のみ）: ベック01:23（c604fa32）の近接6条件（2行の品名の1行目と分類の小見出しの字のすきま0〜1 CSSpx）への最小調整。
+ 小見出しをさらに3px上へ（上端43→40）。上帯のMENUの見える枠の下端は、本番と845番（0b96d86c）では34なので、小見出しとの間は6px程度残る。
+ 束ね#817だけ（845番なし）では枠の下端が44のため、この3pxで小見出しに重なる→845番を前提にする。字の大きさ・品名の位置・右欄は変えない。 */
+@media (max-height:340px) and (orientation:landscape){
+#intermission .iv-hs-shop .iv-hs-shop-kick{top:-1px!important}
+}
+/* v3の2つ目：束ね#817（845番も同じ）はショップの詳細欄と中の送り枠に右8pxの余白を足している（細い送り棒が値に重なる件の直し）。
+ 2段目は詳細欄の位置と幅を割合で決めているので、この8pxの分だけ説明の列が狭くなり、束ねの上では480でビームランス・両肩キャノン、568で両肩キャノン・高機動パックの説明がはみ出した。
+ 2段目の形（購入確認でない時）の中だけ、その8pxを0に戻す。2段目では説明が自分の中で送られるので、送り棒が値に重なる形にはならない。本番（束ねなし）ではこの指定は何も変えない。 */
+@media (max-height:340px) and (orientation:landscape){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-shop-details{padding-right:0!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-scroll{margin-right:0!important;padding-right:0!important}
+}
+
+
+/* 試作（候補）: 小見出しを上げると、土台の上端（41）の切り抜きで字の頭が欠ける→左右は今のまま切り、上下だけ切らない（上下は一つ外の箱が高さ38〜320で切る）。位置・大きさ・字は変えない。 */
+@media (max-height:340px) and (orientation:landscape){
+#intermission .iv-hs-shop.iv-shop-shell,#intermission .iv-hs-shop .iv-shop-preview{overflow-x:clip!important;overflow-y:visible!important}
+}
+
+/* 2026-12-27 03:20 単独で足せる形（候補枝のみ）: v5の「購入直後」の直しだけを抜き出したもの。v3（4f72741f＝428ece95）・v4・v5のどれにも足せる（v5にはすでに入っている）。Claude Codeの親側の直し（shop-clip-parent-proto.css）とは別の要素なので重ねても競合しない。 */
+/* 2026-12-27 03:00 v5（候補枝のみ）: 購入した直後の画面（20番の「格納庫で装着しますか？」と「納品完了」の印）を2段目の形に合わせる。
+ v4では、送り枠の高さ124pxが20番の「高さ自動」より強く効き、装着のボタンが欄の全幅に広がって送り枠の下（y225〜269）へずれ、下の端が押せなかった。「納品完了」の印も性能の列の裏に隠れた。
+ →装着のボタンを、購入ボタンと同じ場所（説明の列の下、y211〜255）・同じ幅に置く。印は、価格の行があった場所（説明の列の下、ボタンのすぐ上）へ移す。印は説明の列（480で107px）に収まるよう0.7倍・傾き→0.6倍・傾きなしにした（印だけ小さくなる）。ほかの字の大きさ・文・ボタンの形は変えない。 */
+@media (max-height:340px) and (orientation:landscape){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-shop-details .iv-hs-go-hangar{margin:-2px 0 0 calc(max(calc((100% - 3px) * 105 / 243),97px) + 3px)!important;width:calc(100% - max(calc((100% - 3px) * 105 / 243),97px) - 3px)!important;box-sizing:border-box}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-shop-scroll{max-height:124px!important;flex-grow:0!important}
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)):has(.iv-hs-go-hangar) .iv-hs-stamp{left:auto!important;right:calc(100% * 14 / 552 + 4px)!important;top:139px!important;transform:scale(.6)!important;transform-origin:right top!important;z-index:3}
+}
+@media (max-height:340px) and (orientation:landscape) and (max-width:520px){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-hs-shop-scroll:not(:has(.iv-hs-bar:nth-child(3)))~.iv-hs-go-hangar{margin-top:31px!important}
+}
+/* v5の3つ目（03:30）：性能1行・説明が短い品目（高機動パック）では、20番の「高さ自動」が送り枠の高さに勝ち、568以上で装着ボタンがy177へ上がって説明に重なった→購入直後も送り枠を124px（480の性能1〜2行の品目は91px）に固定する。 */
+@media (max-height:340px) and (orientation:landscape){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-shop-scroll{height:124px!important}
+}
+@media (max-height:340px) and (orientation:landscape) and (max-width:520px){
+#intermission .iv-hs-shop:not(:has(.iv-hs-confirm)) .iv-shop-details:has(.iv-hs-go-hangar) .iv-hs-shop-scroll:not(:has(.iv-hs-bar:nth-child(3))){height:91px!important}
+}
+
+/* 試作2：640幅以上・高さ341〜400の横画面で説明文を最初に見せる（文字の大きさ・形は変えない） */
+@media (orientation:landscape) and (min-width:601px) and (min-height:341px) and (max-height:400px){
+  /* ショップ：説明文を右欄の先頭へ。性能は2列に並べて、最初に見える数を保つ */
+  #intermission .iv-hs-shop .iv-hs-shop-scroll{display:flex;flex-direction:column}
+  #intermission .iv-hs-shop .iv-hs-shop-desc{order:-1;border-top:0;margin-top:0;padding-top:0;border-bottom:1px solid #ffffff24;padding-bottom:4px;margin-bottom:4px}
+  #intermission .iv-hs-shop .iv-hs-shop-bars{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start}
+  #intermission .iv-hs-shop .iv-hs-shop-bars>p{grid-column:1/-1}
+  #intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar{margin:0 0 3px;min-width:0;align-items:start}
+  #intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>span,#intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>b{white-space:nowrap}
+  /* 今の装備との差（▲▼）は数値の下の行へ。文字の大きさはそのまま */
+  #intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar{grid-template-columns:auto minmax(0,1fr)}
+  #intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>b{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+  #intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar>b>span{display:block;line-height:1.2}
+  /* 性能が1つだけの時・奇数個の最後は横いっぱいに使う（セルからはみ出さない） */
+  #intermission .iv-hs-shop .iv-hs-shop-bars .iv-hs-bar:last-child:nth-child(odd){grid-column:1/-1}
+  /* 格納庫：説明欄を折り返し、指で送れるようにする（下端は薄くして続きがあると分かる形） */
+  #intermission .iv-fit-note{white-space:normal;text-overflow:clip;overflow-y:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #intermission .iv-fit-note b,#intermission .iv-fit-note span{display:block}
+}
+
+/* 続きがある時だけ下端を薄くし、ショップには「▼」（性能の2列の間）を出す。最後まで送ると消える。
+   対応しない古いブラウザでは何も出さない（今と同じ見た目） */
+@property --iv-more{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes iv-more-fade{from{--iv-more:1}to{--iv-more:0}}
+@supports (animation-timeline:scroll()){
+@media (orientation:landscape) and (min-width:601px) and (min-height:341px) and (max-height:400px){
+  #intermission .iv-fit-note,#intermission .iv-hs-shop .iv-hs-shop-scroll{animation:iv-more-fade linear both;animation-timeline:scroll(self);
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 16px * var(--iv-more)),rgb(0 0 0 / calc(1 - .75 * var(--iv-more))));mask-image:linear-gradient(#000 calc(100% - 16px * var(--iv-more)),rgb(0 0 0 / calc(1 - .75 * var(--iv-more))))}
+  #intermission .iv-hs-shop .iv-hs-shop-scroll::after{content:'▼';position:sticky;bottom:0;align-self:center;order:99;width:12px;height:14px;margin-top:-14px;line-height:14px;text-align:center;font-size:11px;color:#e8c47a;opacity:var(--iv-more);pointer-events:none}
+}}
